@@ -1,26 +1,21 @@
 # Active context
 
-**Last focus:** Reset `.cursor/` for the lexicon viewer project (memory, rules, skills).
+**Last focus:** First full-book 3D viewer in `docs/index.html`.
 
 ## Current state
 
-- `docs/index.html` is a **prototype** wired to `graph.json` only (author notes).
-- UI is utilitarian: small English legend, debug-style checkboxes.
-- Full-book `links.json` and `structure.json` exist but are **not** loaded in the viewer yet.
+- **Main viewer:** repo root `index.html` → `docs/links.json` + `docs/structure.json` (39 odrednica, 184 strelica).
+- `docs/index.html` is the old **notes** prototype (`graph.json` only).
+- Node colors: crvena / zelena / žuta; four **white** shared entries; Mokadasa as **dual bubble**; uvod + prilozi muted.
+- Thin **white directed** edges; optional **Sila** vs **Po knjigama** layout, razmak slider, Ponovo / Otkači.
+- ESM imports: `3d-force-graph` + `three` via `esm.sh` (UMD CDN broke when bundled with separate Three).
 
-## Next priorities (product)
+## Next priorities
 
-1. **Friendly UI** - Serbian book labels, readable typography, clear panel, book colors (crvena / zelena / žuta).
-2. Wire **full-book graph** from `links.json` (+ titles from `structure.json`).
-3. **My path** overlay on the full graph (not a separate dataset without labeling).
-4. **Visitor path** builder + JSON download/upload + PNG export.
-
-## Decisions
-
-- No server-side storage for visitor paths.
-- Optional future: URL-encoded path or emailed JSON for multi-path overlay (manual aggregate).
+1. **Moj put** overlay on full graph (`graph.json` / reading order highlight).
+2. **Tvoj put** builder + JSON download/upload + PNG export.
+3. Polish: Lovci snova distinct styling if given a dedicated slug in data.
 
 ## Reference
 
-- Conversation spec: `docs/claude-chat.md`
-- Author notes: `docs/my-path.md`
+- `docs/claude-chat.md`, `docs/my-path.md`

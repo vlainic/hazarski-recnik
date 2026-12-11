@@ -3,17 +3,17 @@
 ## Stack
 
 - **Hosting:** GitHub Pages (static); content under `docs/`.
-- **Viewer:** Single `docs/index.html` + JSON assets alongside it.
+- **Viewer:** Root [`index.html`](../index.html) (full book); data in `docs/*.json`. Legacy notes proto: `docs/index.html`.
 - **Graph library:** [3d-force-graph](https://github.com/vasturiano/3d-force-graph) (Three.js / WebGL), loaded from CDN.
 - **No** Jekyll, React build, or Node bundler for the viewer unless the user asks.
 
 ## Local development
 
 ```bash
-cd docs && python -m http.server
+python -m http.server
 ```
 
-Open `http://localhost:8000/` - **`file://` breaks `fetch()`** for JSON.
+Open `http://localhost:8000/` from **repo root** - **`file://` breaks `fetch()`** for JSON.
 
 ## Data files (`docs/`)
 

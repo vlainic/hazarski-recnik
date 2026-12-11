@@ -1,6 +1,6 @@
 ---
 description: UI and UX for the Hazarski rečnik 3D graph viewer in docs/.
-globs: docs/**/*.{html,css,js}
+globs: "{index.html,docs/**/*.{html,css,js}}"
 alwaysApply: false
 ---
 

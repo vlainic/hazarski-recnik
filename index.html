@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazarski rečnik — mreža odrednica</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: rgba(14, 17, 24, 0.92);
+    --text: #e8eaef;
+    --muted: #9aa3b5;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  #g { position: absolute; inset: 0; }
+  #ui {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    background: var(--panel); backdrop-filter: blur(8px);
+    padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
+    max-width: min(300px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow-y: auto;
+  }
+  #ui h1 { margin: 0 0 4px; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }
+  #mode { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+  .legend { margin: 10px 0; font-size: 13px; }
+  .legend div { margin: 4px 0; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .dots-pair { display: flex; gap: 2px; }
+  .dots-pair span { width: 9px; height: 9px; border-radius: 50%; }
+  label.row { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+  select, button {
+    width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: #161a24; color: var(--text); font-size: 14px;
+  }
+  button { margin-top: 6px; cursor: pointer; }
+  button:hover { background: #1e2433; }
+  input[type=range] { width: 100%; margin-top: 4px; accent-color: #c45c4a; }
+  #stat, #sel { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  #sel { color: var(--text); min-height: 2.5em; }
+  #load { color: var(--muted); }
+  .err { color: #f08080; }
+  .btn-row { display: flex; gap: 6px; margin-top: 6px; }
+  .btn-row button { flex: 1; margin-top: 0; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <h1>Hazarski rečnik</h1>
+  <p id="mode">Cela knjiga</p>
+  <p id="load">Učitavanje…</p>
+  <div class="legend" id="legend" hidden></div>
+  <label class="row" for="layout">Raspored</label>
+  <select id="layout" disabled>
+    <option value="force">Sila (slobodno)</option>
+    <option value="books">Po knjigama</option>
+  </select>
+  <label class="row" for="space">Razmak</label>
+  <input type="range" id="space" min="50" max="150" value="90" disabled>
+  <div class="btn-row">
+    <button type="button" id="reheat" disabled>Ponovo</button>
+    <button type="button" id="unpin" disabled>Otkači</button>
+  </div>
+  <div id="stat"></div>
+  <div id="sel"></div>
+</div>
+<div id="g"></div>
+
+<script type="module">
+import ForceGraph3D from 'https://esm.sh/3d-force-graph@1.80.3';
+import * as THREE from 'https://esm.sh/three@0.160.0';
+
+const COL = {
+  crvena: '#c45c4a',
+  zelena: '#3f9d6e',
+  zuta: '#e0b15a',
+  allThree: '#f7f4ee',
+  intro: '#9a9388',
+  appendix: '#6e7580',
+  link: 'rgba(255, 255, 255, 0.55)',
+};
+
+const BOOK_LABEL = {
+  crvena: 'Crvena knjiga',
+  zelena: 'Zelena knjiga',
+  zuta: 'Žuta knjiga',
+  intro: 'Uvod',
+};
+
+const APPENDIX_KEYS = new Set(['appendix_I', 'appendix_II', 'zavrsna_napomena']);
+const DUAL_ENTITY = 'mokadasa-al-safer';
+
+let Graph = null;
+let graphData = { nodes: [], links: [] };
+let reversePairs = new Set();
+let spacing = 90;
+
+function buildMeta(structure) {
+  const books = {};
+  const titles = {};
+
+  for (const book of structure.books) {
+    for (const e of book.entries) {
+      const ent = e.redirect_to_entity || e.entity;
+      if (!books[ent]) books[ent] = new Set();
+      books[ent].add(book.key);
+      if (!titles[ent]) titles[ent] = e.title;
+    }
+  }
+
+  const fm = structure.front_matter?.prethodne_napomene;
+  if (fm) {
+    titles.prethodne_napomene = fm.title || 'Prethodne napomene';
+    books.prethodne_napomene = new Set(['intro']);
+  }
+
+  const bm = structure.back_matter || {};
+  if (bm.appendix_I) titles.appendix_I = bm.appendix_I.title.replace(/^Appendix I —\s*/, 'Prilog I — ');
+  if (bm.appendix_II) titles.appendix_II = bm.appendix_II.title.replace(/^Appendix II —\s*/, 'Prilog II — ');
+  if (bm.zavrsna_napomena) titles.zavrsna_napomena = bm.zavrsna_napomena.title;
+
+  for (const k of APPENDIX_KEYS) {
+    if (!books[k]) books[k] = new Set(['appendix']);
+  }
+
+  return { books, titles, inAllThree: new Set(structure.in_all_three_books || []) };
+}
+
+function nodeKind(slug, booksSet, inAllThree) {
+  if (slug === 'prethodne_napomene') return 'intro';
+  if (APPENDIX_KEYS.has(slug)) return 'appendix';
+  if (inAllThree.has(slug)) return 'allThree';
+  const n = booksSet.size;
+  if (n >= 3) return 'allThree';
+  if (n === 2 || slug === DUAL_ENTITY) return 'dual';
+  if (n === 1) {
+    const [b] = [...booksSet];
+    return b === 'crvena' || b === 'zelena' || b === 'zuta' ? b : 'appendix';
+  }
+  return 'appendix';
+}
+
+function buildGraph(links, structure) {
+  const meta = buildMeta(structure);
+  const slugSet = new Set();
+
+  for (const [section, entries] of Object.entries(links)) {
+    for (const [src, tgts] of Object.entries(entries)) {
+      slugSet.add(src);
+      tgts.forEach(t => slugSet.add(t));
+    }
+  }
+
+  const edgeKeys = new Set();
+  const rawLinks = [];
+
+  for (const [section, entries] of Object.entries(links)) {
+    for (const [src, tgts] of Object.entries(entries)) {
+      for (const tgt of tgts) {
+        if (src === tgt) continue;
+        const key = src + '\0' + tgt;
+        if (edgeKeys.has(key)) continue;
+        edgeKeys.add(key);
+        rawLinks.push({ source: src, target: tgt, section });
+      }
+    }
+  }
+
+  reversePairs = new Set();
+  for (const l of rawLinks) {
+    if (edgeKeys.has(l.target + '\0' + l.source)) {
+      reversePairs.add(l.source + '\0' + l.target);
+    }
+  }
+
+  const degree = {};
+  const bump = (id) => { degree[id] = (degree[id] || 0) + 1; };
+  rawLinks.forEach(l => { bump(l.source); bump(l.target); });
+
+  const nodes = [...slugSet].map(id => {
+    const booksSet = meta.books[id] || new Set(['appendix']);
+    const kind = nodeKind(id, booksSet, meta.inAllThree);
+    return {
+      id,
+      title: meta.titles[id] || id.replace(/-/g, ' '),
+      books: [...booksSet].sort(),
+      kind,
+      degree: degree[id] || 0,
+    };
+  });
+
+  return { nodes, links: rawLinks };
+}
+
+function nodeColor(n) {
+  switch (n.kind) {
+    case 'allThree': return COL.allThree;
+    case 'crvena': return COL.crvena;
+    case 'zelena': return COL.zelena;
+    case 'zuta': return COL.zuta;
+    case 'intro': return COL.intro;
+    case 'appendix': return COL.appendix;
+    case 'dual': return COL.zelena;
+    default: return COL.appendix;
+  }
+}
+
+function bookListLabel(books) {
+  return books.map(b => BOOK_LABEL[b] || b).join(', ');
+}
+
+function makeDualBubble() {
+  const group = new THREE.Group();
+  const r = 4.2;
+  const geo = new THREE.SphereGeometry(r, 20, 20);
+  const left = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: COL.zelena }));
+  const right = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: COL.zuta }));
+  left.position.set(-r * 0.55, 0, 0);
+  right.position.set(r * 0.55, 0, 0);
+  group.add(left, right);
+  return group;
+}
+
+function clearPins() {
+  graphData.nodes.forEach(n => {
+    n.fx = n.fy = n.fz = undefined;
+  });
+}
+
+function applyBookSeeds() {
+  const pos = {
+    crvena: { x: -220, y: 0, z: 0 },
+    zelena: { x: 0, y: 0, z: 0 },
+    zuta: { x: 220, y: 0, z: 0 },
+    allThree: { x: 0, y: 80, z: 40 },
+    dual: { x: 110, y: -20, z: 30 },
+    intro: { x: -220, y: -160, z: -80 },
+    appendix: { x: 220, y: -160, z: -80 },
+  };
+
+  graphData.nodes.forEach((n, i) => {
+    let p;
+    if (n.kind === 'allThree') p = pos.allThree;
+    else if (n.kind === 'dual') p = pos.dual;
+    else if (n.kind === 'intro') p = pos.intro;
+    else if (n.kind === 'appendix') p = pos.appendix;
+    else if (n.kind === 'crvena' || n.kind === 'zelena' || n.kind === 'zuta') p = pos[n.kind];
+    else p = { x: (i % 7) * 30 - 90, y: (i % 5) * 25, z: (i % 3) * 20 };
+
+    const jitter = () => (Math.random() - 0.5) * 40;
+    n.x = p.x + jitter();
+    n.y = p.y + jitter();
+    n.z = p.z + jitter();
+    n.fx = n.fy = n.fz = undefined;
+  });
+}
+
+function applyForceParams() {
+  if (!Graph) return;
+  const dist = spacing;
+  const charge = -spacing * 1.15;
+  Graph.d3Force('link')?.distance(dist);
+  Graph.d3Force('charge')?.strength(charge);
+}
+
+function reheat() {
+  if (!Graph) return;
+  Graph.cooldownTime(8000);
+  Graph.d3ReheatSimulation();
+}
+
+function setupLegend() {
+  document.getElementById('legend').innerHTML = `
+    <div><span class="dot" style="background:${COL.crvena}"></span>Crvena knjiga</div>
+    <div><span class="dot" style="background:${COL.zelena}"></span>Zelena knjiga</div>
+    <div><span class="dot" style="background:${COL.zuta}"></span>Žuta knjiga</div>
+    <div><span class="dot" style="background:${COL.allThree}"></span>U sve tri knjige</div>
+    <div><span class="dots-pair"><span style="background:${COL.zelena}"></span><span style="background:${COL.zuta}"></span></span>U dve knjige</div>
+    <div><span class="dot" style="background:${COL.intro}"></span>Uvod</div>
+    <div><span class="dot" style="background:${COL.appendix}"></span>Prilozi</div>
+  `;
+  document.getElementById('legend').hidden = false;
+}
+
+function initGraph() {
+  Graph = ForceGraph3D()(document.getElementById('g'))
+    .backgroundColor('#0b0d12')
+    .graphData(graphData)
+    .nodeColor(nodeColor)
+    .nodeVal(n => 2 + Math.sqrt(n.degree || 0) * 1.4)
+    .nodeRelSize(4.5)
+    .nodeLabel(n => `<b>${n.title}</b><br>${bookListLabel(n.books)}`)
+    .nodeThreeObject(n => (n.kind === 'dual' ? makeDualBubble() : false))
+    .nodeThreeObjectExtend(false)
+    .linkColor(() => COL.link)
+    .linkWidth(0.35)
+    .linkOpacity(0.45)
+    .linkDirectionalArrowLength(3.5)
+    .linkDirectionalArrowRelPos(1)
+    .linkDirectionalArrowColor(() => 'rgba(255,255,255,0.7)')
+    .linkCurvature(linkCurvatureFix)
+    .onNodeClick(n => {
+      const r = 1 + 100 / Math.hypot(n.x || 1, n.y || 1, n.z || 1);
+      Graph.cameraPosition(
+        { x: (n.x || 0) * r, y: (n.y || 0) * r, z: (n.z || 0) * r },
+        n,
+        1400
+      );
+      document.getElementById('sel').innerHTML =
+        `<strong>${n.title}</strong><br>${bookListLabel(n.books)}`;
+    })
+    .onNodeDragEnd(n => {
+      n.fx = n.x;
+      n.fy = n.y;
+      n.fz = n.z;
+    });
+
+  applyForceParams();
+  Graph.cooldownTime(8000);
+}
+
+function linkCurvatureFix(l) {
+  const s = typeof l.source === 'object' ? l.source.id : l.source;
+  const t = typeof l.target === 'object' ? l.target.id : l.target;
+  return reversePairs.has(s + '\0' + t) ? 0.28 : 0;
+}
+
+async function main() {
+  const loadEl = document.getElementById('load');
+  try {
+    const [structure, links] = await Promise.all([
+      fetch('docs/structure.json').then(r => { if (!r.ok) throw new Error('structure.json'); return r.json(); }),
+      fetch('docs/links.json').then(r => { if (!r.ok) throw new Error('links.json'); return r.json(); }),
+    ]);
+
+    graphData = buildGraph(links, structure);
+    loadEl.remove();
+    setupLegend();
+
+    document.getElementById('stat').textContent =
+      `${graphData.nodes.length} odrednica · ${graphData.links.length} strelica`;
+
+    ['layout', 'space', 'reheat', 'unpin'].forEach(id => document.getElementById(id).disabled = false);
+
+    try {
+      initGraph();
+    } catch (graphErr) {
+      console.error(graphErr);
+      document.getElementById('stat').textContent += ' — greška pri crtanju grafa';
+      throw graphErr;
+    }
+
+    document.getElementById('layout').addEventListener('change', e => {
+      clearPins();
+      if (e.target.value === 'books') applyBookSeeds();
+      reheat();
+    });
+
+    document.getElementById('space').addEventListener('input', e => {
+      spacing = Number(e.target.value);
+      applyForceParams();
+      reheat();
+    });
+
+    document.getElementById('reheat').addEventListener('click', () => {
+      clearPins();
+      if (document.getElementById('layout').value === 'books') applyBookSeeds();
+      reheat();
+    });
+
+    document.getElementById('unpin').addEventListener('click', () => {
+      clearPins();
+      reheat();
+    });
+  } catch (err) {
+    loadEl.className = 'err';
+    loadEl.textContent = 'Greška pri učitavanju (pokreni python -m http.server iz korena repoa).';
+    console.error(err);
+  }
+}
+
+main();
+</script>
+</body>
+</html>
