@@ -1,0 +1,4976 @@
+{
+    "title": "Hazarski rečnik (Milorad Pavić) — ženski primerak",
+    "pdf_pages": 312,
+    "note": "Structure only (titles, order, page ranges). Page numbers are PDF page indices (1-based); end_page of an entry may equal the start_page of the next one.",
+    "symbols": "Per \"Način korišćenja rečnika\" (p.15-17): cross marks are a cross (-> Red/Christian book), a crescent (-> Green/Islamic), a Star of David (-> Yellow/Hebrew); a triangle marks entries present in all three books (Ateh, Kagan, Hazarska polemika, Hazari); A marks the appendices. Only ~70 pages of this PDF still carry the symbol images, so cross-references are NOT included here.",
+    "same_entity_in_several_books": {
+     "ateh": [
+      "crvena:ateh",
+      "zelena:ateh",
+      "zuta:ateh"
+     ],
+     "kagan": [
+      "crvena:kagan",
+      "zelena:kagan",
+      "zuta:kagan"
+     ],
+     "hazari": [
+      "crvena:hazari",
+      "zelena:hazari",
+      "zuta:hazari"
+     ],
+     "hazarska-polemika": [
+      "crvena:hazarska-polemika",
+      "zelena:hazarska-polemika",
+      "zuta:hazarska-polemika"
+     ],
+     "mokadasa-al-safer": [
+      "zelena:mokadasa-al-safer",
+      "zuta:mokadasa-al-safer"
+     ]
+    },
+    "in_all_three_books": [
+     "ateh",
+     "kagan",
+     "hazari",
+     "hazarska-polemika"
+    ],
+    "front_matter": {
+     "cover": {
+      "pages": [
+       1,
+       2
+      ],
+      "note": "cover + title page; \"ŽENSKI PRIMEREK\" (female copy)"
+     },
+     "daubmanus_title_page": {
+      "pages": [
+       3,
+       3
+      ],
+      "note": "reconstruction of the 1691 Lexicon Cosri title page"
+     },
+     "epigraph": {
+      "pages": [
+       4,
+       4
+      ]
+     },
+     "title_page_lexicon_cosri": {
+      "pages": [
+       5,
+       5
+      ]
+     },
+     "prethodne_napomene": {
+      "title": "Prethodne napomene uz drugo, rekonstruisano i dopunjeno izdanje",
+      "pages": [
+       6,
+       19
+      ],
+      "sections": [
+       {
+        "n": 1,
+        "title": "Istorijat Hazarskog rečnika",
+        "page": 6
+       },
+       {
+        "n": 2,
+        "title": "Sklop rečnika",
+        "page": 12
+       },
+       {
+        "n": 3,
+        "title": "Način korišćenja rečnika",
+        "page": 15
+       },
+       {
+        "n": 4,
+        "title": "Sačuvani odlomci iz predgovora uništenom izdanju iz 1691. godine",
+        "page": 18
+       }
+      ]
+     },
+     "half_title": {
+      "title": "Lexicon Cosri continens colloquium seu disputationem de religione",
+      "pages": [
+       20,
+       20
+      ]
+     }
+    },
+    "books": [
+     {
+      "key": "crvena",
+      "religion": "christian",
+      "symbol": "✝",
+      "pages": [
+       21,
+       114
+      ],
+      "entries": [
+       {
+        "title": "ATEH",
+        "start_page": 22,
+        "start_line": 0,
+        "pieces": [
+         {
+          "title": "Brzo i sporo ogledalo",
+          "page": 24
+         }
+        ],
+        "end_page": 25,
+        "id": "crvena:ateh",
+        "entity": "ateh"
+       },
+       {
+        "title": "BRANKOVIĆ AVRAM",
+        "start_page": 25,
+        "start_line": 14,
+        "pieces": [
+         {
+          "title": "Povest o Petkutinu i Kalini",
+          "page": 32
+         }
+        ],
+        "end_page": 55,
+        "id": "crvena:brankovic-avram",
+        "entity": "brankovic-avram"
+       },
+       {
+        "title": "BRANKOVIĆ GRGUR (VIDETI STOLPNIK)",
+        "start_page": 55,
+        "start_line": 30,
+        "pieces": [],
+        "end_page": 56,
+        "id": "crvena:brankovic-grgur",
+        "entity": "brankovic-grgur",
+        "redirect_to_entity": "stolpnik"
+       },
+       {
+        "title": "KAGAN",
+        "start_page": 56,
+        "start_line": 1,
+        "pieces": [],
+        "end_page": 58,
+        "id": "crvena:kagan",
+        "entity": "kagan"
+       },
+       {
+        "title": "LOVCI SNOVA",
+        "start_page": 58,
+        "start_line": 17,
+        "pieces": [],
+        "end_page": 60,
+        "id": "crvena:lovci-snova",
+        "entity": "lovci-snova"
+       },
+       {
+        "title": "METODIJE SOLUNSKI",
+        "start_page": 60,
+        "start_line": 5,
+        "pieces": [],
+        "end_page": 66,
+        "id": "crvena:metodije-solunski",
+        "entity": "metodije-solunski"
+       },
+       {
+        "title": "SEVAST NIKON",
+        "start_page": 66,
+        "start_line": 7,
+        "pieces": [],
+        "end_page": 72,
+        "id": "crvena:sevast-nikon",
+        "entity": "sevast-nikon"
+       },
+       {
+        "title": "SKILA AVERKIJE",
+        "start_page": 72,
+        "start_line": 8,
+        "pieces": [],
+        "end_page": 76,
+        "id": "crvena:skila-averkije",
+        "entity": "skila-averkije"
+       },
+       {
+        "title": "STOLPNIK (GRGUR BRANKOVIĆ)",
+        "start_page": 76,
+        "start_line": 0,
+        "pieces": [],
+        "end_page": 77,
+        "id": "crvena:stolpnik",
+        "entity": "stolpnik"
+       },
+       {
+        "title": "SUK DR ISAJLO",
+        "start_page": 77,
+        "start_line": 12,
+        "pieces": [
+         {
+          "title": "Priča o jajetu i gudalu",
+          "page": 85
+         }
+        ],
+        "end_page": 94,
+        "id": "crvena:suk-dr-isajlo",
+        "entity": "suk-dr-isajlo"
+       },
+       {
+        "title": "ĆIRILO (KONSTANTIN SOLUNSKI)",
+        "start_page": 94,
+        "start_line": 24,
+        "pieces": [],
+        "end_page": 101,
+        "id": "crvena:cirilo",
+        "entity": "cirilo"
+       },
+       {
+        "title": "HAZARI",
+        "start_page": 101,
+        "start_line": 13,
+        "pieces": [],
+        "end_page": 106,
+        "id": "crvena:hazari",
+        "entity": "hazari"
+       },
+       {
+        "title": "HAZARSKA POLEMIKA",
+        "start_page": 106,
+        "start_line": 30,
+        "pieces": [],
+        "end_page": 112,
+        "id": "crvena:hazarska-polemika",
+        "entity": "hazarska-polemika"
+       },
+       {
+        "title": "ĆELAREVO",
+        "start_page": 112,
+        "start_line": 9,
+        "pieces": [],
+        "end_page": 114,
+        "id": "crvena:celarevo",
+        "entity": "celarevo"
+       }
+      ]
+     },
+     {
+      "key": "zelena",
+      "religion": "islamic",
+      "symbol": "☪",
+      "pages": [
+       115,
+       187
+      ],
+      "entries": [
+       {
+        "title": "AKŠANI, JABIR IBN",
+        "start_page": 116,
+        "start_line": 0,
+        "pieces": [],
+        "end_page": 120,
+        "id": "zelena:aksani-jabir-ibn",
+        "entity": "aksani-jabir-ibn"
+       },
+       {
+        "title": "AL BEKRI, SPANJARD",
+        "start_page": 120,
+        "start_line": 19,
+        "pieces": [],
+        "end_page": 123,
+        "id": "zelena:al-bekri-spanjard",
+        "entity": "al-bekri-spanjard"
+       },
+       {
+        "title": "ATEH",
+        "start_page": 123,
+        "start_line": 23,
+        "pieces": [],
+        "end_page": 126,
+        "id": "zelena:ateh",
+        "entity": "ateh"
+       },
+       {
+        "title": "ZIDAR MUZIKE",
+        "start_page": 126,
+        "start_line": 21,
+        "pieces": [],
+        "end_page": 127,
+        "id": "zelena:zidar-muzike",
+        "entity": "zidar-muzike"
+       },
+       {
+        "title": "IBN (ABU) HADRAŠ",
+        "start_page": 127,
+        "start_line": 17,
+        "pieces": [],
+        "end_page": 128,
+        "id": "zelena:ibn-hadras",
+        "entity": "ibn-hadras"
+       },
+       {
+        "title": "KAGAN",
+        "start_page": 128,
+        "start_line": 0,
+        "pieces": [],
+        "end_page": 130,
+        "id": "zelena:kagan",
+        "entity": "kagan"
+       },
+       {
+        "title": "KORA, FARABI",
+        "start_page": 130,
+        "start_line": 23,
+        "pieces": [
+         {
+          "title": "Zapis o putnici i školi",
+          "page": 133
+         }
+        ],
+        "end_page": 135,
+        "id": "zelena:kora-farabi",
+        "entity": "kora-farabi"
+       },
+       {
+        "title": "KU",
+        "start_page": 135,
+        "start_line": 21,
+        "pieces": [],
+        "end_page": 136,
+        "id": "zelena:ku",
+        "entity": "ku"
+       },
+       {
+        "title": "MASUDI JUSUF",
+        "start_page": 136,
+        "start_line": 15,
+        "pieces": [
+         {
+          "title": "Povest o Adamu Ruhaniju",
+          "page": 141
+         },
+         {
+          "title": "Povest o smrtima dece",
+          "page": 155
+         }
+        ],
+        "end_page": 163,
+        "id": "zelena:masudi-jusuf",
+        "entity": "masudi-jusuf"
+       },
+       {
+        "title": "MOKADASA AL SAFER",
+        "start_page": 163,
+        "start_line": 19,
+        "pieces": [],
+        "end_page": 164,
+        "id": "zelena:mokadasa-al-safer",
+        "entity": "mokadasa-al-safer"
+       },
+       {
+        "title": "MUAVIJA, DR ABU-KABIR",
+        "start_page": 164,
+        "start_line": 7,
+        "pieces": [],
+        "end_page": 172,
+        "id": "zelena:muavija-dr-abu-kabir",
+        "entity": "muavija-dr-abu-kabir"
+       },
+       {
+        "title": "MUSTAJ-BEG SABLJAK",
+        "start_page": 172,
+        "start_line": 19,
+        "pieces": [],
+        "end_page": 174,
+        "id": "zelena:mustaj-beg-sabljak",
+        "entity": "mustaj-beg-sabljak"
+       },
+       {
+        "title": "ODLOMAK IZ BASRE",
+        "start_page": 174,
+        "start_line": 11,
+        "pieces": [],
+        "end_page": 175,
+        "id": "zelena:odlomak-iz-basre",
+        "entity": "odlomak-iz-basre"
+       },
+       {
+        "title": "PRSTOMET",
+        "start_page": 175,
+        "start_line": 15,
+        "pieces": [],
+        "end_page": 176,
+        "id": "zelena:prstomet",
+        "entity": "prstomet"
+       },
+       {
+        "title": "HAZARI",
+        "start_page": 176,
+        "start_line": 16,
+        "pieces": [],
+        "end_page": 184,
+        "id": "zelena:hazari",
+        "entity": "hazari"
+       },
+       {
+        "title": "HAZARSKA POLEMIKA",
+        "start_page": 184,
+        "start_line": 2,
+        "pieces": [],
+        "end_page": 187,
+        "id": "zelena:hazarska-polemika",
+        "entity": "hazarska-polemika"
+       }
+      ]
+     },
+     {
+      "key": "zuta",
+      "religion": "judaic",
+      "symbol": "✡",
+      "pages": [
+       188,
+       280
+      ],
+      "entries": [
+       {
+        "title": "ATEH",
+        "start_page": 189,
+        "start_line": 0,
+        "pieces": [
+         {
+          "title": "VERIDBENI UGOVOR SAMUELA KOENA I LIDISIJE SARUK",
+          "page": 192
+         }
+        ],
+        "end_page": 194,
+        "id": "zuta:ateh",
+        "entity": "ateh"
+       },
+       {
+        "title": "DAUBMANUS JOANES",
+        "start_page": 194,
+        "start_line": 15,
+        "pieces": [],
+        "end_page": 199,
+        "id": "zuta:daubmanus-joanes",
+        "entity": "daubmanus-joanes"
+       },
+       {
+        "title": "KAGAN",
+        "start_page": 199,
+        "start_line": 3,
+        "pieces": [],
+        "end_page": 200,
+        "id": "zuta:kagan",
+        "entity": "kagan"
+       },
+       {
+        "title": "KOEN SAMUEL",
+        "start_page": 200,
+        "start_line": 4,
+        "pieces": [
+         {
+          "title": "Zapis o Adamu Kadmonu",
+          "page": 214
+         }
+        ],
+        "end_page": 227,
+        "id": "zuta:koen-samuel",
+        "entity": "koen-samuel"
+       },
+       {
+        "title": "LIBER KOSRI",
+        "start_page": 227,
+        "start_line": 15,
+        "pieces": [],
+        "end_page": 229,
+        "id": "zuta:liber-kosri",
+        "entity": "liber-kosri"
+       },
+       {
+        "title": "LUKAREVIĆ (LUCCARI) EFROSINIJA",
+        "start_page": 229,
+        "start_line": 0,
+        "pieces": [],
+        "end_page": 232,
+        "id": "zuta:lukarevic-efrosinija",
+        "entity": "lukarevic-efrosinija"
+       },
+       {
+        "title": "MOKADASA AL SAFER",
+        "start_page": 232,
+        "start_line": 28,
+        "pieces": [],
+        "end_page": 234,
+        "id": "zuta:mokadasa-al-safer",
+        "entity": "mokadasa-al-safer"
+       },
+       {
+        "title": "SANGARI ISAK",
+        "start_page": 234,
+        "start_line": 28,
+        "pieces": [],
+        "end_page": 237,
+        "id": "zuta:sangari-isak",
+        "entity": "sangari-isak"
+       },
+       {
+        "title": "TIBON, JEHUDA IBN",
+        "start_page": 237,
+        "start_line": 4,
+        "pieces": [],
+        "end_page": 237,
+        "id": "zuta:tibon-jehuda-ibn",
+        "entity": "tibon-jehuda-ibn"
+       },
+       {
+        "title": "HAZARI",
+        "start_page": 237,
+        "start_line": 26,
+        "pieces": [],
+        "end_page": 245,
+        "id": "zuta:hazari",
+        "entity": "hazari"
+       },
+       {
+        "title": "HAZARSKA POLEMIKA",
+        "start_page": 245,
+        "start_line": 16,
+        "pieces": [],
+        "end_page": 251,
+        "id": "zuta:hazarska-polemika",
+        "entity": "hazarska-polemika"
+       },
+       {
+        "title": "HAZARSKI ĆUP",
+        "start_page": 251,
+        "start_line": 22,
+        "pieces": [],
+        "end_page": 252,
+        "id": "zuta:hazarski-cup",
+        "entity": "hazarski-cup"
+       },
+       {
+        "title": "HALEVI JEHUDA",
+        "start_page": 252,
+        "start_line": 15,
+        "pieces": [],
+        "end_page": 257,
+        "id": "zuta:halevi-jehuda",
+        "entity": "halevi-jehuda"
+       },
+       {
+        "title": "ŠULC DR DOROTA",
+        "start_page": 257,
+        "start_line": 29,
+        "pieces": [
+         {
+          "title": "P. S (Halevijev izvod iz „Hazarskih beseda“ Konstantina Filosofa)",
+          "page": 278
+         }
+        ],
+        "end_page": 280,
+        "id": "zuta:sulc-dr-dorota",
+        "entity": "sulc-dr-dorota"
+       }
+      ]
+     }
+    ],
+    "back_matter": {
+     "appendix_I": {
+      "title": "Appendix I — Otac Teoktist Nikoljski kao priređivač prvog izdanja Hazarskog rečnika",
+      "pages": [
+       281,
+       300
+      ],
+      "symbol_in_text": "A1"
+     },
+     "appendix_II": {
+      "title": "Appendix II — Izvod iz sudskog zapisnika sa iskazima svedoka u slučaju ubistva dr Abu-Kabira Muavije",
+      "pages": [
+       301,
+       307
+      ],
+      "symbol_in_text": "A2"
+     },
+     "zavrsna_napomena": {
+      "title": "Završna napomena o koristi od ovog rečnika",
+      "pages": [
+       308,
+       310
+      ]
+     },
+     "popis_odrednica": {
+      "title": "Popis odrednica (index of entries)",
+      "pages": [
+       310,
+       312
+      ],
+      "tail_items_not_found_in_body": [
+       "Sanela, Tobacco Road",
+       "BABAC"
+      ]
+     }
+    },
+    "mentions_note": "Directional links = entry/appendix A mentions entity B by name (declension-tolerant matching, method \"name-match\"). Not the book's own symbols. \"hazari\" is not scanned (appears everywhere). \"ku\" and the bare names Avram/Konstantin/Nikon/Suk can over-match, check high counts.",
+    "mentions": [
+     {
+      "source": "crvena:ateh",
+      "source_book": "crvena",
+      "target_entity": "kagan",
+      "count": 2,
+      "pages": [
+       23
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:ateh",
+      "source_book": "crvena",
+      "target_entity": "cirilo",
+      "count": 2,
+      "pages": [
+       23
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:ateh",
+      "source_book": "crvena",
+      "target_entity": "daubmanus-joanes",
+      "count": 2,
+      "pages": [
+       23,
+       24
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "kagan",
+      "count": 1,
+      "pages": [
+       45
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "stolpnik",
+      "count": 1,
+      "pages": [
+       32
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "metodije-solunski",
+      "count": 2,
+      "pages": [
+       45
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "sevast-nikon",
+      "count": 21,
+      "pages": [
+       25,
+       26,
+       47,
+       48,
+       50,
+       52,
+       54,
+       55
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "skila-averkije",
+      "count": 16,
+      "pages": [
+       25,
+       30,
+       47,
+       55
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "cirilo",
+      "count": 3,
+      "pages": [
+       45,
+       46
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "masudi-jusuf",
+      "count": 13,
+      "pages": [
+       31,
+       47,
+       48,
+       49,
+       51,
+       54,
+       55
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "mustaj-beg-sabljak",
+      "count": 3,
+      "pages": [
+       54,
+       55
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "koen-samuel",
+      "count": 2,
+      "pages": [
+       48,
+       55
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "halevi-jehuda",
+      "count": 2,
+      "pages": [
+       29,
+       44
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:brankovic-avram",
+      "source_book": "crvena",
+      "target_entity": "teoktist-nikoljski",
+      "count": 2,
+      "pages": [
+       26,
+       45
+      ],
+      "target_books": [
+       "appendix"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:kagan",
+      "source_book": "crvena",
+      "target_entity": "ateh",
+      "count": 3,
+      "pages": [
+       57,
+       58
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:lovci-snova",
+      "source_book": "crvena",
+      "target_entity": "ateh",
+      "count": 3,
+      "pages": [
+       58,
+       59,
+       60
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:lovci-snova",
+      "source_book": "crvena",
+      "target_entity": "kagan",
+      "count": 2,
+      "pages": [
+       59
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:lovci-snova",
+      "source_book": "crvena",
+      "target_entity": "mokadasa-al-safer",
+      "count": 4,
+      "pages": [
+       59
+      ],
+      "target_books": [
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:metodije-solunski",
+      "source_book": "crvena",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       61
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:metodije-solunski",
+      "source_book": "crvena",
+      "target_entity": "kagan",
+      "count": 2,
+      "pages": [
+       61
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:metodije-solunski",
+      "source_book": "crvena",
+      "target_entity": "hazarska-polemika",
+      "count": 2,
+      "pages": [
+       60,
+       65
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:metodije-solunski",
+      "source_book": "crvena",
+      "target_entity": "cirilo",
+      "count": 14,
+      "pages": [
+       60,
+       61,
+       62,
+       64,
+       65,
+       66
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:metodije-solunski",
+      "source_book": "crvena",
+      "target_entity": "daubmanus-joanes",
+      "count": 2,
+      "pages": [
+       60,
+       65
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:sevast-nikon",
+      "source_book": "crvena",
+      "target_entity": "brankovic-avram",
+      "count": 1,
+      "pages": [
+       72
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:sevast-nikon",
+      "source_book": "crvena",
+      "target_entity": "teoktist-nikoljski",
+      "count": 4,
+      "pages": [
+       67,
+       68,
+       72
+      ],
+      "target_books": [
+       "appendix"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:skila-averkije",
+      "source_book": "crvena",
+      "target_entity": "brankovic-avram",
+      "count": 2,
+      "pages": [
+       72,
+       74
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:skila-averkije",
+      "source_book": "crvena",
+      "target_entity": "masudi-jusuf",
+      "count": 4,
+      "pages": [
+       74,
+       75
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:skila-averkije",
+      "source_book": "crvena",
+      "target_entity": "koen-samuel",
+      "count": 1,
+      "pages": [
+       74
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:stolpnik",
+      "source_book": "crvena",
+      "target_entity": "brankovic-avram",
+      "count": 1,
+      "pages": [
+       76
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:suk-dr-isajlo",
+      "source_book": "crvena",
+      "target_entity": "celarevo",
+      "count": 2,
+      "pages": [
+       83,
+       92
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:suk-dr-isajlo",
+      "source_book": "crvena",
+      "target_entity": "daubmanus-joanes",
+      "count": 2,
+      "pages": [
+       94
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:cirilo",
+      "source_book": "crvena",
+      "target_entity": "kagan",
+      "count": 6,
+      "pages": [
+       96,
+       97,
+       99
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:cirilo",
+      "source_book": "crvena",
+      "target_entity": "hazarska-polemika",
+      "count": 1,
+      "pages": [
+       101
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:cirilo",
+      "source_book": "crvena",
+      "target_entity": "metodije-solunski",
+      "count": 6,
+      "pages": [
+       97,
+       98,
+       99,
+       100,
+       101
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:cirilo",
+      "source_book": "crvena",
+      "target_entity": "daubmanus-joanes",
+      "count": 3,
+      "pages": [
+       98,
+       101
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:hazari",
+      "source_book": "crvena",
+      "target_entity": "kagan",
+      "count": 9,
+      "pages": [
+       103,
+       104,
+       105,
+       106
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:hazari",
+      "source_book": "crvena",
+      "target_entity": "hazarska-polemika",
+      "count": 1,
+      "pages": [
+       106
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:hazari",
+      "source_book": "crvena",
+      "target_entity": "cirilo",
+      "count": 2,
+      "pages": [
+       101,
+       104
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:hazari",
+      "source_book": "crvena",
+      "target_entity": "daubmanus-joanes",
+      "count": 2,
+      "pages": [
+       101,
+       102
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:hazarska-polemika",
+      "source_book": "crvena",
+      "target_entity": "ateh",
+      "count": 4,
+      "pages": [
+       110,
+       111
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:hazarska-polemika",
+      "source_book": "crvena",
+      "target_entity": "kagan",
+      "count": 23,
+      "pages": [
+       107,
+       108,
+       109,
+       110,
+       111,
+       112
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:hazarska-polemika",
+      "source_book": "crvena",
+      "target_entity": "metodije-solunski",
+      "count": 2,
+      "pages": [
+       107,
+       108
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:hazarska-polemika",
+      "source_book": "crvena",
+      "target_entity": "cirilo",
+      "count": 19,
+      "pages": [
+       107,
+       108,
+       109,
+       110,
+       111,
+       112
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "crvena:hazarska-polemika",
+      "source_book": "crvena",
+      "target_entity": "daubmanus-joanes",
+      "count": 2,
+      "pages": [
+       107,
+       110
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "crvena:celarevo",
+      "source_book": "crvena",
+      "target_entity": "suk-dr-isajlo",
+      "count": 2,
+      "pages": [
+       113
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:aksani-jabir-ibn",
+      "source_book": "zelena",
+      "target_entity": "brankovic-avram",
+      "count": 1,
+      "pages": [
+       116
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:aksani-jabir-ibn",
+      "source_book": "zelena",
+      "target_entity": "sevast-nikon",
+      "count": 2,
+      "pages": [
+       119
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:aksani-jabir-ibn",
+      "source_book": "zelena",
+      "target_entity": "masudi-jusuf",
+      "count": 1,
+      "pages": [
+       116
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:aksani-jabir-ibn",
+      "source_book": "zelena",
+      "target_entity": "prstomet",
+      "count": 1,
+      "pages": [
+       116
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:al-bekri-spanjard",
+      "source_book": "zelena",
+      "target_entity": "kagan",
+      "count": 3,
+      "pages": [
+       121,
+       122
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:al-bekri-spanjard",
+      "source_book": "zelena",
+      "target_entity": "hazarska-polemika",
+      "count": 2,
+      "pages": [
+       120,
+       121
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:al-bekri-spanjard",
+      "source_book": "zelena",
+      "target_entity": "masudi-jusuf",
+      "count": 1,
+      "pages": [
+       120
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:al-bekri-spanjard",
+      "source_book": "zelena",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       121
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:ateh",
+      "source_book": "zelena",
+      "target_entity": "kagan",
+      "count": 1,
+      "pages": [
+       125
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:ateh",
+      "source_book": "zelena",
+      "target_entity": "lovci-snova",
+      "count": 1,
+      "pages": [
+       126
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:ateh",
+      "source_book": "zelena",
+      "target_entity": "ibn-hadras",
+      "count": 1,
+      "pages": [
+       125
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:ateh",
+      "source_book": "zelena",
+      "target_entity": "kora-farabi",
+      "count": 1,
+      "pages": [
+       125
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:ateh",
+      "source_book": "zelena",
+      "target_entity": "ku",
+      "count": 2,
+      "pages": [
+       125,
+       126
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:ateh",
+      "source_book": "zelena",
+      "target_entity": "masudi-jusuf",
+      "count": 3,
+      "pages": [
+       126
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:ateh",
+      "source_book": "zelena",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       126
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:ibn-hadras",
+      "source_book": "zelena",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       127
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:kagan",
+      "source_book": "zelena",
+      "target_entity": "kora-farabi",
+      "count": 2,
+      "pages": [
+       130
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:kora-farabi",
+      "source_book": "zelena",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       133
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:kora-farabi",
+      "source_book": "zelena",
+      "target_entity": "kagan",
+      "count": 8,
+      "pages": [
+       131,
+       132,
+       133
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:kora-farabi",
+      "source_book": "zelena",
+      "target_entity": "hazarska-polemika",
+      "count": 1,
+      "pages": [
+       130
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:kora-farabi",
+      "source_book": "zelena",
+      "target_entity": "al-bekri-spanjard",
+      "count": 2,
+      "pages": [
+       130
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:ku",
+      "source_book": "zelena",
+      "target_entity": "ateh",
+      "count": 2,
+      "pages": [
+       136
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:ku",
+      "source_book": "zelena",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       135
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "ateh",
+      "count": 2,
+      "pages": [
+       139,
+       140
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "kagan",
+      "count": 2,
+      "pages": [
+       143,
+       151
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "brankovic-avram",
+      "count": 6,
+      "pages": [
+       159,
+       160,
+       161
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "stolpnik",
+      "count": 1,
+      "pages": [
+       160
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "lovci-snova",
+      "count": 1,
+      "pages": [
+       137
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "skila-averkije",
+      "count": 1,
+      "pages": [
+       163
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "aksani-jabir-ibn",
+      "count": 11,
+      "pages": [
+       153,
+       154,
+       157,
+       162
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "ibn-hadras",
+      "count": 1,
+      "pages": [
+       150
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "kora-farabi",
+      "count": 2,
+      "pages": [
+       143,
+       144
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "ku",
+      "count": 2,
+      "pages": [
+       148,
+       150
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "mokadasa-al-safer",
+      "count": 3,
+      "pages": [
+       155,
+       157
+      ],
+      "target_books": [
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "prstomet",
+      "count": 5,
+      "pages": [
+       136,
+       152,
+       153
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       136
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "koen-samuel",
+      "count": 34,
+      "pages": [
+       150,
+       151,
+       152,
+       158,
+       159,
+       160,
+       161,
+       162
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "liber-kosri",
+      "count": 2,
+      "pages": [
+       147
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:masudi-jusuf",
+      "source_book": "zelena",
+      "target_entity": "teoktist-nikoljski",
+      "count": 1,
+      "pages": [
+       159
+      ],
+      "target_books": [
+       "appendix"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:mokadasa-al-safer",
+      "source_book": "zelena",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       164
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:mokadasa-al-safer",
+      "source_book": "zelena",
+      "target_entity": "kagan",
+      "count": 1,
+      "pages": [
+       164
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:mokadasa-al-safer",
+      "source_book": "zelena",
+      "target_entity": "lovci-snova",
+      "count": 1,
+      "pages": [
+       163
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:mokadasa-al-safer",
+      "source_book": "zelena",
+      "target_entity": "masudi-jusuf",
+      "count": 1,
+      "pages": [
+       163
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:muavija-dr-abu-kabir",
+      "source_book": "zelena",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       164
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:muavija-dr-abu-kabir",
+      "source_book": "zelena",
+      "target_entity": "halevi-jehuda",
+      "count": 2,
+      "pages": [
+       164,
+       172
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:mustaj-beg-sabljak",
+      "source_book": "zelena",
+      "target_entity": "koen-samuel",
+      "count": 2,
+      "pages": [
+       173,
+       174
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:odlomak-iz-basre",
+      "source_book": "zelena",
+      "target_entity": "lovci-snova",
+      "count": 1,
+      "pages": [
+       174
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:odlomak-iz-basre",
+      "source_book": "zelena",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       174
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:prstomet",
+      "source_book": "zelena",
+      "target_entity": "masudi-jusuf",
+      "count": 1,
+      "pages": [
+       175
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:hazari",
+      "source_book": "zelena",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       179
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:hazari",
+      "source_book": "zelena",
+      "target_entity": "kagan",
+      "count": 6,
+      "pages": [
+       176,
+       177,
+       179,
+       181,
+       182
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:hazari",
+      "source_book": "zelena",
+      "target_entity": "lovci-snova",
+      "count": 1,
+      "pages": [
+       179
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zelena:hazari",
+      "source_book": "zelena",
+      "target_entity": "ku",
+      "count": 1,
+      "pages": [
+       180
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:hazari",
+      "source_book": "zelena",
+      "target_entity": "masudi-jusuf",
+      "count": 2,
+      "pages": [
+       176,
+       177
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:hazarska-polemika",
+      "source_book": "zelena",
+      "target_entity": "ateh",
+      "count": 3,
+      "pages": [
+       184,
+       185,
+       186
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:hazarska-polemika",
+      "source_book": "zelena",
+      "target_entity": "kagan",
+      "count": 10,
+      "pages": [
+       184,
+       185,
+       186,
+       187
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:hazarska-polemika",
+      "source_book": "zelena",
+      "target_entity": "al-bekri-spanjard",
+      "count": 1,
+      "pages": [
+       184
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zelena:hazarska-polemika",
+      "source_book": "zelena",
+      "target_entity": "kora-farabi",
+      "count": 4,
+      "pages": [
+       184,
+       187
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "kagan",
+      "count": 2,
+      "pages": [
+       190,
+       191
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "hazarska-polemika",
+      "count": 2,
+      "pages": [
+       190
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "brankovic-avram",
+      "count": 2,
+      "pages": [
+       191,
+       193
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "lovci-snova",
+      "count": 2,
+      "pages": [
+       192
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "mokadasa-al-safer",
+      "count": 2,
+      "pages": [
+       190
+      ],
+      "target_books": [
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 2,
+      "pages": [
+       189,
+       191
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "koen-samuel",
+      "count": 8,
+      "pages": [
+       192,
+       193,
+       194
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "lukarevic-efrosinija",
+      "count": 4,
+      "pages": [
+       194
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "sangari-isak",
+      "count": 1,
+      "pages": [
+       190
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:ateh",
+      "source_book": "zuta",
+      "target_entity": "halevi-jehuda",
+      "count": 1,
+      "pages": [
+       190
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:kagan",
+      "source_book": "zuta",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       199
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:kagan",
+      "source_book": "zuta",
+      "target_entity": "hazarska-polemika",
+      "count": 1,
+      "pages": [
+       199
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:kagan",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       199
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:kagan",
+      "source_book": "zuta",
+      "target_entity": "koen-samuel",
+      "count": 1,
+      "pages": [
+       199
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "kagan",
+      "count": 1,
+      "pages": [
+       217
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "brankovic-avram",
+      "count": 2,
+      "pages": [
+       223
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "masudi-jusuf",
+      "count": 10,
+      "pages": [
+       223,
+       224,
+       226,
+       227
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "mustaj-beg-sabljak",
+      "count": 7,
+      "pages": [
+       201,
+       220,
+       221,
+       222,
+       223,
+       224
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       227
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "lukarevic-efrosinija",
+      "count": 21,
+      "pages": [
+       203,
+       204,
+       205,
+       206,
+       207,
+       209,
+       219,
+       220
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "sangari-isak",
+      "count": 1,
+      "pages": [
+       217
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "tibon-jehuda-ibn",
+      "count": 1,
+      "pages": [
+       213
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:koen-samuel",
+      "source_book": "zuta",
+      "target_entity": "halevi-jehuda",
+      "count": 6,
+      "pages": [
+       213,
+       216,
+       217
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:liber-kosri",
+      "source_book": "zuta",
+      "target_entity": "halevi-jehuda",
+      "count": 5,
+      "pages": [
+       227,
+       228
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:lukarevic-efrosinija",
+      "source_book": "zuta",
+      "target_entity": "koen-samuel",
+      "count": 3,
+      "pages": [
+       229,
+       230
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:mokadasa-al-safer",
+      "source_book": "zuta",
+      "target_entity": "ateh",
+      "count": 6,
+      "pages": [
+       232,
+       233,
+       234
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:mokadasa-al-safer",
+      "source_book": "zuta",
+      "target_entity": "kagan",
+      "count": 6,
+      "pages": [
+       233
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:mokadasa-al-safer",
+      "source_book": "zuta",
+      "target_entity": "lovci-snova",
+      "count": 1,
+      "pages": [
+       232
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:mokadasa-al-safer",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       233
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:sangari-isak",
+      "source_book": "zuta",
+      "target_entity": "kagan",
+      "count": 4,
+      "pages": [
+       235,
+       236
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:sangari-isak",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       236
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:sangari-isak",
+      "source_book": "zuta",
+      "target_entity": "halevi-jehuda",
+      "count": 2,
+      "pages": [
+       235
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:tibon-jehuda-ibn",
+      "source_book": "zuta",
+      "target_entity": "halevi-jehuda",
+      "count": 1,
+      "pages": [
+       237
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazari",
+      "source_book": "zuta",
+      "target_entity": "kagan",
+      "count": 8,
+      "pages": [
+       238,
+       239,
+       240,
+       243
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazari",
+      "source_book": "zuta",
+      "target_entity": "hazarska-polemika",
+      "count": 1,
+      "pages": [
+       239
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazari",
+      "source_book": "zuta",
+      "target_entity": "celarevo",
+      "count": 1,
+      "pages": [
+       238
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:hazari",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 1,
+      "pages": [
+       239
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazari",
+      "source_book": "zuta",
+      "target_entity": "sangari-isak",
+      "count": 1,
+      "pages": [
+       239
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazari",
+      "source_book": "zuta",
+      "target_entity": "halevi-jehuda",
+      "count": 1,
+      "pages": [
+       238
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazarska-polemika",
+      "source_book": "zuta",
+      "target_entity": "ateh",
+      "count": 3,
+      "pages": [
+       247,
+       248
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazarska-polemika",
+      "source_book": "zuta",
+      "target_entity": "kagan",
+      "count": 28,
+      "pages": [
+       245,
+       246,
+       247,
+       248,
+       249,
+       250,
+       251
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazarska-polemika",
+      "source_book": "zuta",
+      "target_entity": "masudi-jusuf",
+      "count": 1,
+      "pages": [
+       251
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:hazarska-polemika",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 3,
+      "pages": [
+       246,
+       247
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazarska-polemika",
+      "source_book": "zuta",
+      "target_entity": "sangari-isak",
+      "count": 2,
+      "pages": [
+       247,
+       249
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazarska-polemika",
+      "source_book": "zuta",
+      "target_entity": "halevi-jehuda",
+      "count": 3,
+      "pages": [
+       247,
+       249,
+       250
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:hazarski-cup",
+      "source_book": "zuta",
+      "target_entity": "mokadasa-al-safer",
+      "count": 2,
+      "pages": [
+       251
+      ],
+      "target_books": [
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:halevi-jehuda",
+      "source_book": "zuta",
+      "target_entity": "kagan",
+      "count": 2,
+      "pages": [
+       254
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:halevi-jehuda",
+      "source_book": "zuta",
+      "target_entity": "hazarska-polemika",
+      "count": 1,
+      "pages": [
+       252
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:halevi-jehuda",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 2,
+      "pages": [
+       256,
+       257
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:halevi-jehuda",
+      "source_book": "zuta",
+      "target_entity": "koen-samuel",
+      "count": 1,
+      "pages": [
+       256
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:halevi-jehuda",
+      "source_book": "zuta",
+      "target_entity": "liber-kosri",
+      "count": 1,
+      "pages": [
+       257
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:halevi-jehuda",
+      "source_book": "zuta",
+      "target_entity": "sangari-isak",
+      "count": 1,
+      "pages": [
+       255
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:halevi-jehuda",
+      "source_book": "zuta",
+      "target_entity": "tibon-jehuda-ibn",
+      "count": 1,
+      "pages": [
+       255
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "kagan",
+      "count": 3,
+      "pages": [
+       266,
+       276
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "hazarska-polemika",
+      "count": 2,
+      "pages": [
+       259,
+       277
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "metodije-solunski",
+      "count": 5,
+      "pages": [
+       266,
+       267,
+       269
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "suk-dr-isajlo",
+      "count": 13,
+      "pages": [
+       270,
+       271,
+       277,
+       278
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "cirilo",
+      "count": 39,
+      "pages": [
+       266,
+       267,
+       269,
+       273,
+       274,
+       275,
+       276,
+       277,
+       278
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "muavija-dr-abu-kabir",
+      "count": 27,
+      "pages": [
+       264,
+       265,
+       268,
+       269,
+       272,
+       273,
+       274,
+       275,
+       277,
+       278
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": true
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "daubmanus-joanes",
+      "count": 3,
+      "pages": [
+       271,
+       277
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "liber-kosri",
+      "count": 1,
+      "pages": [
+       278
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zuta:sulc-dr-dorota",
+      "source_book": "zuta",
+      "target_entity": "halevi-jehuda",
+      "count": 16,
+      "pages": [
+       274,
+       275,
+       276,
+       277,
+       278
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       294
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "brankovic-avram",
+      "count": 10,
+      "pages": [
+       290,
+       293,
+       294,
+       295,
+       298,
+       299,
+       300
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "lovci-snova",
+      "count": 1,
+      "pages": [
+       296
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "sevast-nikon",
+      "count": 42,
+      "pages": [
+       284,
+       285,
+       286,
+       287,
+       290,
+       292,
+       293,
+       294,
+       295,
+       299,
+       300
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "skila-averkije",
+      "count": 2,
+      "pages": [
+       299
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "cirilo",
+      "count": 1,
+      "pages": [
+       282
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "masudi-jusuf",
+      "count": 11,
+      "pages": [
+       290,
+       293,
+       298,
+       299,
+       300
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "mustaj-beg-sabljak",
+      "count": 2,
+      "pages": [
+       289
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "daubmanus-joanes",
+      "count": 2,
+      "pages": [
+       300
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_I",
+      "source_book": "appendix",
+      "target_entity": "teoktist-nikoljski",
+      "count": 3,
+      "pages": [
+       282
+      ],
+      "target_books": [
+       "appendix"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_II",
+      "source_book": "appendix",
+      "target_entity": "ateh",
+      "count": 3,
+      "pages": [
+       302,
+       305,
+       307
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_II",
+      "source_book": "appendix",
+      "target_entity": "suk-dr-isajlo",
+      "count": 5,
+      "pages": [
+       305,
+       307
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_II",
+      "source_book": "appendix",
+      "target_entity": "muavija-dr-abu-kabir",
+      "count": 24,
+      "pages": [
+       302,
+       304,
+       305,
+       306,
+       307
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "appendix_II",
+      "source_book": "appendix",
+      "target_entity": "sulc-dr-dorota",
+      "count": 21,
+      "pages": [
+       302,
+       304,
+       305,
+       306,
+       307
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "zavrsna_napomena",
+      "source_book": "appendix",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       308
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "ateh",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "kagan",
+      "count": 6,
+      "pages": [
+       8,
+       17
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "hazarska-polemika",
+      "count": 3,
+      "pages": [
+       6,
+       9,
+       17
+      ],
+      "target_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "metodije-solunski",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "sevast-nikon",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "suk-dr-isajlo",
+      "count": 3,
+      "pages": [
+       13,
+       17
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "cirilo",
+      "count": 4,
+      "pages": [
+       8,
+       15,
+       17
+      ],
+      "target_books": [
+       "crvena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "aksani-jabir-ibn",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "al-bekri-spanjard",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "masudi-jusuf",
+      "count": 3,
+      "pages": [
+       15,
+       17
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "muavija-dr-abu-kabir",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "zelena"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "daubmanus-joanes",
+      "count": 20,
+      "pages": [
+       7,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "koen-samuel",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "lukarevic-efrosinija",
+      "count": 2,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "sangari-isak",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "halevi-jehuda",
+      "count": 3,
+      "pages": [
+       8,
+       15,
+       17
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "sulc-dr-dorota",
+      "count": 1,
+      "pages": [
+       17
+      ],
+      "target_books": [
+       "zuta"
+      ],
+      "cross_book": false
+     },
+     {
+      "source": "prethodne_napomene",
+      "source_book": "front",
+      "target_entity": "teoktist-nikoljski",
+      "count": 1,
+      "pages": [
+       10
+      ],
+      "target_books": [
+       "appendix"
+      ],
+      "cross_book": false
+     }
+    ],
+    "entity_links": [
+     {
+      "source": "hazarska-polemika",
+      "target": "kagan",
+      "count": 61,
+      "from_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "sevast-nikon",
+      "count": 42,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "cirilo",
+      "count": 39,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "koen-samuel",
+      "count": 34,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "muavija-dr-abu-kabir",
+      "count": 27,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "appendix_II",
+      "target": "muavija-dr-abu-kabir",
+      "count": 24,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "kagan",
+      "count": 23,
+      "from_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "sevast-nikon",
+      "count": 21,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "lukarevic-efrosinija",
+      "count": 21,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "appendix_II",
+      "target": "sulc-dr-dorota",
+      "count": 21,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "daubmanus-joanes",
+      "count": 20,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "cirilo",
+      "count": 19,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "skila-averkije",
+      "count": 16,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "halevi-jehuda",
+      "count": 16,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "metodije-solunski",
+      "target": "cirilo",
+      "count": 14,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "masudi-jusuf",
+      "count": 13,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "suk-dr-isajlo",
+      "count": 13,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "aksani-jabir-ibn",
+      "count": 11,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "masudi-jusuf",
+      "count": 11,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "ateh",
+      "count": 10,
+      "from_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "masudi-jusuf",
+      "count": 10,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "brankovic-avram",
+      "count": 10,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "kora-farabi",
+      "target": "kagan",
+      "count": 8,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "koen-samuel",
+      "count": 8,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "mokadasa-al-safer",
+      "target": "ateh",
+      "count": 7,
+      "from_books": [
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "mokadasa-al-safer",
+      "target": "kagan",
+      "count": 7,
+      "from_books": [
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "mustaj-beg-sabljak",
+      "count": 7,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "cirilo",
+      "target": "kagan",
+      "count": 6,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "cirilo",
+      "target": "metodije-solunski",
+      "count": 6,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "brankovic-avram",
+      "count": 6,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "halevi-jehuda",
+      "count": 6,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "kagan",
+      "count": 6,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "kagan",
+      "count": 5,
+      "from_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "daubmanus-joanes",
+      "count": 5,
+      "from_books": [
+       "crvena",
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "daubmanus-joanes",
+      "count": 5,
+      "from_books": [
+       "crvena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "prstomet",
+      "count": 5,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "liber-kosri",
+      "target": "halevi-jehuda",
+      "count": 5,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "metodije-solunski",
+      "count": 5,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "appendix_II",
+      "target": "suk-dr-isajlo",
+      "count": 5,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "kagan",
+      "target": "ateh",
+      "count": 4,
+      "from_books": [
+       "crvena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "lovci-snova",
+      "target": "mokadasa-al-safer",
+      "count": 4,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "sevast-nikon",
+      "target": "teoktist-nikoljski",
+      "count": 4,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "skila-averkije",
+      "target": "masudi-jusuf",
+      "count": 4,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "kora-farabi",
+      "count": 4,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "lukarevic-efrosinija",
+      "count": 4,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "sangari-isak",
+      "target": "kagan",
+      "count": 4,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "cirilo",
+      "count": 4,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "cirilo",
+      "count": 3,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "mustaj-beg-sabljak",
+      "count": 3,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "lovci-snova",
+      "target": "ateh",
+      "count": 3,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "cirilo",
+      "target": "daubmanus-joanes",
+      "count": 3,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "daubmanus-joanes",
+      "count": 3,
+      "from_books": [
+       "crvena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "al-bekri-spanjard",
+      "target": "kagan",
+      "count": 3,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "lovci-snova",
+      "count": 3,
+      "from_books": [
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "masudi-jusuf",
+      "count": 3,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "mokadasa-al-safer",
+      "count": 3,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "lukarevic-efrosinija",
+      "target": "koen-samuel",
+      "count": 3,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "halevi-jehuda",
+      "count": 3,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "kagan",
+      "count": 3,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "daubmanus-joanes",
+      "count": 3,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "teoktist-nikoljski",
+      "count": 3,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "appendix_II",
+      "target": "ateh",
+      "count": 3,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "hazarska-polemika",
+      "count": 3,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "suk-dr-isajlo",
+      "count": 3,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "masudi-jusuf",
+      "count": 3,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "halevi-jehuda",
+      "count": 3,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "cirilo",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "metodije-solunski",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "koen-samuel",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "halevi-jehuda",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "teoktist-nikoljski",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "lovci-snova",
+      "target": "kagan",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "metodije-solunski",
+      "target": "kagan",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "metodije-solunski",
+      "target": "hazarska-polemika",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "metodije-solunski",
+      "target": "daubmanus-joanes",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "skila-averkije",
+      "target": "brankovic-avram",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "suk-dr-isajlo",
+      "target": "celarevo",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "suk-dr-isajlo",
+      "target": "daubmanus-joanes",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "hazarska-polemika",
+      "count": 2,
+      "from_books": [
+       "crvena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "cirilo",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "metodije-solunski",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "celarevo",
+      "target": "suk-dr-isajlo",
+      "count": 2,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "aksani-jabir-ibn",
+      "target": "sevast-nikon",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "al-bekri-spanjard",
+      "target": "hazarska-polemika",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "ku",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "kagan",
+      "target": "kora-farabi",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "kora-farabi",
+      "target": "al-bekri-spanjard",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ku",
+      "target": "ateh",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "ateh",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "kagan",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "kora-farabi",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "ku",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "liber-kosri",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "mokadasa-al-safer",
+      "target": "lovci-snova",
+      "count": 2,
+      "from_books": [
+       "zelena",
+       "zuta"
+      ]
+     },
+     {
+      "source": "muavija-dr-abu-kabir",
+      "target": "halevi-jehuda",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "mustaj-beg-sabljak",
+      "target": "koen-samuel",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "masudi-jusuf",
+      "count": 2,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "hazarska-polemika",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "brankovic-avram",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "mokadasa-al-safer",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "brankovic-avram",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "sangari-isak",
+      "target": "halevi-jehuda",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "sangari-isak",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazarski-cup",
+      "target": "mokadasa-al-safer",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "halevi-jehuda",
+      "target": "kagan",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "halevi-jehuda",
+      "target": "daubmanus-joanes",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "hazarska-polemika",
+      "count": 2,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "skila-averkije",
+      "count": 2,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "mustaj-beg-sabljak",
+      "count": 2,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "daubmanus-joanes",
+      "count": 2,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "lukarevic-efrosinija",
+      "count": 2,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "kagan",
+      "count": 1,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "brankovic-avram",
+      "target": "stolpnik",
+      "count": 1,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "metodije-solunski",
+      "target": "ateh",
+      "count": 1,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "sevast-nikon",
+      "target": "brankovic-avram",
+      "count": 1,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "skila-averkije",
+      "target": "koen-samuel",
+      "count": 1,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "stolpnik",
+      "target": "brankovic-avram",
+      "count": 1,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "cirilo",
+      "target": "hazarska-polemika",
+      "count": 1,
+      "from_books": [
+       "crvena"
+      ]
+     },
+     {
+      "source": "aksani-jabir-ibn",
+      "target": "brankovic-avram",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "aksani-jabir-ibn",
+      "target": "masudi-jusuf",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "aksani-jabir-ibn",
+      "target": "prstomet",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "al-bekri-spanjard",
+      "target": "masudi-jusuf",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "al-bekri-spanjard",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "ibn-hadras",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "kora-farabi",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ibn-hadras",
+      "target": "ateh",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "kora-farabi",
+      "target": "ateh",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "kora-farabi",
+      "target": "hazarska-polemika",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ku",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "stolpnik",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "lovci-snova",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "skila-averkije",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "ibn-hadras",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "masudi-jusuf",
+      "target": "teoktist-nikoljski",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "mokadasa-al-safer",
+      "target": "masudi-jusuf",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "muavija-dr-abu-kabir",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "odlomak-iz-basre",
+      "target": "lovci-snova",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "odlomak-iz-basre",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "prstomet",
+      "target": "masudi-jusuf",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "ateh",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "lovci-snova",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "ku",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "al-bekri-spanjard",
+      "count": 1,
+      "from_books": [
+       "zelena"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "sangari-isak",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "ateh",
+      "target": "halevi-jehuda",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "kagan",
+      "target": "hazarska-polemika",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "kagan",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "kagan",
+      "target": "koen-samuel",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "kagan",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "sangari-isak",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "koen-samuel",
+      "target": "tibon-jehuda-ibn",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "mokadasa-al-safer",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "sangari-isak",
+      "target": "daubmanus-joanes",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "tibon-jehuda-ibn",
+      "target": "halevi-jehuda",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "celarevo",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "sangari-isak",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazari",
+      "target": "halevi-jehuda",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "hazarska-polemika",
+      "target": "masudi-jusuf",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "halevi-jehuda",
+      "target": "hazarska-polemika",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "halevi-jehuda",
+      "target": "koen-samuel",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "halevi-jehuda",
+      "target": "liber-kosri",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "halevi-jehuda",
+      "target": "sangari-isak",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "halevi-jehuda",
+      "target": "tibon-jehuda-ibn",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "sulc-dr-dorota",
+      "target": "liber-kosri",
+      "count": 1,
+      "from_books": [
+       "zuta"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "ateh",
+      "count": 1,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "lovci-snova",
+      "count": 1,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "appendix_I",
+      "target": "cirilo",
+      "count": 1,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "zavrsna_napomena",
+      "target": "ateh",
+      "count": 1,
+      "from_books": [
+       "appendix"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "ateh",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "metodije-solunski",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "sevast-nikon",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "aksani-jabir-ibn",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "al-bekri-spanjard",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "muavija-dr-abu-kabir",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "koen-samuel",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "sangari-isak",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "sulc-dr-dorota",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     },
+     {
+      "source": "prethodne_napomene",
+      "target": "teoktist-nikoljski",
+      "count": 1,
+      "from_books": [
+       "front"
+      ]
+     }
+    ]
+   }

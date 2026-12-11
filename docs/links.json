@@ -1,0 +1,309 @@
+{
+ "intro": {
+  "prethodne_napomene": [
+   "daubmanus-joanes",
+   "kagan",
+   "cirilo",
+   "hazarska-polemika",
+   "suk-dr-isajlo",
+   "masudi-jusuf",
+   "halevi-jehuda",
+   "lukarevic-efrosinija",
+   "ateh",
+   "metodije-solunski",
+   "sevast-nikon",
+   "aksani-jabir-ibn",
+   "al-bekri-spanjard",
+   "muavija-dr-abu-kabir",
+   "koen-samuel",
+   "sangari-isak",
+   "sulc-dr-dorota",
+   "appendix_I"
+  ]
+ },
+ "crvena": {
+  "ateh": [
+   "kagan",
+   "cirilo",
+   "daubmanus-joanes"
+  ],
+  "brankovic-avram": [
+   "sevast-nikon",
+   "skila-averkije",
+   "masudi-jusuf",
+   "cirilo",
+   "mustaj-beg-sabljak",
+   "metodije-solunski",
+   "koen-samuel",
+   "halevi-jehuda",
+   "appendix_I",
+   "kagan",
+   "stolpnik"
+  ],
+  "brankovic-grgur": [],
+  "kagan": [
+   "ateh"
+  ],
+  "lovci-snova": [
+   "mokadasa-al-safer",
+   "ateh",
+   "kagan"
+  ],
+  "metodije-solunski": [
+   "cirilo",
+   "kagan",
+   "hazarska-polemika",
+   "lovci-snova",
+   "daubmanus-joanes",
+   "ateh"
+  ],
+  "sevast-nikon": [
+   "appendix_I",
+   "brankovic-avram"
+  ],
+  "skila-averkije": [
+   "masudi-jusuf",
+   "brankovic-avram",
+   "koen-samuel"
+  ],
+  "stolpnik": [
+   "brankovic-avram"
+  ],
+  "suk-dr-isajlo": [
+   "celarevo",
+   "daubmanus-joanes"
+  ],
+  "cirilo": [
+   "kagan",
+   "metodije-solunski",
+   "daubmanus-joanes",
+   "hazarska-polemika"
+  ],
+  "hazari": [
+   "kagan",
+   "cirilo",
+   "daubmanus-joanes",
+   "hazarska-polemika",
+   "lovci-snova"
+  ],
+  "hazarska-polemika": [
+   "kagan",
+   "cirilo",
+   "ateh",
+   "metodije-solunski",
+   "daubmanus-joanes"
+  ],
+  "celarevo": [
+   "suk-dr-isajlo"
+  ]
+ },
+ "zelena": {
+  "aksani-jabir-ibn": [
+   "sevast-nikon",
+   "brankovic-avram",
+   "lovci-snova",
+   "masudi-jusuf",
+   "prstomet"
+  ],
+  "al-bekri-spanjard": [
+   "kagan",
+   "hazarska-polemika",
+   "masudi-jusuf",
+   "daubmanus-joanes"
+  ],
+  "ateh": [
+   "lovci-snova",
+   "masudi-jusuf",
+   "ku",
+   "kagan",
+   "ibn-hadras",
+   "kora-farabi",
+   "daubmanus-joanes"
+  ],
+  "zidar-muzike": [],
+  "ibn-hadras": [
+   "ateh"
+  ],
+  "kagan": [
+   "lovci-snova",
+   "kora-farabi"
+  ],
+  "kora-farabi": [
+   "kagan",
+   "al-bekri-spanjard",
+   "ateh",
+   "hazarska-polemika"
+  ],
+  "ku": [
+   "ateh",
+   "daubmanus-joanes"
+  ],
+  "masudi-jusuf": [
+   "koen-samuel",
+   "lovci-snova",
+   "aksani-jabir-ibn",
+   "brankovic-avram",
+   "prstomet",
+   "mokadasa-al-safer",
+   "ateh",
+   "kagan",
+   "kora-farabi",
+   "ku",
+   "liber-kosri",
+   "stolpnik",
+   "skila-averkije",
+   "ibn-hadras",
+   "daubmanus-joanes",
+   "appendix_I"
+  ],
+  "mokadasa-al-safer": [
+   "ateh",
+   "kagan",
+   "lovci-snova",
+   "masudi-jusuf"
+  ],
+  "muavija-dr-abu-kabir": [
+   "halevi-jehuda",
+   "daubmanus-joanes"
+  ],
+  "mustaj-beg-sabljak": [
+   "koen-samuel"
+  ],
+  "odlomak-iz-basre": [
+   "lovci-snova",
+   "daubmanus-joanes"
+  ],
+  "prstomet": [
+   "masudi-jusuf"
+  ],
+  "hazari": [
+   "kagan",
+   "lovci-snova",
+   "masudi-jusuf",
+   "ateh",
+   "ku"
+  ],
+  "hazarska-polemika": [
+   "kagan",
+   "kora-farabi",
+   "ateh",
+   "lovci-snova",
+   "al-bekri-spanjard"
+  ]
+ },
+ "zuta": {
+  "ateh": [
+   "koen-samuel",
+   "lukarevic-efrosinija",
+   "kagan",
+   "hazarska-polemika",
+   "brankovic-avram",
+   "lovci-snova",
+   "mokadasa-al-safer",
+   "daubmanus-joanes",
+   "sangari-isak",
+   "halevi-jehuda"
+  ],
+  "daubmanus-joanes": [],
+  "kagan": [
+   "ateh",
+   "hazarska-polemika",
+   "daubmanus-joanes",
+   "koen-samuel"
+  ],
+  "koen-samuel": [
+   "lukarevic-efrosinija",
+   "masudi-jusuf",
+   "mustaj-beg-sabljak",
+   "halevi-jehuda",
+   "brankovic-avram",
+   "lovci-snova",
+   "kagan",
+   "daubmanus-joanes",
+   "sangari-isak",
+   "tibon-jehuda-ibn"
+  ],
+  "liber-kosri": [
+   "halevi-jehuda"
+  ],
+  "lukarevic-efrosinija": [
+   "koen-samuel"
+  ],
+  "mokadasa-al-safer": [
+   "ateh",
+   "kagan",
+   "lovci-snova",
+   "daubmanus-joanes"
+  ],
+  "sangari-isak": [
+   "kagan",
+   "halevi-jehuda",
+   "daubmanus-joanes"
+  ],
+  "tibon-jehuda-ibn": [
+   "halevi-jehuda"
+  ],
+  "hazari": [
+   "kagan",
+   "hazarska-polemika",
+   "celarevo",
+   "daubmanus-joanes",
+   "sangari-isak",
+   "halevi-jehuda"
+  ],
+  "hazarska-polemika": [
+   "kagan",
+   "ateh",
+   "daubmanus-joanes",
+   "halevi-jehuda",
+   "sangari-isak",
+   "masudi-jusuf"
+  ],
+  "hazarski-cup": [
+   "mokadasa-al-safer"
+  ],
+  "halevi-jehuda": [
+   "kagan",
+   "daubmanus-joanes",
+   "hazarska-polemika",
+   "koen-samuel",
+   "liber-kosri",
+   "sangari-isak",
+   "tibon-jehuda-ibn"
+  ],
+  "sulc-dr-dorota": [
+   "cirilo",
+   "muavija-dr-abu-kabir",
+   "halevi-jehuda",
+   "suk-dr-isajlo",
+   "metodije-solunski",
+   "kagan",
+   "daubmanus-joanes",
+   "hazarska-polemika",
+   "liber-kosri"
+  ]
+ },
+ "appendix": {
+  "appendix_I": [
+   "sevast-nikon",
+   "masudi-jusuf",
+   "brankovic-avram",
+   "lovci-snova",
+   "appendix_I",
+   "skila-averkije",
+   "mustaj-beg-sabljak",
+   "daubmanus-joanes",
+   "ateh",
+   "cirilo"
+  ],
+  "appendix_II": [
+   "muavija-dr-abu-kabir",
+   "sulc-dr-dorota",
+   "suk-dr-isajlo",
+   "ateh"
+  ],
+  "zavrsna_napomena": [
+   "ateh"
+  ]
+ }
+}

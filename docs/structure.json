@@ -1,0 +1,570 @@
+{
+    "title": "Hazarski rečnik (Milorad Pavić) — ženski primerak",
+    "pdf_pages": 312,
+    "note": "Structure only (titles, order, page ranges). Page numbers are PDF page indices (1-based); end_page of an entry may equal the start_page of the next one.",
+    "symbols": "Per \"Način korišćenja rečnika\" (p.15-17): cross marks are a cross (-> Red/Christian book), a crescent (-> Green/Islamic), a Star of David (-> Yellow/Hebrew); a triangle marks entries present in all three books (Ateh, Kagan, Hazarska polemika, Hazari); A marks the appendices. Only ~70 pages of this PDF still carry the symbol images, so cross-references are NOT included here.",
+    "same_entity_in_several_books": {
+     "ateh": [
+      "crvena:ateh",
+      "zelena:ateh",
+      "zuta:ateh"
+     ],
+     "kagan": [
+      "crvena:kagan",
+      "zelena:kagan",
+      "zuta:kagan"
+     ],
+     "hazari": [
+      "crvena:hazari",
+      "zelena:hazari",
+      "zuta:hazari"
+     ],
+     "hazarska-polemika": [
+      "crvena:hazarska-polemika",
+      "zelena:hazarska-polemika",
+      "zuta:hazarska-polemika"
+     ],
+     "mokadasa-al-safer": [
+      "zelena:mokadasa-al-safer",
+      "zuta:mokadasa-al-safer"
+     ]
+    },
+    "in_all_three_books": [
+     "ateh",
+     "kagan",
+     "hazari",
+     "hazarska-polemika"
+    ],
+    "front_matter": {
+     "cover": {
+      "pages": [
+       1,
+       2
+      ],
+      "note": "cover + title page; \"ŽENSKI PRIMEREK\" (female copy)"
+     },
+     "daubmanus_title_page": {
+      "pages": [
+       3,
+       3
+      ],
+      "note": "reconstruction of the 1691 Lexicon Cosri title page"
+     },
+     "epigraph": {
+      "pages": [
+       4,
+       4
+      ]
+     },
+     "title_page_lexicon_cosri": {
+      "pages": [
+       5,
+       5
+      ]
+     },
+     "prethodne_napomene": {
+      "title": "Prethodne napomene uz drugo, rekonstruisano i dopunjeno izdanje",
+      "pages": [
+       6,
+       19
+      ],
+      "sections": [
+       {
+        "n": 1,
+        "title": "Istorijat Hazarskog rečnika",
+        "page": 6
+       },
+       {
+        "n": 2,
+        "title": "Sklop rečnika",
+        "page": 12
+       },
+       {
+        "n": 3,
+        "title": "Način korišćenja rečnika",
+        "page": 15
+       },
+       {
+        "n": 4,
+        "title": "Sačuvani odlomci iz predgovora uništenom izdanju iz 1691. godine",
+        "page": 18
+       }
+      ]
+     },
+     "half_title": {
+      "title": "Lexicon Cosri continens colloquium seu disputationem de religione",
+      "pages": [
+       20,
+       20
+      ]
+     }
+    },
+    "books": [
+     {
+      "key": "crvena",
+      "religion": "christian",
+      "symbol": "✝",
+      "pages": [
+       21,
+       114
+      ],
+      "entries": [
+       {
+        "title": "ATEH",
+        "start_page": 22,
+        "pieces": [
+         {
+          "title": "Brzo i sporo ogledalo",
+          "page": 24
+         }
+        ],
+        "end_page": 25,
+        "id": "crvena:ateh",
+        "entity": "ateh"
+       },
+       {
+        "title": "BRANKOVIĆ AVRAM",
+        "start_page": 25,
+        "pieces": [
+         {
+          "title": "Povest o Petkutinu i Kalini",
+          "page": 32
+         }
+        ],
+        "end_page": 55,
+        "id": "crvena:brankovic-avram",
+        "entity": "brankovic-avram"
+       },
+       {
+        "title": "BRANKOVIĆ GRGUR (VIDETI STOLPNIK)",
+        "start_page": 55,
+        "pieces": [],
+        "end_page": 56,
+        "id": "crvena:brankovic-grgur",
+        "entity": "brankovic-grgur",
+        "redirect_to_entity": "stolpnik"
+       },
+       {
+        "title": "KAGAN",
+        "start_page": 56,
+        "pieces": [],
+        "end_page": 58,
+        "id": "crvena:kagan",
+        "entity": "kagan"
+       },
+       {
+        "title": "LOVCI SNOVA",
+        "start_page": 58,
+        "pieces": [],
+        "end_page": 60,
+        "id": "crvena:lovci-snova",
+        "entity": "lovci-snova"
+       },
+       {
+        "title": "METODIJE SOLUNSKI",
+        "start_page": 60,
+        "pieces": [],
+        "end_page": 66,
+        "id": "crvena:metodije-solunski",
+        "entity": "metodije-solunski"
+       },
+       {
+        "title": "SEVAST NIKON",
+        "start_page": 66,
+        "pieces": [],
+        "end_page": 72,
+        "id": "crvena:sevast-nikon",
+        "entity": "sevast-nikon"
+       },
+       {
+        "title": "SKILA AVERKIJE",
+        "start_page": 72,
+        "pieces": [],
+        "end_page": 76,
+        "id": "crvena:skila-averkije",
+        "entity": "skila-averkije"
+       },
+       {
+        "title": "STOLPNIK (GRGUR BRANKOVIĆ)",
+        "start_page": 76,
+        "pieces": [],
+        "end_page": 77,
+        "id": "crvena:stolpnik",
+        "entity": "stolpnik"
+       },
+       {
+        "title": "SUK DR ISAJLO",
+        "start_page": 77,
+        "pieces": [
+         {
+          "title": "Priča o jajetu i gudalu",
+          "page": 85
+         }
+        ],
+        "end_page": 94,
+        "id": "crvena:suk-dr-isajlo",
+        "entity": "suk-dr-isajlo"
+       },
+       {
+        "title": "ĆIRILO (KONSTANTIN SOLUNSKI)",
+        "start_page": 94,
+        "pieces": [],
+        "end_page": 101,
+        "id": "crvena:cirilo",
+        "entity": "cirilo"
+       },
+       {
+        "title": "HAZARI",
+        "start_page": 101,
+        "pieces": [],
+        "end_page": 106,
+        "id": "crvena:hazari",
+        "entity": "hazari"
+       },
+       {
+        "title": "HAZARSKA POLEMIKA",
+        "start_page": 106,
+        "pieces": [],
+        "end_page": 112,
+        "id": "crvena:hazarska-polemika",
+        "entity": "hazarska-polemika"
+       },
+       {
+        "title": "ĆELAREVO",
+        "start_page": 112,
+        "pieces": [],
+        "end_page": 114,
+        "id": "crvena:celarevo",
+        "entity": "celarevo"
+       }
+      ]
+     },
+     {
+      "key": "zelena",
+      "religion": "islamic",
+      "symbol": "☪",
+      "pages": [
+       115,
+       187
+      ],
+      "entries": [
+       {
+        "title": "AKŠANI, JABIR IBN",
+        "start_page": 116,
+        "pieces": [],
+        "end_page": 120,
+        "id": "zelena:aksani-jabir-ibn",
+        "entity": "aksani-jabir-ibn"
+       },
+       {
+        "title": "AL BEKRI, SPANJARD",
+        "start_page": 120,
+        "pieces": [],
+        "end_page": 123,
+        "id": "zelena:al-bekri-spanjard",
+        "entity": "al-bekri-spanjard"
+       },
+       {
+        "title": "ATEH",
+        "start_page": 123,
+        "pieces": [],
+        "end_page": 126,
+        "id": "zelena:ateh",
+        "entity": "ateh"
+       },
+       {
+        "title": "ZIDAR MUZIKE",
+        "start_page": 126,
+        "pieces": [],
+        "end_page": 127,
+        "id": "zelena:zidar-muzike",
+        "entity": "zidar-muzike"
+       },
+       {
+        "title": "IBN (ABU) HADRAŠ",
+        "start_page": 127,
+        "pieces": [],
+        "end_page": 128,
+        "id": "zelena:ibn-hadras",
+        "entity": "ibn-hadras"
+       },
+       {
+        "title": "KAGAN",
+        "start_page": 128,
+        "pieces": [],
+        "end_page": 130,
+        "id": "zelena:kagan",
+        "entity": "kagan"
+       },
+       {
+        "title": "KORA, FARABI",
+        "start_page": 130,
+        "pieces": [
+         {
+          "title": "Zapis o putnici i školi",
+          "page": 133
+         }
+        ],
+        "end_page": 135,
+        "id": "zelena:kora-farabi",
+        "entity": "kora-farabi"
+       },
+       {
+        "title": "KU",
+        "start_page": 135,
+        "pieces": [],
+        "end_page": 136,
+        "id": "zelena:ku",
+        "entity": "ku"
+       },
+       {
+        "title": "MASUDI JUSUF",
+        "start_page": 136,
+        "pieces": [
+         {
+          "title": "Povest o Adamu Ruhaniju",
+          "page": 141
+         },
+         {
+          "title": "Povest o smrtima dece",
+          "page": 155
+         }
+        ],
+        "end_page": 163,
+        "id": "zelena:masudi-jusuf",
+        "entity": "masudi-jusuf"
+       },
+       {
+        "title": "MOKADASA AL SAFER",
+        "start_page": 163,
+        "pieces": [],
+        "end_page": 164,
+        "id": "zelena:mokadasa-al-safer",
+        "entity": "mokadasa-al-safer"
+       },
+       {
+        "title": "MUAVIJA, DR ABU-KABIR",
+        "start_page": 164,
+        "pieces": [],
+        "end_page": 172,
+        "id": "zelena:muavija-dr-abu-kabir",
+        "entity": "muavija-dr-abu-kabir"
+       },
+       {
+        "title": "MUSTAJ-BEG SABLJAK",
+        "start_page": 172,
+        "pieces": [],
+        "end_page": 174,
+        "id": "zelena:mustaj-beg-sabljak",
+        "entity": "mustaj-beg-sabljak"
+       },
+       {
+        "title": "ODLOMAK IZ BASRE",
+        "start_page": 174,
+        "pieces": [],
+        "end_page": 175,
+        "id": "zelena:odlomak-iz-basre",
+        "entity": "odlomak-iz-basre"
+       },
+       {
+        "title": "PRSTOMET",
+        "start_page": 175,
+        "pieces": [],
+        "end_page": 176,
+        "id": "zelena:prstomet",
+        "entity": "prstomet"
+       },
+       {
+        "title": "HAZARI",
+        "start_page": 176,
+        "pieces": [],
+        "end_page": 184,
+        "id": "zelena:hazari",
+        "entity": "hazari"
+       },
+       {
+        "title": "HAZARSKA POLEMIKA",
+        "start_page": 184,
+        "pieces": [],
+        "end_page": 187,
+        "id": "zelena:hazarska-polemika",
+        "entity": "hazarska-polemika"
+       }
+      ]
+     },
+     {
+      "key": "zuta",
+      "religion": "judaic",
+      "symbol": "✡",
+      "pages": [
+       188,
+       280
+      ],
+      "entries": [
+       {
+        "title": "ATEH",
+        "start_page": 189,
+        "pieces": [
+         {
+          "title": "VERIDBENI UGOVOR SAMUELA KOENA I LIDISIJE SARUK",
+          "page": 192
+         }
+        ],
+        "end_page": 194,
+        "id": "zuta:ateh",
+        "entity": "ateh"
+       },
+       {
+        "title": "DAUBMANUS JOANES",
+        "start_page": 194,
+        "pieces": [],
+        "end_page": 199,
+        "id": "zuta:daubmanus-joanes",
+        "entity": "daubmanus-joanes"
+       },
+       {
+        "title": "KAGAN",
+        "start_page": 199,
+        "pieces": [],
+        "end_page": 200,
+        "id": "zuta:kagan",
+        "entity": "kagan"
+       },
+       {
+        "title": "KOEN SAMUEL",
+        "start_page": 200,
+        "pieces": [
+         {
+          "title": "Zapis o Adamu Kadmonu",
+          "page": 214
+         }
+        ],
+        "end_page": 227,
+        "id": "zuta:koen-samuel",
+        "entity": "koen-samuel"
+       },
+       {
+        "title": "LIBER KOSRI",
+        "start_page": 227,
+        "pieces": [],
+        "end_page": 229,
+        "id": "zuta:liber-kosri",
+        "entity": "liber-kosri"
+       },
+       {
+        "title": "LUKAREVIĆ (LUCCARI) EFROSINIJA",
+        "start_page": 229,
+        "pieces": [],
+        "end_page": 232,
+        "id": "zuta:lukarevic-efrosinija",
+        "entity": "lukarevic-efrosinija"
+       },
+       {
+        "title": "MOKADASA AL SAFER",
+        "start_page": 232,
+        "pieces": [],
+        "end_page": 234,
+        "id": "zuta:mokadasa-al-safer",
+        "entity": "mokadasa-al-safer"
+       },
+       {
+        "title": "SANGARI ISAK",
+        "start_page": 234,
+        "pieces": [],
+        "end_page": 237,
+        "id": "zuta:sangari-isak",
+        "entity": "sangari-isak"
+       },
+       {
+        "title": "TIBON, JEHUDA IBN",
+        "start_page": 237,
+        "pieces": [],
+        "end_page": 237,
+        "id": "zuta:tibon-jehuda-ibn",
+        "entity": "tibon-jehuda-ibn"
+       },
+       {
+        "title": "HAZARI",
+        "start_page": 237,
+        "pieces": [],
+        "end_page": 245,
+        "id": "zuta:hazari",
+        "entity": "hazari"
+       },
+       {
+        "title": "HAZARSKA POLEMIKA",
+        "start_page": 245,
+        "pieces": [],
+        "end_page": 251,
+        "id": "zuta:hazarska-polemika",
+        "entity": "hazarska-polemika"
+       },
+       {
+        "title": "HAZARSKI ĆUP",
+        "start_page": 251,
+        "pieces": [],
+        "end_page": 252,
+        "id": "zuta:hazarski-cup",
+        "entity": "hazarski-cup"
+       },
+       {
+        "title": "HALEVI JEHUDA",
+        "start_page": 252,
+        "pieces": [],
+        "end_page": 257,
+        "id": "zuta:halevi-jehuda",
+        "entity": "halevi-jehuda"
+       },
+       {
+        "title": "ŠULC DR DOROTA",
+        "start_page": 257,
+        "pieces": [
+         {
+          "title": "P. S (Halevijev izvod iz „Hazarskih beseda“ Konstantina Filosofa)",
+          "page": 278
+         }
+        ],
+        "end_page": 280,
+        "id": "zuta:sulc-dr-dorota",
+        "entity": "sulc-dr-dorota"
+       }
+      ]
+     }
+    ],
+    "back_matter": {
+     "appendix_I": {
+      "title": "Appendix I — Otac Teoktist Nikoljski kao priređivač prvog izdanja Hazarskog rečnika",
+      "pages": [
+       281,
+       300
+      ],
+      "symbol_in_text": "A1"
+     },
+     "appendix_II": {
+      "title": "Appendix II — Izvod iz sudskog zapisnika sa iskazima svedoka u slučaju ubistva dr Abu-Kabira Muavije",
+      "pages": [
+       301,
+       307
+      ],
+      "symbol_in_text": "A2"
+     },
+     "zavrsna_napomena": {
+      "title": "Završna napomena o koristi od ovog rečnika",
+      "pages": [
+       308,
+       310
+      ]
+     },
+     "popis_odrednica": {
+      "title": "Popis odrednica (index of entries)",
+      "pages": [
+       310,
+       312
+      ],
+      "tail_items_not_found_in_body": [
+       "Sanela, Tobacco Road",
+       "BABAC"
+      ]
+     }
+    }
+   }

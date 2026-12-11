@@ -1,0 +1,38 @@
+---
+description: JSON and parser conventions for Hazarski rečnik graph data.
+globs: docs/**/*.{json,py,md}
+alwaysApply: false
+---
+
+# Book data
+
+## Canonical files
+
+| File | Use |
+|------|-----|
+| `links.json` | Full-book directed edges: `{ intro\|crvena\|zelena\|zuta\|appendix: { slug: [slugs] } }` |
+| `structure.json` | Titles, order, page ranges only |
+| `graph.json` | **Author notes only** (`my-path.md` via `parse_hazrec.py`) |
+| `map.json` | Legacy; do not use as primary viewer input |
+
+## Link quality
+
+- Edges come from **name matching** in entry text, not from PDF cross symbols.
+- Do **not** fabricate symbol-accurate arrows.
+- Do **not** add full entry text to JSON.
+
+## Parsing notes (`my-path.md`)
+
+- Markers: `÷` `( ` `×` `§`; `>` references; `->` unread mention; `A1`/`A2` annexes.
+- Regenerate `graph.json` with `python parse_hazrec.py my-path.md graph.json` when notes change.
+
+## Caveats (when interpreting or regenerating links)
+
+- **Hazari** excluded as link target (too frequent).
+- **Kagan**, **Ćirilo**, etc. are high mention-count hubs; counts ≠ deliberate cross-refs.
+- Bare first names may **over-match**.
+- **Lovci snova**: match "lovaca na snove"; hub across many sections.
+
+## Copyright
+
+Structure and cross-entry **references** only. No reproducing Pavić's prose in commits.

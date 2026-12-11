@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazarski rečnik — entity graph</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d12; color: #ddd; font: 13px system-ui, sans-serif; }
+  #g { position: absolute; inset: 0; }
+  #ui { position: absolute; top: 10px; left: 10px; z-index: 2; background: #0b0d12cc; padding: 8px 12px; border-radius: 8px; max-width: 230px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+  label { display: block; margin-top: 4px; }
+  #stat { margin-top: 8px; color: #999; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <b>Hazarski rečnik</b>
+  <div id="legend"></div>
+  <label><input type="checkbox" id="tree" checked> reading tree</label>
+  <label><input type="checkbox" id="ref" checked> cross-references</label>
+  <label><input type="checkbox" id="onlyx"> only cross-book links</label>
+  <div id="stat"></div>
+</div>
+<div id="g"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/3d-force-graph"></script>
+<script>
+const COL = { christian: '#e8b84a', islamic: '#4cc38a', judaic: '#5aa9ff',
+              shared: '#f2f2f2', multi: '#c77dff', annex: '#8a8f98' };
+const show = { tree: true, ref: true, onlyx: false };
+
+document.getElementById('legend').innerHTML = Object.entries(COL)
+  .map(([k, c]) => `<div><span class="dot" style="background:${c}"></span>${k}</div>`).join('');
+
+fetch('graph.json').then(r => r.json()).then(data => {
+  const refs = data.links.filter(l => l.type !== 'tree' && l.type !== 'contains');
+  const x = refs.filter(l => l.cross).length;
+  document.getElementById('stat').textContent =
+    `${data.nodes.length} entities · ${refs.length} references · ${x} cross-book`;
+
+  const vis = l => (l.type === 'tree' ? show.tree : show.ref) && (!show.onlyx || l.cross);
+
+  const Graph = ForceGraph3D()(document.getElementById('g'))
+    .backgroundColor('#0b0d12')
+    .graphData(data)
+    .nodeColor(n => COL[n.group])
+    .nodeVal(n => 1 + n.degree)
+    .nodeRelSize(4)
+    .nodeLabel(n => `<b>${n.id}</b>${n.aliases.length ? ' (' + n.aliases.join(', ') + ')' : ''}<br>`
+      + `${n.group} · appears in: ${n.appears_in.join(', ')}`
+      + (n.notes.length ? '<br>' + n.notes.join('; ') : ''))
+    .linkVisibility(vis)
+    .linkColor(l => l.cross ? '#ff7043' : (l.type === 'tree' ? '#4a5060' : '#9aa3b5'))
+    .linkWidth(l => l.cross ? 1.6 : 0.4)
+    .linkOpacity(0.7)
+    .linkDirectionalArrowLength(l => l.type === 'tree' ? 0 : 3)
+    .linkDirectionalArrowRelPos(1)
+    .onNodeClick(n => {
+      const r = 1 + 80 / Math.hypot(n.x, n.y, n.z);
+      Graph.cameraPosition({ x: n.x * r, y: n.y * r, z: n.z * r }, n, 1500);
+    });
+
+  for (const k of ['tree', 'ref', 'onlyx']) {
+    document.getElementById(k).addEventListener('change', e => {
+      show[k] = e.target.checked;
+      Graph.linkVisibility(l => vis(l));   // new function -> triggers refresh
+    });
+  }
+});
+</script>
+</body>
+</html>

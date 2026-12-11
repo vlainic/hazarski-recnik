@@ -1,0 +1,902 @@
+{
+ "nodes": [
+  {
+   "id": "Hazari",
+   "group": "shared",
+   "books": [],
+   "appears_in": [
+    "christian",
+    "islamic",
+    "judaic"
+   ],
+   "ids": [
+    "1",
+    "2",
+    "3"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 3
+  },
+  {
+   "id": "Cirilo",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian"
+   ],
+   "ids": [
+    "1.1"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 3
+  },
+  {
+   "id": "Kagan",
+   "group": "shared",
+   "books": [],
+   "appears_in": [
+    "christian",
+    "islamic",
+    "judaic"
+   ],
+   "ids": [
+    "1.1.1"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 5
+  },
+  {
+   "id": "Ateh",
+   "group": "shared",
+   "books": [],
+   "appears_in": [
+    "christian",
+    "islamic",
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 5
+  },
+  {
+   "id": "Daubmanus",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "christian",
+    "judaic"
+   ],
+   "ids": [
+    "1.1.1.1"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 2
+  },
+  {
+   "id": "Metodije",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian"
+   ],
+   "ids": [
+    "1.1.2"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 3
+  },
+  {
+   "id": "Lovci Snova",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [
+    "ubiquitous"
+   ],
+   "degree": 2
+  },
+  {
+   "id": "Mokadasa al Safer",
+   "group": "multi",
+   "books": [
+    "islamic",
+    "judaic"
+   ],
+   "appears_in": [
+    "christian",
+    "islamic",
+    "judaic"
+   ],
+   "ids": [
+    "1.1.2.1"
+   ],
+   "aliases": [],
+   "notes": [
+    "×-verzija"
+   ],
+   "flags": [],
+   "degree": 7
+  },
+  {
+   "id": "Brankovic Adam",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian",
+    "judaic"
+   ],
+   "ids": [
+    "1.1.2.1.4.2.3.2"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 5
+  },
+  {
+   "id": "Sevast Nikon",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Skila Avekrije",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "A1",
+   "group": "annex",
+   "books": [],
+   "appears_in": [
+    "annex",
+    "christian",
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 3
+  },
+  {
+   "id": "Grgur Brankovic",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian",
+    "islamic"
+   ],
+   "ids": [
+    "1.1.2.1.4.4"
+   ],
+   "aliases": [
+    "Stolpnik"
+   ],
+   "notes": [],
+   "flags": [],
+   "degree": 2
+  },
+  {
+   "id": "Celarevo",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian",
+    "judaic"
+   ],
+   "ids": [
+    "3.1"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 3
+  },
+  {
+   "id": "Suk dr Isajlo",
+   "group": "christian",
+   "books": [
+    "christian"
+   ],
+   "appears_in": [
+    "christian"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Hazarska polemika",
+   "group": "shared",
+   "books": [],
+   "appears_in": [
+    "christian",
+    "islamic",
+    "judaic"
+   ],
+   "ids": [
+    "4",
+    "5",
+    "6"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Kora Farabi ibn",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [
+    "1.1.2.1.1"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 2
+  },
+  {
+   "id": "Al Bekri",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Ku",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [
+    "1.1.2.1.2"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Ibn Hadras",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [
+    "1.1.2.1.3"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Masudi",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [
+    "1.1.2.1.4"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 7
+  },
+  {
+   "id": "Prstomet",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Koen",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "islamic",
+    "judaic"
+   ],
+   "ids": [
+    "1.1.2.1.4.2"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 4
+  },
+  {
+   "id": "Aksani Jabir ibn",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Muavija, dr Abukabir",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [
+    "unlinked"
+   ],
+   "degree": 0
+  },
+  {
+   "id": "Odlomak iz Basre",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [
+    "unlinked"
+   ],
+   "degree": 0
+  },
+  {
+   "id": "Zidar Muzike",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "islamic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [
+    "unlinked"
+   ],
+   "degree": 0
+  },
+  {
+   "id": "Lukarevic Efrosinija",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [
+    "1.1.2.1.4.2.1"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Sabljak Pasa",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [
+    "uncertain"
+   ],
+   "degree": 1
+  },
+  {
+   "id": "Halevi Jehuda",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [
+    "1.1.2.1.4.2.3"
+   ],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 3
+  },
+  {
+   "id": "Sangari Isak",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Hazarski cup",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [
+    "unlinked"
+   ],
+   "degree": 0
+  },
+  {
+   "id": "Liber Cosri",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Tibon Jehida Ibn",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "Sulc dr Dorota",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [
+    "unlinked"
+   ],
+   "degree": 0
+  },
+  {
+   "id": "Veridbeni ugovor Koena",
+   "group": "judaic",
+   "books": [
+    "judaic"
+   ],
+   "appears_in": [
+    "judaic"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [
+    "unlinked"
+   ],
+   "degree": 0
+  },
+  {
+   "id": "Teoktist Nikoljski",
+   "group": "annex",
+   "books": [],
+   "appears_in": [
+    "annex"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 2
+  },
+  {
+   "id": "Mustaj-beg Sabljak",
+   "group": "islamic",
+   "books": [
+    "islamic"
+   ],
+   "appears_in": [
+    "annex"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "A2",
+   "group": "annex",
+   "books": [],
+   "appears_in": [
+    "annex"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [],
+   "flags": [],
+   "degree": 1
+  },
+  {
+   "id": "sudjenje Dr Sulc",
+   "group": "annex",
+   "books": [],
+   "appears_in": [
+    "annex"
+   ],
+   "ids": [],
+   "aliases": [],
+   "notes": [
+    "necitirano"
+   ],
+   "flags": [],
+   "degree": 1
+  }
+ ],
+ "links": [
+  {
+   "source": "Kagan",
+   "target": "Ateh",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Ateh",
+   "target": "Daubmanus",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Metodije",
+   "target": "Lovci Snova",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Lovci Snova",
+   "target": "Mokadasa al Safer",
+   "type": "ref",
+   "cross": true
+  },
+  {
+   "source": "Brankovic Adam",
+   "target": "Sevast Nikon",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Brankovic Adam",
+   "target": "Skila Avekrije",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Brankovic Adam",
+   "target": "A1",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Celarevo",
+   "target": "Suk dr Isajlo",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Mokadasa al Safer",
+   "target": "Ateh",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Kora Farabi ibn",
+   "target": "Al Bekri",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Masudi",
+   "target": "Prstomet",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Masudi",
+   "target": "Koen",
+   "type": "ref",
+   "cross": true
+  },
+  {
+   "source": "Masudi",
+   "target": "Aksani Jabir ibn",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Masudi",
+   "target": "Grgur Brankovic",
+   "type": "ref",
+   "cross": true
+  },
+  {
+   "source": "Hazarska polemika",
+   "target": "Kagan",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Sabljak Pasa",
+   "target": "A1",
+   "type": "unread",
+   "cross": false
+  },
+  {
+   "source": "Halevi Jehuda",
+   "target": "Kagan",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Ateh",
+   "target": "Sangari Isak",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Ateh",
+   "target": "Brankovic Adam",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Hazari",
+   "target": "Celarevo",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Liber Cosri",
+   "target": "Tibon Jehida Ibn",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "Teoktist Nikoljski",
+   "target": "Mustaj-beg Sabljak",
+   "type": "ref",
+   "cross": false
+  },
+  {
+   "source": "A1",
+   "target": "Teoktist Nikoljski",
+   "type": "contains",
+   "cross": false
+  },
+  {
+   "source": "A2",
+   "target": "sudjenje Dr Sulc",
+   "type": "contains",
+   "cross": false
+  },
+  {
+   "source": "Hazari",
+   "target": "Cirilo",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Cirilo",
+   "target": "Kagan",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Cirilo",
+   "target": "Metodije",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Halevi Jehuda",
+   "target": "Brankovic Adam",
+   "type": "tree",
+   "cross": true
+  },
+  {
+   "source": "Masudi",
+   "target": "Grgur Brankovic",
+   "type": "tree",
+   "cross": true
+  },
+  {
+   "source": "Hazari",
+   "target": "Celarevo",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Metodije",
+   "target": "Mokadasa al Safer",
+   "type": "tree",
+   "cross": true
+  },
+  {
+   "source": "Mokadasa al Safer",
+   "target": "Kora Farabi ibn",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Mokadasa al Safer",
+   "target": "Ku",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Mokadasa al Safer",
+   "target": "Ibn Hadras",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Mokadasa al Safer",
+   "target": "Masudi",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Kagan",
+   "target": "Daubmanus",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Masudi",
+   "target": "Koen",
+   "type": "tree",
+   "cross": true
+  },
+  {
+   "source": "Koen",
+   "target": "Lukarevic Efrosinija",
+   "type": "tree",
+   "cross": false
+  },
+  {
+   "source": "Koen",
+   "target": "Halevi Jehuda",
+   "type": "tree",
+   "cross": false
+  }
+ ]
+}

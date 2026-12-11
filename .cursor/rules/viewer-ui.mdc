@@ -1,0 +1,42 @@
+---
+description: UI and UX for the Hazarski rečnik 3D graph viewer in docs/.
+globs: docs/**/*.{html,css,js}
+alwaysApply: false
+---
+
+# Viewer UI
+
+The page should feel like a **book you can walk through**, not a debug console.
+
+## Layout
+
+- 3D graph **fills the viewport** (`#g` edge to edge).
+- One **side panel**: current mode (cela knjiga / moj put / tvoj put), legend, layer toggles, selected node detail.
+- Visible **loading** and **error** states when JSON fails to load.
+
+## Visual language
+
+- **Crvena knjiga** - warm red/gold accent (Christian).
+- **Zelena knjiga** - green accent (Islamic).
+- **Žuta knjiga** - amber/gold or soft yellow accent (Hebrew).
+- **Shared** (∇ entries in all three) - neutral light, not garish.
+- **Annexes** - muted gray.
+- **Lovci snova** - distinct "ubiquitous unmarked" treatment (e.g. outline, halo, or separate label).
+- **Cross-book links** - clearly distinct from within-book references.
+
+## Copy
+
+- Prefer **Serbian** labels for books and primary controls.
+- Body text **readable** (avoid 13px-only chrome); contrast on dark background.
+
+## Interaction
+
+- Click node → camera focus + panel update.
+- Toggles: structure vs references vs cross-book-only; path overlay when implemented.
+- Future: PNG export, path JSON save/load (client-side only).
+
+## Avoid
+
+- English debug palette (`christian` / `islamic` in the legend) without translation.
+- Extra chart libraries beyond **3d-force-graph** unless the user asks.
+- Showing `graph.json` and full-book data **without** labeling which mode is active.

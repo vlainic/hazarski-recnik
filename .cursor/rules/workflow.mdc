@@ -1,0 +1,14 @@
+---
+description: Workflow for the Hazarski rečnik static viewer repo.
+alwaysApply: true
+---
+
+# Workflow
+
+- Read all of `.cursor/memory/` (or invoke **core-memory-bank**) before non-trivial tasks.
+- Prefer **minimal diffs**; one concern per change when possible.
+- **Static only:** no backend, accounts, or stored visitor submissions unless the user explicitly asks.
+- Do **not** copy the book's body text from the PDF into the repo (titles, slugs, structure are OK).
+- Focus on `docs/` (HTML, JSON, parser) and `.cursor/` when configuring the project.
+- **No Jupyter notebooks** unless the user requests them.
+- After **HTML / viewer** changes: serve `docs/` with `python -m http.server`, then exercise toggles, node click, and a narrow viewport. A single screenshot is not enough.
