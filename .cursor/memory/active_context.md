@@ -4,7 +4,7 @@
 
 ## Current state
 
-- **Main viewer:** repo root `index.html` → `docs/links.json` + `docs/structure.json` (39 odrednica, 184 strelica).
+- **3D:** [index3D.html](index3D.html) — Galaksija / particles. **2D:** [index2Dr.html](index2Dr.html) — force-graph, ReGraph-style dark chart, neighbor highlight, Organski / Po knjigama / Radijalno.
 - `docs/index.html` is the old **notes** prototype (`graph.json` only).
 - Node colors: crvena / zelena / žuta; four **white** shared entries; Mokadasa as **dual bubble**; uvod + prilozi muted.
 - Thin **white directed** edges; optional **Sila** vs **Po knjigama** layout, razmak slider, Ponovo / Otkači.

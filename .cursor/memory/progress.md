@@ -5,7 +5,8 @@
 - [x] Book structure → `structure.json`.
 - [x] Name-based link map → `links.json`.
 - [x] Author notes → `parse_hazrec.py` → `graph.json` (not wired in viewer yet).
-- [x] **Full-book 3D viewer** → `docs/index.html` (`links.json` + `structure.json`).
+- [x] **Full-book 3D viewer** → `index3D.html` (`docs/links.json` + `structure.json`).
+- [x] **2D ReGraph-style viewer** → `index2Dr.html` (force-graph, neighbor highlight).
 - [x] Cursor memory / rules / skills for lexicon project.
 
 ## Not done

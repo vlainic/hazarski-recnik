@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazarski rečnik — 2D mreža</title>
+<style>
+  :root {
+    --bg: #1a1b22;
+    --panel: rgba(22, 24, 32, 0.94);
+    --text: #e8eaef;
+    --muted: #9aa3b5;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  #g { position: absolute; inset: 0; }
+  #ui {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    background: var(--panel); backdrop-filter: blur(8px);
+    padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
+    max-width: min(300px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow-y: auto;
+  }
+  #ui h1 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+  #mode { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+  .legend { margin: 10px 0; font-size: 13px; }
+  .legend div { margin: 4px 0; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .dots-pair { display: flex; gap: 2px; }
+  .dots-pair span { width: 9px; height: 9px; border-radius: 50%; }
+  label.row { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+  select, button {
+    width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: #252830; color: var(--text); font-size: 14px;
+  }
+  button { margin-top: 6px; cursor: pointer; }
+  button:hover { background: #323844; }
+  input[type=range] { width: 100%; margin-top: 4px; accent-color: #c45c4a; }
+  #stat, #sel, #hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  #sel { color: var(--text); min-height: 2.5em; }
+  #load { color: var(--muted); }
+  .err { color: #f08080; }
+  .btn-row { display: flex; gap: 6px; margin-top: 6px; }
+  .btn-row button { flex: 1; margin-top: 0; }
+  a.switch { color: #9ab4ff; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <h1>Hazarski rečnik</h1>
+  <p id="mode">Cela knjiga · 2D</p>
+  <p id="load">Učitavanje…</p>
+  <div class="legend" id="legend" hidden></div>
+  <label class="row" for="layout">Raspored</label>
+  <select id="layout" disabled>
+    <option value="organic" selected>Organski</option>
+    <option value="books">Po knjigama</option>
+    <option value="radial">Radijalno (oko izbora)</option>
+  </select>
+  <label class="row" for="space">Razmak</label>
+  <input type="range" id="space" min="40" max="140" value="80" disabled>
+  <div class="btn-row">
+    <button type="button" id="reheat" disabled>Ponovo</button>
+    <button type="button" id="clear" disabled>Poništi izbor</button>
+  </div>
+  <div id="stat"></div>
+  <div id="sel"></div>
+  <p id="hint" hidden>Klik na čvor: istakni susede. Prazno polje: poništi.</p>
+  <p><a class="switch" href="index3D.html">3D prikaz →</a></p>
+</div>
+<div id="g"></div>
+
+<script type="module">
+import ForceGraph from 'https://esm.sh/force-graph@1.49.0';
+import { forceCollide } from 'https://esm.sh/d3-force@3';
+
+const COL = {
+  crvena: '#e07058',
+  zelena: '#3dce8a',
+  zuta: '#e6b84a',
+  allThree: '#f4f7ff',
+  dualL: '#3dce8a',
+  dualR: '#e6b84a',
+  intro: '#c4b8a4',
+  appendix: '#8b93a0',
+};
+
+const KIND_LABEL = {
+  crvena: 'Crvena',
+  zelena: 'Zelena',
+  zuta: 'Žuta',
+  allThree: 'Tri knjige',
+  dual: 'Dve knjige',
+  intro: 'Uvod',
+  appendix: 'Prilog',
+};
+
+const BOOK_LABEL = {
+  crvena: 'Crvena knjiga',
+  zelena: 'Zelena knjiga',
+  zuta: 'Žuta knjiga',
+  intro: 'Uvod',
+};
+
+const APPENDIX_KEYS = new Set(['appendix_I', 'appendix_II', 'zavrsna_napomena']);
+const DUAL_ENTITY = 'mokadasa-al-safer';
+const GHOST = 0.07;
+const LINK = 'rgba(170, 170, 180, 0.42)';
+const LINK_HI = 'rgba(200, 205, 220, 0.75)';
+
+let Graph = null;
+let graphData = { nodes: [], links: [] };
+let spacing = 80;
+let focusIds = null;
+let selectedNode = null;
+
+function buildMeta(structure) {
+  const books = {};
+  const titles = {};
+  for (const book of structure.books) {
+    for (const e of book.entries) {
+      const ent = e.redirect_to_entity || e.entity;
+      if (!books[ent]) books[ent] = new Set();
+      books[ent].add(book.key);
+      if (!titles[ent]) titles[ent] = e.title;
+    }
+  }
+  const fm = structure.front_matter?.prethodne_napomene;
+  if (fm) {
+    titles.prethodne_napomene = fm.title || 'Prethodne napomene';
+    books.prethodne_napomene = new Set(['intro']);
+  }
+  const bm = structure.back_matter || {};
+  if (bm.appendix_I) titles.appendix_I = bm.appendix_I.title.replace(/^Appendix I —\s*/, 'Prilog I — ');
+  if (bm.appendix_II) titles.appendix_II = bm.appendix_II.title.replace(/^Appendix II —\s*/, 'Prilog II — ');
+  if (bm.zavrsna_napomena) titles.zavrsna_napomena = bm.zavrsna_napomena.title;
+  for (const k of APPENDIX_KEYS) {
+    if (!books[k]) books[k] = new Set(['appendix']);
+  }
+  return { books, titles, inAllThree: new Set(structure.in_all_three_books || []) };
+}
+
+function nodeKind(slug, booksSet, inAllThree) {
+  if (slug === 'prethodne_napomene') return 'intro';
+  if (APPENDIX_KEYS.has(slug)) return 'appendix';
+  if (inAllThree.has(slug)) return 'allThree';
+  const n = booksSet.size;
+  if (n >= 3) return 'allThree';
+  if (n === 2 || slug === DUAL_ENTITY) return 'dual';
+  if (n === 1) {
+    const [b] = [...booksSet];
+    return b === 'crvena' || b === 'zelena' || b === 'zuta' ? b : 'appendix';
+  }
+  return 'appendix';
+}
+
+function buildGraph(links, structure) {
+  const meta = buildMeta(structure);
+  const redirects = new Set();
+  for (const book of structure.books) {
+    for (const e of book.entries) {
+      if (e.redirect_to_entity) redirects.add(e.entity);
+    }
+  }
+  const slugSet = new Set();
+  for (const entries of Object.values(links)) {
+    for (const [src, tgts] of Object.entries(entries)) {
+      if (redirects.has(src) && tgts.length === 0) continue;
+      slugSet.add(src);
+      tgts.forEach(t => slugSet.add(t));
+    }
+  }
+  const edgeKeys = new Set();
+  const rawLinks = [];
+  for (const [, entries] of Object.entries(links)) {
+    for (const [src, tgts] of Object.entries(entries)) {
+      for (const tgt of tgts) {
+        if (src === tgt) continue;
+        const key = src + '\0' + tgt;
+        if (edgeKeys.has(key)) continue;
+        edgeKeys.add(key);
+        rawLinks.push({ source: src, target: tgt });
+      }
+    }
+  }
+  const degree = {};
+  const bump = id => { degree[id] = (degree[id] || 0) + 1; };
+  rawLinks.forEach(l => { bump(l.source); bump(l.target); });
+  const nodes = [...slugSet].map(id => {
+    const booksSet = meta.books[id] || new Set(['appendix']);
+    const kind = nodeKind(id, booksSet, meta.inAllThree);
+    return {
+      id,
+      title: meta.titles[id] || id.replace(/-/g, ' '),
+      books: [...booksSet].sort(),
+      kind,
+      degree: degree[id] || 0,
+    };
+  });
+  return { nodes, links: rawLinks };
+}
+
+function endId(end) {
+  return typeof end === 'object' ? end.id : end;
+}
+
+function nodePaint(n) {
+  switch (n.kind) {
+    case 'crvena': return COL.crvena;
+    case 'zelena': return COL.zelena;
+    case 'zuta': return COL.zuta;
+    case 'allThree': return COL.allThree;
+    case 'intro': return COL.intro;
+    case 'appendix': return COL.appendix;
+    case 'dual': return COL.dualL;
+    default: return COL.appendix;
+  }
+}
+
+function nodeRadius(n) {
+  return 4 + Math.sqrt(n.degree || 0) * 1.35;
+}
+
+function bookListLabel(books) {
+  return books.map(b => BOOK_LABEL[b] || b).join(', ');
+}
+
+function neighborSet(centerId) {
+  const ids = new Set([centerId]);
+  for (const l of graphData.links) {
+    const s = endId(l.source);
+    const t = endId(l.target);
+    if (s === centerId) ids.add(t);
+    if (t === centerId) ids.add(s);
+  }
+  return ids;
+}
+
+function setFocus(node) {
+  selectedNode = node;
+  focusIds = node ? neighborSet(node.id) : null;
+  if (node) {
+    document.getElementById('sel').innerHTML =
+      `<strong>${node.title}</strong><br>${bookListLabel(node.books)}`;
+  } else {
+    document.getElementById('sel').textContent = '';
+  }
+  if (Graph) Graph.nodeOpacity(nodeOpacity).linkOpacity(linkOpacity).linkColor(linkColor);
+}
+
+function nodeOpacity(n) {
+  if (!focusIds) return 1;
+  return focusIds.has(n.id) ? 1 : GHOST;
+}
+
+function linkOpacity(l) {
+  if (!focusIds) return 1;
+  const s = endId(l.source);
+  const t = endId(l.target);
+  return focusIds.has(s) && focusIds.has(t) ? 1 : GHOST;
+}
+
+function linkColor(l) {
+  if (!focusIds) return LINK;
+  const s = endId(l.source);
+  const t = endId(l.target);
+  return focusIds.has(s) && focusIds.has(t) ? LINK_HI : LINK;
+}
+
+const COLUMN = {
+  crvena: -280,
+  zelena: 0,
+  zuta: 280,
+  allThree: 0,
+  dual: 140,
+  intro: -280,
+  appendix: 280,
+};
+
+function clearPins() {
+  graphData.nodes.forEach(n => {
+    n.fx = n.fy = undefined;
+  });
+}
+
+function applyBookSeeds() {
+  graphData.nodes.forEach((n, i) => {
+    let x = COLUMN[n.kind] ?? (i % 5) * 40 - 80;
+    let y = (n.kind === 'intro' || n.kind === 'appendix') ? 200 : (i % 7) * 25 - 60;
+    n.x = x + (Math.random() - 0.5) * 50;
+    n.y = y + (Math.random() - 0.5) * 50;
+    n.fx = n.fy = undefined;
+  });
+}
+
+function applyRadial(centerId) {
+  if (!centerId) return false;
+  const neighbors = [...neighborSet(centerId)].filter(id => id !== centerId);
+  const center = graphData.nodes.find(n => n.id === centerId);
+  if (!center) return false;
+  center.fx = 0;
+  center.fy = 0;
+  const r = 110 + neighbors.length * 4;
+  neighbors.forEach((id, i) => {
+    const n = graphData.nodes.find(x => x.id === id);
+    if (!n) return;
+    const a = (2 * Math.PI * i) / neighbors.length;
+    n.fx = Math.cos(a) * r;
+    n.fy = Math.sin(a) * r;
+  });
+  graphData.nodes.forEach(n => {
+    if (n.id !== centerId && !neighbors.includes(n.id)) {
+      n.fx = n.x;
+      n.fy = n.y;
+    }
+  });
+  return true;
+}
+
+function makeAnchor() {
+  let nodes = [];
+  function force(alpha) {
+    if (document.getElementById('layout').value !== 'books') return;
+    for (const n of nodes) {
+      if (n.degree && document.getElementById('layout').value === 'organic') continue;
+      const x = COLUMN[n.kind] ?? 0;
+      const y = n.kind === 'intro' || n.kind === 'appendix' ? 200 : 0;
+      n.vx += (x - n.x) * 0.35 * alpha;
+      n.vy += (y - n.y) * 0.35 * alpha;
+    }
+  }
+  force.initialize = ns => { nodes = ns; };
+  return force;
+}
+
+function applyForces() {
+  if (!Graph) return;
+  const layout = document.getElementById('layout').value;
+  const link = Graph.d3Force('link');
+  link?.distance(layout === 'books' ? spacing * 0.9 : spacing);
+  link?.strength(layout === 'radial' ? 0.05 : 0.35);
+  Graph.d3Force('charge')?.strength(
+    layout === 'books' ? -spacing * 1.4 : -spacing * 1.1
+  );
+  if (!Graph.d3Force('anchor')) Graph.d3Force('anchor', makeAnchor());
+  Graph.d3Force('collision', forceCollide()
+    .radius(n => nodeRadius(n) + 2)
+    .strength(0.85));
+}
+
+function frameGraph() {
+  if (!Graph) return;
+  Graph.zoomToFit(400, 50);
+}
+
+function reheat() {
+  if (!Graph) return;
+  Graph.d3ReheatSimulation();
+  setTimeout(frameGraph, 600);
+}
+
+function onLayoutChange() {
+  const layout = document.getElementById('layout').value;
+  clearPins();
+  if (layout === 'books') applyBookSeeds();
+  if (layout === 'radial') {
+    const id = selectedNode?.id || graphData.nodes.reduce((a, b) =>
+      (b.degree > (a?.degree || 0) ? b : a), graphData.nodes[0])?.id;
+    if (!applyRadial(id)) applyBookSeeds();
+  }
+  applyForces();
+  reheat();
+}
+
+function setupLegend() {
+  document.getElementById('legend').innerHTML = `
+    <div><span class="dot" style="background:${COL.crvena}"></span>Crvena knjiga</div>
+    <div><span class="dot" style="background:${COL.zelena}"></span>Zelena knjiga</div>
+    <div><span class="dot" style="background:${COL.zuta}"></span>Žuta knjiga</div>
+    <div><span class="dot" style="background:${COL.allThree}"></span>U sve tri knjige</div>
+    <div><span class="dots-pair"><span style="background:${COL.dualL}"></span><span style="background:${COL.dualR}"></span></span>U dve knjige</div>
+    <div><span class="dot" style="background:${COL.intro}"></span>Uvod</div>
+    <div><span class="dot" style="background:${COL.appendix}"></span>Prilozi</div>
+  `;
+  document.getElementById('legend').hidden = false;
+  document.getElementById('hint').hidden = false;
+}
+
+function drawDualNode(node, ctx, globalScale) {
+  const r = nodeRadius(node) / globalScale;
+  const { x, y } = node;
+  ctx.beginPath();
+  ctx.arc(x, y, r, Math.PI / 2, (3 * Math.PI) / 2);
+  ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fillStyle = COL.dualL;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2);
+  ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fillStyle = COL.dualR;
+  ctx.fill();
+}
+
+function initGraph() {
+  const host = document.getElementById('g');
+  Graph = ForceGraph()(host)
+    .backgroundColor('#1a1b22')
+    .graphData(graphData)
+    .nodeId('id')
+    .nodeLabel(n => `${KIND_LABEL[n.kind] || n.kind}: ${n.title}`)
+    .nodeColor(nodePaint)
+    .nodeVal(nodeRadius)
+    .nodeCanvasObject((n, ctx, globalScale) => {
+      if (n.kind === 'dual') {
+        drawDualNode(n, ctx, globalScale);
+        return;
+      }
+      const r = nodeRadius(n) / globalScale;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = nodePaint(n);
+      ctx.fill();
+    })
+    .nodeCanvasObjectMode(() => 'replace')
+    .nodeOpacity(nodeOpacity)
+    .linkColor(() => LINK)
+    .linkWidth(0.5)
+    .linkOpacity(linkOpacity)
+    .onNodeClick((n, ev) => {
+      setFocus(n);
+      if (document.getElementById('layout').value === 'radial') {
+        clearPins();
+        applyRadial(n.id);
+        reheat();
+      }
+    })
+    .onBackgroundClick(() => setFocus(null))
+    .onNodeDragEnd(n => {
+      n.fx = n.x;
+      n.fy = n.y;
+    })
+    .onNodeHover(n => { host.style.cursor = n ? 'pointer' : null; });
+
+  applyForces();
+  reheat();
+}
+
+async function main() {
+  const loadEl = document.getElementById('load');
+  try {
+    const [structure, links] = await Promise.all([
+      fetch('docs/structure.json').then(r => { if (!r.ok) throw new Error('structure'); return r.json(); }),
+      fetch('docs/links.json').then(r => { if (!r.ok) throw new Error('links'); return r.json(); }),
+    ]);
+    graphData = buildGraph(links, structure);
+    loadEl.remove();
+    setupLegend();
+    document.getElementById('stat').textContent =
+      `${graphData.nodes.length} odrednica · ${graphData.links.length} veza`;
+    ['layout', 'space', 'reheat', 'clear'].forEach(id =>
+      document.getElementById(id).disabled = false
+    );
+    initGraph();
+
+    document.getElementById('layout').addEventListener('change', onLayoutChange);
+    document.getElementById('space').addEventListener('input', e => {
+      spacing = Number(e.target.value);
+      applyForces();
+      reheat();
+    });
+    document.getElementById('reheat').addEventListener('click', () => {
+      clearPins();
+      const layout = document.getElementById('layout').value;
+      if (layout === 'books') applyBookSeeds();
+      if (layout === 'radial' && selectedNode) applyRadial(selectedNode.id);
+      reheat();
+    });
+    document.getElementById('clear').addEventListener('click', () => setFocus(null));
+  } catch (err) {
+    loadEl.className = 'err';
+    loadEl.textContent = 'Greška (python -m http.server iz korena repoa).';
+    console.error(err);
+  }
+}
+
+main();
+</script>
+</body>
+</html>

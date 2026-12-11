@@ -6,7 +6,7 @@
 <title>Hazarski rečnik — mreža odrednica</title>
 <style>
   :root {
-    --bg: #0b0d12;
+    --bg: #05060e;
     --panel: rgba(14, 17, 24, 0.92);
     --text: #e8eaef;
     --muted: #9aa3b5;
@@ -52,6 +52,7 @@
   <div class="legend" id="legend" hidden></div>
   <label class="row" for="layout">Raspored</label>
   <select id="layout" disabled>
+    <option value="galaxy" selected>Galaksija</option>
     <option value="force">Sila (slobodno)</option>
     <option value="books">Po knjigama</option>
   </select>
@@ -63,21 +64,41 @@
   </div>
   <div id="stat"></div>
   <div id="sel"></div>
+  <p style="margin-top:10px;font-size:13px;"><a href="index2Dr.html" style="color:#9ab4ff;">2D prikaz →</a></p>
 </div>
 <div id="g"></div>
 
 <script type="module">
 import ForceGraph3D from 'https://esm.sh/3d-force-graph@1.80.3?deps=three@0.181.0';
-import * as THREE from 'https://esm.sh/three@0.181.0';
 
 const COL = {
-  crvena: '#c45c4a',
-  zelena: '#3f9d6e',
-  zuta: '#e0b15a',
-  allThree: '#f7f4ee',
-  intro: '#9a9388',
-  appendix: '#6e7580',
-  link: 'rgba(255, 255, 255, 0.55)',
+  crvena: '#e07058',
+  zelena: '#3dce8a',
+  zuta: '#e6b84a',
+  allThree: '#f4f7ff',
+  dual: '#9af0d0',
+  intro: '#c4b8a4',
+  appendix: '#8b93a0',
+};
+
+const KIND_LABEL = {
+  crvena: 'Crvena',
+  zelena: 'Zelena',
+  zuta: 'Žuta',
+  allThree: 'Tri knjige',
+  dual: 'Dve knjige',
+  intro: 'Uvod',
+  appendix: 'Prilog',
+};
+
+const THREAD = {
+  crvena: '#ff6a45',
+  zelena: '#3dffb0',
+  zuta: '#ffc14d',
+  allThree: '#f5f8ff',
+  dual: '#7dffe0',
+  intro: '#e4d5c0',
+  appendix: '#b7c0ce',
 };
 
 const BOOK_LABEL = {
@@ -199,33 +220,17 @@ function buildGraph(links, structure) {
   return { nodes, links: rawLinks };
 }
 
-function nodeColor(n) {
-  switch (n.kind) {
-    case 'allThree': return COL.allThree;
-    case 'crvena': return COL.crvena;
-    case 'zelena': return COL.zelena;
-    case 'zuta': return COL.zuta;
-    case 'intro': return COL.intro;
-    case 'appendix': return COL.appendix;
-    case 'dual': return COL.zelena;
-    default: return COL.appendix;
-  }
-}
-
 function bookListLabel(books) {
   return books.map(b => BOOK_LABEL[b] || b).join(', ');
 }
 
-function makeDualBubble() {
-  const group = new THREE.Group();
-  const r = 4.2;
-  const geo = new THREE.SphereGeometry(r, 20, 20);
-  const left = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: COL.zelena }));
-  const right = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: COL.zuta }));
-  left.position.set(-r * 0.55, 0, 0);
-  right.position.set(r * 0.55, 0, 0);
-  group.add(left, right);
-  return group;
+function endNode(end) {
+  if (end && typeof end === 'object') return end;
+  return graphData.nodes.find(n => n.id === end);
+}
+
+function nodePaint(n) {
+  return COL[n.kind] || COL.appendix;
 }
 
 function clearPins() {
@@ -275,16 +280,23 @@ const COLUMN = {
 function makeAnchor() {
   let nodes = [];
   function force(alpha) {
-    const books = document.getElementById('layout').value === 'books';
+    const layout = document.getElementById('layout').value;
     for (const n of nodes) {
-      const loose = !books && n.degree;
-      if (loose) continue;
-      const pull = books ? 0.85 : 0.55;
+      if (layout === 'galaxy') {
+        const hub = Math.min(n.degree || 0, 20) / 20;
+        const pull = n.degree ? 0.015 + hub * 0.05 : 0.18;
+        n.vx += -n.x * pull * alpha;
+        n.vy += -n.y * pull * alpha;
+        n.vz += -n.z * pull * 0.45 * alpha;
+        continue;
+      }
+      if (layout === 'force' && n.degree) continue;
+      const pull = layout === 'books' ? 0.85 : 0.55;
       const x = COLUMN[n.kind] ?? 0;
       const y = n.kind === 'intro' || n.kind === 'appendix' ? -150 : 0;
       n.vx += (x - n.x) * pull * alpha;
       n.vy += (y - n.y) * pull * alpha;
-      n.vz += (0 - n.z) * pull * alpha;
+      n.vz += -n.z * pull * alpha;
     }
   }
   force.initialize = ns => { nodes = ns; };
@@ -293,16 +305,19 @@ function makeAnchor() {
 
 function applyForceParams() {
   if (!Graph) return;
-  const dist = spacing;
-  const charge = -spacing * 1.15;
-  Graph.d3Force('link')?.distance(dist);
+  const galaxy = document.getElementById('layout').value === 'galaxy';
+  const dist = galaxy ? spacing * 1.4 : spacing;
+  const charge = galaxy ? -spacing * 1.7 : -spacing * 1.15;
+  const link = Graph.d3Force('link');
+  link?.distance(dist);
+  link?.strength(galaxy ? 0.2 : 0.35);
   Graph.d3Force('charge')?.strength(charge);
   if (!Graph.d3Force('anchor')) Graph.d3Force('anchor', makeAnchor());
 }
 
 function frameGraph() {
   if (!Graph) return;
-  Graph.zoomToFit(700, 80);
+  Graph.zoomToFit(900, 70);
 }
 
 function reheat() {
@@ -327,22 +342,21 @@ function setupLegend() {
 }
 
 function initGraph() {
-  Graph = ForceGraph3D()(document.getElementById('g'))
-    .backgroundColor('#0b0d12')
+  const host = document.getElementById('g');
+  Graph = ForceGraph3D()(host)
+    .backgroundColor('#05060e')
     .graphData(graphData)
-    .nodeColor(nodeColor)
-    .nodeVal(n => 2 + Math.sqrt(n.degree || 0) * 1.4)
-    .nodeRelSize(4.5)
-    .nodeLabel(n => `<b>${n.title}</b><br>${bookListLabel(n.books)}`)
-    .nodeThreeObject(n => (n.kind === 'dual' ? makeDualBubble() : null))
-    .nodeThreeObjectExtend(false)
-    .linkColor(() => COL.link)
-    .linkWidth(0.35)
-    .linkOpacity(0.45)
-    .linkDirectionalArrowLength(3.5)
-    .linkDirectionalArrowRelPos(1)
-    .linkDirectionalArrowColor(() => 'rgba(255,255,255,0.7)')
+    .nodeColor(nodePaint)
+    .nodeVal(n => 0.25 + Math.sqrt(n.degree || 0) * 0.08)
+    .nodeRelSize(2.4)
+    .nodeLabel(n => `${KIND_LABEL[n.kind] || n.kind}: ${n.title}`)
+    .linkColor(threadColor)
+    .linkWidth(0)
     .linkCurvature(linkCurvatureFix)
+    .linkDirectionalParticles(particleCount)
+    .linkDirectionalParticleSpeed(0.001)
+    .linkDirectionalParticleWidth(0.55)
+    .onNodeHover(node => { host.style.cursor = node ? 'pointer' : null; })
     .onNodeClick(n => {
       const r = 1 + 100 / Math.hypot(n.x || 1, n.y || 1, n.z || 1);
       Graph.cameraPosition(
@@ -364,10 +378,20 @@ function initGraph() {
   setTimeout(frameGraph, 900);
 }
 
+function threadColor(l) {
+  const src = endNode(l.source);
+  return THREAD[src?.kind] || '#d5dbe8';
+}
+
+function particleCount(l) {
+  const src = endNode(l.source);
+  return Math.max(1, Math.round(Math.log2((src?.degree || 1) + 1)));
+}
+
 function linkCurvatureFix(l) {
   const s = typeof l.source === 'object' ? l.source.id : l.source;
   const t = typeof l.target === 'object' ? l.target.id : l.target;
-  return reversePairs.has(s + '\0' + t) ? 0.28 : 0;
+  return reversePairs.has(s + '\0' + t) ? 0.28 : 0.1;
 }
 
 async function main() {
