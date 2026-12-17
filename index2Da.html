@@ -112,14 +112,7 @@ const COL = {
   meta: '#8aa8c8',
 };
 
-const EDGE = {
-  crvena: 'rgba(224, 112, 88, 0.55)',
-  zelena: 'rgba(61, 206, 138, 0.55)',
-  zuta: 'rgba(230, 184, 74, 0.55)',
-  allThree: 'rgba(238, 241, 248, 0.42)',
-  dual: 'rgba(230, 184, 74, 0.5)',
-  meta: 'rgba(138, 168, 200, 0.55)',
-};
+const LINK = 'rgba(128, 128, 128, 0.5)';
 
 const KIND_LABEL = {
   crvena: 'Crvena',
@@ -248,6 +241,15 @@ function buildGraph(links, structure) {
       }
     }
   }
+  for (let i = 0; i < bookOrder.length - 1; i++) {
+    const src = bookOrder[i];
+    const tgt = bookOrder[i + 1];
+    if (!slugSet.has(src) || !slugSet.has(tgt)) continue;
+    const key = src + '\0' + tgt;
+    if (edgeKeys.has(key)) continue;
+    edgeKeys.add(key);
+    rawLinks.push({ source: src, target: tgt });
+  }
   reversePairs = new Set();
   for (const l of rawLinks) {
     if (edgeKeys.has(l.target + '\0' + l.source)) {
@@ -286,12 +288,6 @@ function nodePaint(n) {
   return COL[n.kind] || COL.meta;
 }
 
-function edgePaint(kind) {
-  if (kind === 'intro' || kind === 'appendix') return EDGE.meta;
-  if (kind === 'dual') return EDGE.dual;
-  return EDGE[kind] || EDGE.meta;
-}
-
 function nodeRadius(n) {
   const d = n.degree || 0;
   const t = Math.min(d, 24) / 24;
@@ -302,10 +298,8 @@ function bookListLabel(books) {
   return books.map(b => BOOK_LABEL[b] || b).join(', ');
 }
 
-function edgeColor(l) {
-  const srcId = endId(l.source);
-  const src = graphData.nodes.find(n => n.id === srcId);
-  return edgePaint(src?.kind);
+function edgeColor() {
+  return LINK;
 }
 
 function linkCurvature(l) {
@@ -826,8 +820,8 @@ function initGraph() {
     .nodeCanvasObject((n, ctx, gs) => drawNode(n, ctx, gs))
     .nodeCanvasObjectMode(() => 'replace')
     .linkColor(edgeColor)
-    .linkWidth(0.7)
-    .linkDirectionalArrowLength(5)
+    .linkWidth(0.35)
+    .linkDirectionalArrowLength(2.5)
     .linkDirectionalArrowRelPos(0.92)
     .linkCurvature(linkCurvature)
     .onNodeClick(n => {
