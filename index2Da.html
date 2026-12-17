@@ -12,9 +12,10 @@
     --muted: #5c6478;
     --border: rgba(0, 0, 0, 0.1);
   }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
     font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
   #g { position: absolute; inset: 0; }
+  #g canvas { display: block; }
   #ui {
     position: absolute; top: 14px; left: 14px; z-index: 2;
     background: var(--panel); box-shadow: 0 2px 12px rgba(0,0,0,0.08);
@@ -43,6 +44,16 @@
   .nav { margin-top: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
   .nav a { color: #2d5bbf; text-decoration: none; }
   .nav a:hover { text-decoration: underline; }
+  .force-graph-container .float-tooltip-kap {
+    padding: 6px 10px !important; max-width: 280px !important;
+    font: 13px/1.35 "Segoe UI", system-ui, sans-serif !important;
+    color: var(--text) !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14) !important;
+    z-index: 10;
+  }
 </style>
 </head>
 <body>
@@ -53,9 +64,12 @@
   <div class="legend" id="legend" hidden></div>
   <label class="row" for="layout">Raspored</label>
   <select id="layout" disabled>
-    <option value="organic" selected>Organski (CoSE)</option>
-    <option value="books">Po knjigama</option>
-    <option value="radial">Radijalno</option>
+    <option value="circular" selected>Krug (circular)</option>
+    <option value="shell">Ljuske (shell)</option>
+    <option value="force">Sila (force)</option>
+    <option value="spring">Opruga (spring)</option>
+    <option value="spectral">Spektralni (spectral)</option>
+    <option value="kamada">Kamada–Kawai</option>
   </select>
   <label class="row" for="space">Razmak</label>
   <input type="range" id="space" min="50" max="160" value="90" disabled>
@@ -65,7 +79,7 @@
   </div>
   <div id="stat"></div>
   <div id="sel"></div>
-  <p id="hint" hidden>Strelica = od → do. Dva luka ako veza ide u oba smera.</p>
+  <p id="hint" hidden>Strelica = od → do. Dva luka ako veza ide u oba smera. Naziv čvorova samo pri prelasku mišem.</p>
   <nav class="nav">
     <a href="index2Dr.html">ReGraph 2D →</a>
     <a href="index3D.html">3D prikaz →</a>
@@ -75,7 +89,15 @@
 
 <script type="module">
 import ForceGraph from 'https://esm.sh/force-graph@1.49.0';
-import { forceCollide } from 'https://esm.sh/d3-force@3';
+import {
+  forceCollide,
+  forceSimulation,
+  forceLink,
+  forceManyBody,
+  forceCenter,
+  forceX,
+  forceY,
+} from 'https://esm.sh/d3-force@3';
 
 const COL = {
   crvena: '#d45642',
@@ -88,13 +110,13 @@ const COL = {
 };
 
 const EDGE = {
-  crvena: '#d45642',
-  zelena: '#2aab6a',
-  zuta: '#c99a2e',
-  allThree: '#5a6270',
-  dual: '#3d9a8a',
-  intro: '#8a7d6a',
-  appendix: '#7a8390',
+  crvena: 'rgba(212, 86, 66, 0.62)',
+  zelena: 'rgba(42, 171, 106, 0.62)',
+  zuta: 'rgba(201, 154, 46, 0.62)',
+  allThree: 'rgba(90, 98, 112, 0.56)',
+  dual: 'rgba(61, 154, 138, 0.62)',
+  intro: 'rgba(138, 125, 106, 0.58)',
+  appendix: 'rgba(122, 131, 144, 0.55)',
 };
 
 const KIND_LABEL = {
@@ -117,11 +139,21 @@ const BOOK_LABEL = {
 const APPENDIX_KEYS = new Set(['appendix_I', 'appendix_II', 'zavrsna_napomena']);
 const DUAL_ENTITY = 'mokadasa-al-safer';
 
+const SHELL_RING = {
+  intro: 0.32,
+  crvena: 0.52,
+  zelena: 0.72,
+  zuta: 0.92,
+  appendix: 1.12,
+};
+
 let Graph = null;
 let graphData = { nodes: [], links: [] };
 let reversePairs = new Set();
+let bookOrder = [];
 let spacing = 90;
 let selectedId = null;
+let hoverId = null;
 
 function buildMeta(structure) {
   const books = {};
@@ -147,6 +179,27 @@ function buildMeta(structure) {
     if (!books[k]) books[k] = new Set(['appendix']);
   }
   return { books, titles, inAllThree: new Set(structure.in_all_three_books || []) };
+}
+
+function buildBookOrder(structure, slugSet) {
+  const order = [];
+  const seen = new Set();
+  const add = entity => {
+    if (!slugSet.has(entity) || seen.has(entity)) return;
+    seen.add(entity);
+    order.push(entity);
+  };
+  if (slugSet.has('prethodne_napomene')) add('prethodne_napomene');
+  for (const book of structure.books) {
+    for (const e of book.entries) {
+      add(e.redirect_to_entity || e.entity);
+    }
+  }
+  for (const k of ['appendix_I', 'appendix_II', 'zavrsna_napomena']) add(k);
+  for (const id of slugSet) {
+    if (!seen.has(id)) order.push(id);
+  }
+  return order;
 }
 
 function nodeKind(slug, booksSet, inAllThree) {
@@ -179,6 +232,7 @@ function buildGraph(links, structure) {
       tgts.forEach(t => slugSet.add(t));
     }
   }
+  bookOrder = buildBookOrder(structure, slugSet);
   const edgeKeys = new Set();
   const rawLinks = [];
   for (const [, entries] of Object.entries(links)) {
@@ -217,17 +271,11 @@ function buildGraph(links, structure) {
 }
 
 function shortLabel(title) {
-  const t = title.length > 22 ? title.slice(0, 20) + '…' : title;
-  return t;
+  return title.length > 22 ? title.slice(0, 20) + '…' : title;
 }
 
 function endId(end) {
   return typeof end === 'object' ? end.id : end;
-}
-
-function endNode(end) {
-  if (end && typeof end === 'object') return end;
-  return graphData.nodes.find(n => n.id === end);
 }
 
 function nodePaint(n) {
@@ -245,7 +293,8 @@ function bookListLabel(books) {
 }
 
 function edgeColor(l) {
-  const src = endNode(l.source);
+  const srcId = endId(l.source);
+  const src = graphData.nodes.find(n => n.id === srcId);
   return EDGE[src?.kind] || '#888';
 }
 
@@ -256,15 +305,410 @@ function linkCurvature(l) {
   return s < t ? 0.28 : -0.28;
 }
 
-function neighborSet(centerId) {
-  const ids = new Set([centerId]);
-  for (const l of graphData.links) {
-    const s = endId(l.source);
-    const t = endId(l.target);
-    if (s === centerId) ids.add(t);
-    if (t === centerId) ids.add(s);
+function shellRingForNode(n) {
+  if (n.kind === 'intro') return 'intro';
+  if (n.kind === 'appendix' || APPENDIX_KEYS.has(n.id)) return 'appendix';
+  if (n.kind === 'allThree' || n.kind === 'dual') return 'crvena';
+  if (n.kind === 'crvena' || n.kind === 'zelena' || n.kind === 'zuta') return n.kind;
+  return 'appendix';
+}
+
+function orderIndex(id) {
+  const i = bookOrder.indexOf(id);
+  return i >= 0 ? i : bookOrder.length;
+}
+
+function layoutCircular(scale) {
+  const order = bookOrder.length ? bookOrder : graphData.nodes.map(n => n.id);
+  const r = scale * 1.25;
+  const pos = {};
+  order.forEach((id, i) => {
+    const a = (2 * Math.PI * i) / order.length - Math.PI / 2;
+    pos[id] = { x: r * Math.cos(a), y: r * Math.sin(a) };
+  });
+  return pos;
+}
+
+function layoutShell(scale) {
+  const rings = { intro: [], crvena: [], zelena: [], zuta: [], appendix: [] };
+  for (const n of graphData.nodes) {
+    rings[shellRingForNode(n)].push(n.id);
   }
-  return ids;
+  for (const key of Object.keys(rings)) {
+    rings[key].sort((a, b) => orderIndex(a) - orderIndex(b));
+  }
+  const pos = {};
+  for (const [ring, ids] of Object.entries(rings)) {
+    if (!ids.length) continue;
+    const rad = scale * (SHELL_RING[ring] ?? 1);
+    ids.forEach((id, i) => {
+      const a = (2 * Math.PI * i) / ids.length - Math.PI / 2;
+      pos[id] = { x: rad * Math.cos(a), y: rad * Math.sin(a) };
+    });
+  }
+  return pos;
+}
+
+function layoutForce(scale) {
+  const nodes = graphData.nodes.map(n => ({
+    id: n.id,
+    degree: n.degree,
+    x: (Math.random() - 0.5) * scale * 2,
+    y: (Math.random() - 0.5) * scale * 2,
+  }));
+  const nodeById = new Map(nodes.map(n => [n.id, n]));
+  const links = graphData.links
+    .map(l => ({
+      source: nodeById.get(endId(l.source)),
+      target: nodeById.get(endId(l.target)),
+    }))
+    .filter(l => l.source && l.target);
+  const sim = forceSimulation(nodes)
+    .force('link', forceLink(links).distance(scale * 0.9).strength(0.35))
+    .force('charge', forceManyBody().strength(-scale * 2.2))
+    .force('center', forceCenter(0, 0))
+    .force('x', forceX(0).strength(0.06))
+    .force('y', forceY(0).strength(0.06))
+    .force('collision', forceCollide()
+      .radius(n => nodeRadius(n) + 14)
+      .strength(0.9));
+  sim.stop();
+  for (let t = 0; t < 320; t++) sim.tick();
+  const pos = {};
+  nodes.forEach(n => { pos[n.id] = { x: n.x, y: n.y }; });
+  return pos;
+}
+
+function layoutSpring(scale) {
+  const ids = graphData.nodes.map(n => n.id);
+  const n = ids.length;
+  const k = scale * 0.65;
+  const pos = {};
+  ids.forEach((id, i) => {
+    const a = (2 * Math.PI * i) / Math.max(1, n);
+    const r = scale * (0.4 + 0.6 * Math.random());
+    pos[id] = { x: r * Math.cos(a), y: r * Math.sin(a) };
+  });
+  const disp = {};
+  const iters = 140;
+  for (let iter = 0; iter < iters; iter++) {
+    ids.forEach(id => { disp[id] = { x: 0, y: 0 }; });
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const a = ids[i];
+        const b = ids[j];
+        const dx = pos[a].x - pos[b].x;
+        const dy = pos[a].y - pos[b].y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        const f = (k * k) / d;
+        const ux = dx / d;
+        const uy = dy / d;
+        disp[a].x += ux * f;
+        disp[a].y += uy * f;
+        disp[b].x -= ux * f;
+        disp[b].y -= uy * f;
+      }
+    }
+    for (const l of graphData.links) {
+      const s = endId(l.source);
+      const t = endId(l.target);
+      if (!pos[s] || !pos[t]) continue;
+      const dx = pos[t].x - pos[s].x;
+      const dy = pos[t].y - pos[s].y;
+      const d = Math.hypot(dx, dy) || 0.01;
+      const f = (d * d) / k;
+      const ux = dx / d;
+      const uy = dy / d;
+      disp[s].x += ux * f;
+      disp[s].y += uy * f;
+      disp[t].x -= ux * f;
+      disp[t].y -= uy * f;
+    }
+    // Gentle gravity keeps isolated/leaf nodes from drifting away
+    for (const id of ids) {
+      disp[id].x -= pos[id].x * 0.25;
+      disp[id].y -= pos[id].y * 0.25;
+    }
+    const temp = scale * 0.6 * (1 - iter / iters);
+    for (const id of ids) {
+      const d = disp[id];
+      const len = Math.hypot(d.x, d.y) || 1;
+      const move = Math.min(len, temp);
+      pos[id].x += (d.x / len) * move;
+      pos[id].y += (d.y / len) * move;
+    }
+  }
+  return pos;
+}
+
+function buildAdjacency() {
+  const ids = graphData.nodes.map(n => n.id);
+  const idx = new Map(ids.map((id, i) => [id, i]));
+  const n = ids.length;
+  const adj = Array.from({ length: n }, () => []);
+  for (const l of graphData.links) {
+    const s = idx.get(endId(l.source));
+    const t = idx.get(endId(l.target));
+    if (s === undefined || t === undefined) continue;
+    if (!adj[s].includes(t)) adj[s].push(t);
+    if (!adj[t].includes(s)) adj[t].push(s);
+  }
+  return { ids, idx, n, adj };
+}
+
+function allPairsShortestPaths() {
+  const { ids, n, adj } = buildAdjacency();
+  const dist = Array.from({ length: n }, () => Array(n).fill(Infinity));
+  for (let i = 0; i < n; i++) dist[i][i] = 0;
+  for (let i = 0; i < n; i++) {
+    for (const j of adj[i]) dist[i][j] = 1;
+  }
+  for (let k = 0; k < n; k++) {
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        if (dist[i][k] + dist[k][j] < dist[i][j]) {
+          dist[i][j] = dist[i][k] + dist[k][j];
+        }
+      }
+    }
+  }
+  return { ids, dist, n };
+}
+
+function jacobiEigenSymmetric(A, n, maxIter = 4500) {
+  const v = Array.from({ length: n }, (_, i) => {
+    const row = new Array(n).fill(0);
+    row[i] = 1;
+    return row;
+  });
+  const a = A.map(row => row.slice());
+  for (let iter = 0; iter < maxIter; iter++) {
+    let p = 0;
+    let q = 1;
+    let max = 0;
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const val = Math.abs(a[i][j]);
+        if (val > max) {
+          max = val;
+          p = i;
+          q = j;
+        }
+      }
+    }
+    if (max < 1e-8) break;
+    const app = a[p][p];
+    const aqq = a[q][q];
+    const apq = a[p][q];
+    const phi = 0.5 * Math.atan2(2 * apq, aqq - app);
+    const c = Math.cos(phi);
+    const s = Math.sin(phi);
+    for (let k = 0; k < n; k++) {
+      const apk = a[p][k];
+      const aqk = a[q][k];
+      a[p][k] = c * apk - s * aqk;
+      a[q][k] = s * apk + c * aqk;
+    }
+    for (let k = 0; k < n; k++) {
+      const akp = a[k][p];
+      const akq = a[k][q];
+      a[k][p] = c * akp - s * akq;
+      a[k][q] = s * akp + c * akq;
+    }
+    a[p][p] = c * c * app - 2 * s * c * apq + s * s * aqq;
+    a[q][q] = s * s * app + 2 * s * c * apq + c * c * aqq;
+    a[p][q] = a[q][p] = 0;
+    for (let k = 0; k < n; k++) {
+      const vp = v[k][p];
+      const vq = v[k][q];
+      v[k][p] = c * vp - s * vq;
+      v[k][q] = s * vp + c * vq;
+    }
+  }
+  const evals = a.map((row, i) => row[i]);
+  const order = [...Array(n).keys()].sort((i, j) => evals[i] - evals[j]);
+  return { evals, order, v };
+}
+
+function layoutSpectral(scale) {
+  const { ids, n, adj } = buildAdjacency();
+  if (n < 3) return layoutCircular(scale);
+  // Symmetric normalized Laplacian L_sym = I - D^(-1/2) A D^(-1/2)
+  const deg = adj.map(row => row.length);
+  const L = Array.from({ length: n }, () => Array(n).fill(0));
+  for (let i = 0; i < n; i++) {
+    L[i][i] = deg[i] > 0 ? 1 : 0;
+    for (const j of adj[i]) {
+      L[i][j] = -1 / Math.sqrt(deg[i] * deg[j]);
+    }
+  }
+  const { evals, order, v } = jacobiEigenSymmetric(L, n);
+  const nonZero = order.filter(idx => evals[idx] > 1e-5);
+  const i1 = nonZero[0] ?? order[Math.min(1, n - 1)];
+  const i2 = nonZero[1] ?? order[Math.min(2, n - 1)];
+  const active = [];
+  const isolated = [];
+  for (let i = 0; i < n; i++) {
+    if (deg[i] > 0) active.push(i);
+    else isolated.push(i);
+  }
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const i of active) {
+    minX = Math.min(minX, v[i][i1]);
+    maxX = Math.max(maxX, v[i][i1]);
+    minY = Math.min(minY, v[i][i2]);
+    maxY = Math.max(maxY, v[i][i2]);
+  }
+  const rx = (maxX - minX) || 1;
+  const ry = (maxY - minY) || 1;
+  const span = scale * 1.4;
+  const pos = {};
+  for (const i of active) {
+    const x = ((v[i][i1] - minX) / rx - 0.5) * 2 * span;
+    const y = ((v[i][i2] - minY) / ry - 0.5) * 2 * span;
+    pos[ids[i]] = { x, y };
+  }
+  isolated.forEach((i, k) => {
+    const a = (2 * Math.PI * k) / Math.max(1, isolated.length) + Math.PI / 4;
+    pos[ids[i]] = { x: span * 1.15 * Math.cos(a), y: span * 1.15 * Math.sin(a) };
+  });
+  return pos;
+}
+
+function layoutKamada(scale) {
+  const { ids, dist, n } = allPairsShortestPaths();
+  if (n < 2) return layoutCircular(scale);
+  let dmax = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      if (Number.isFinite(dist[i][j])) dmax = Math.max(dmax, dist[i][j]);
+    }
+  }
+  if (!Number.isFinite(dmax) || dmax === 0) return layoutCircular(scale);
+
+  // Target pairwise distances and weights (SMACOF stress majorization)
+  const L = (scale * 2.2) / dmax;
+  const dMat = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      if (i === j) return 0;
+      const d = Number.isFinite(dist[i][j]) ? dist[i][j] : dmax + 1;
+      return d * L;
+    })
+  );
+  const wMat = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      if (i === j) return 0;
+      const d = Number.isFinite(dist[i][j]) ? dist[i][j] : dmax + 1;
+      return 1 / (d * d);
+    })
+  );
+  const wSum = wMat.map(row => row.reduce((a, b) => a + b, 0) || 1);
+
+  const xs = new Array(n);
+  const ys = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = (2 * Math.PI * i) / n;
+    xs[i] = scale * Math.cos(a);
+    ys[i] = scale * Math.sin(a);
+  }
+
+  for (let iter = 0; iter < 80; iter++) {
+    const nx = new Array(n);
+    const ny = new Array(n);
+    for (let i = 0; i < n; i++) {
+      let sx = 0;
+      let sy = 0;
+      for (let j = 0; j < n; j++) {
+        if (i === j) continue;
+        const dx = xs[i] - xs[j];
+        const dy = ys[i] - ys[j];
+        const cur = Math.hypot(dx, dy);
+        const w = wMat[i][j];
+        if (cur > 1e-6) {
+          const factor = dMat[i][j] / cur;
+          sx += w * (xs[j] + dx * factor);
+          sy += w * (ys[j] + dy * factor);
+        } else {
+          sx += w * xs[j];
+          sy += w * ys[j];
+        }
+      }
+      nx[i] = sx / wSum[i];
+      ny[i] = sy / wSum[i];
+    }
+    let cx = 0, cy = 0;
+    for (let i = 0; i < n; i++) { cx += nx[i]; cy += ny[i]; }
+    cx /= n; cy /= n;
+    for (let i = 0; i < n; i++) { xs[i] = nx[i] - cx; ys[i] = ny[i] - cy; }
+  }
+
+  const pos = {};
+  for (let i = 0; i < n; i++) pos[ids[i]] = { x: xs[i], y: ys[i] };
+  return pos;
+}
+
+function computeLayoutPositions() {
+  const kind = document.getElementById('layout').value;
+  const scale = spacing;
+  switch (kind) {
+    case 'shell': return layoutShell(scale);
+    case 'force': return layoutForce(scale);
+    case 'spring': return layoutSpring(scale);
+    case 'spectral': return layoutSpectral(scale);
+    case 'kamada': return layoutKamada(scale);
+    case 'circular':
+    default: return layoutCircular(scale);
+  }
+}
+
+function applyLayoutPositions(pos) {
+  for (const n of graphData.nodes) {
+    const p = pos[n.id] || { x: 0, y: 0 };
+    n.x = p.x;
+    n.y = p.y;
+    n.fx = p.x;
+    n.fy = p.y;
+    n.vx = 0;
+    n.vy = 0;
+  }
+}
+
+function bindPointerHitArea() {
+  if (!Graph) return;
+  Graph.nodePointerAreaPaint((n, color, ctx, globalScale) => {
+    const scale = globalScale || 1;
+    const r = (nodeRadius(n) + 6) / scale;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+    ctx.fill();
+  });
+}
+
+function requestRedraw() {
+  if (!Graph) return;
+  Graph.resumeAnimation();
+  Graph.zoom(Graph.zoom());
+}
+
+function linksForGraph() {
+  return graphData.links.map(l => ({
+    source: endId(l.source),
+    target: endId(l.target),
+  }));
+}
+
+function syncGraphToLayout() {
+  if (!Graph) return;
+  Graph.graphData({ nodes: graphData.nodes, links: linksForGraph() });
+  bindPointerHitArea();
+  requestRedraw();
+  frameGraph();
+}
+
+function applyCurrentLayout() {
+  applyLayoutPositions(computeLayoutPositions());
+  syncGraphToLayout();
 }
 
 function selectNode(node) {
@@ -277,104 +721,17 @@ function selectNode(node) {
   }
 }
 
-const COLUMN = {
-  crvena: -300,
-  zelena: 0,
-  zuta: 300,
-  allThree: 0,
-  dual: 150,
-  intro: -300,
-  appendix: 300,
-};
-
-function clearPins() {
-  graphData.nodes.forEach(n => { n.fx = n.fy = undefined; });
-}
-
-function applyBookSeeds() {
-  graphData.nodes.forEach((n, i) => {
-    const x = COLUMN[n.kind] ?? (i % 5) * 45 - 90;
-    const y = (n.kind === 'intro' || n.kind === 'appendix') ? 220 : (i % 7) * 28 - 70;
-    n.x = x + (Math.random() - 0.5) * 55;
-    n.y = y + (Math.random() - 0.5) * 55;
-    n.fx = n.fy = undefined;
-  });
-}
-
-function applyRadial(centerId) {
-  if (!centerId) return false;
-  const neighbors = [...neighborSet(centerId)].filter(id => id !== centerId);
-  const center = graphData.nodes.find(n => n.id === centerId);
-  if (!center) return false;
-  center.fx = 0;
-  center.fy = 0;
-  const r = 120 + neighbors.length * 5;
-  neighbors.forEach((id, i) => {
-    const n = graphData.nodes.find(x => x.id === id);
-    if (!n) return;
-    const a = (2 * Math.PI * i) / neighbors.length;
-    n.fx = Math.cos(a) * r;
-    n.fy = Math.sin(a) * r;
-  });
-  graphData.nodes.forEach(n => {
-    if (n.id !== centerId && !neighbors.includes(n.id)) {
-      n.fx = n.x;
-      n.fy = n.y;
-    }
-  });
-  return true;
-}
-
-function makeAnchor() {
-  let nodes = [];
-  function force(alpha) {
-    if (document.getElementById('layout').value !== 'books') return;
-    for (const n of nodes) {
-      const x = COLUMN[n.kind] ?? 0;
-      const y = n.kind === 'intro' || n.kind === 'appendix' ? 220 : 0;
-      n.vx += (x - n.x) * 0.4 * alpha;
-      n.vy += (y - n.y) * 0.4 * alpha;
-    }
-  }
-  force.initialize = ns => { nodes = ns; };
-  return force;
-}
-
-function applyForces() {
-  if (!Graph) return;
-  const layout = document.getElementById('layout').value;
-  const link = Graph.d3Force('link');
-  link?.distance(layout === 'books' ? spacing * 0.95 : spacing);
-  link?.strength(layout === 'radial' ? 0.06 : 0.4);
-  Graph.d3Force('charge')?.strength(layout === 'books' ? -spacing * 1.5 : -spacing * 1.2);
-  if (!Graph.d3Force('anchor')) Graph.d3Force('anchor', makeAnchor());
-  Graph.d3Force('collision', forceCollide()
-    .radius(n => nodeRadius(n) + 14)
-    .strength(0.9));
-}
-
 function frameGraph() {
   if (!Graph) return;
-  Graph.zoomToFit(450, 60);
+  requestAnimationFrame(() => {
+    if (!Graph) return;
+    Graph.zoomToFit(400, 56);
+    setTimeout(bindPointerHitArea, 450);
+  });
 }
 
-function reheat() {
-  if (!Graph) return;
-  Graph.d3ReheatSimulation();
-  setTimeout(frameGraph, 650);
-}
-
-function onLayoutChange() {
-  const layout = document.getElementById('layout').value;
-  clearPins();
-  if (layout === 'books') applyBookSeeds();
-  if (layout === 'radial') {
-    const id = selectedId || graphData.nodes.reduce((a, b) =>
-      (b.degree > (a?.degree || 0) ? b : a), graphData.nodes[0])?.id;
-    if (!applyRadial(id)) applyBookSeeds();
-  }
-  applyForces();
-  reheat();
+function refreshDraw() {
+  requestRedraw();
 }
 
 function setupLegend() {
@@ -400,61 +757,81 @@ function drawNode(n, ctx, globalScale) {
   ctx.strokeStyle = 'rgba(0,0,0,0.2)';
   ctx.lineWidth = 1 / globalScale;
   ctx.stroke();
-  if (selectedId === n.id) {
+  if (selectedId === n.id || hoverId === n.id) {
     ctx.beginPath();
     ctx.arc(n.x, n.y, r + 3 / globalScale, 0, 2 * Math.PI);
-    ctx.strokeStyle = '#1a1d26';
+    ctx.strokeStyle = selectedId === n.id ? '#1a1d26' : 'rgba(26, 29, 38, 0.7)';
     ctx.lineWidth = 2 / globalScale;
     ctx.stroke();
   }
-  const fs = Math.max(9, 10 / globalScale);
-  ctx.font = `${fs}px system-ui,sans-serif`;
-  ctx.fillStyle = '#2a3040';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  ctx.fillText(n.label, n.x, n.y + r + 2 / globalScale);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+}
+
+function nodeTooltip(n) {
+  const kind = KIND_LABEL[n.kind] || n.kind;
+  return `<strong>${escapeHtml(n.title)}</strong><br><span style="color:#5c6478">${escapeHtml(kind)} · ${n.degree} veza</span>`;
 }
 
 function initGraph() {
+  applyLayoutPositions(computeLayoutPositions());
   const host = document.getElementById('g');
   Graph = ForceGraph()(host)
+    .width(host.clientWidth)
+    .height(host.clientHeight)
     .backgroundColor('#e8ebf0')
-    .graphData(graphData)
     .nodeId('id')
-    .nodeLabel(n => `${KIND_LABEL[n.kind] || n.kind}: ${n.title}`)
+    .enableNodeDrag(false)
+    .autoPauseRedraw(false)
+    .warmupTicks(0)
+    .cooldownTicks(0)
+    .nodeLabel(nodeTooltip)
+    .nodeVal(n => nodeRadius(n))
     .nodeCanvasObject((n, ctx, gs) => drawNode(n, ctx, gs))
     .nodeCanvasObjectMode(() => 'replace')
-    .nodePointerAreaPaint((n, color, ctx) => {
-      const r = nodeRadius(n);
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, r + 8, 0, 2 * Math.PI);
-      ctx.fill();
-    })
     .linkColor(edgeColor)
-    .linkWidth(0.6)
-    .linkOpacity(0.62)
+    .linkWidth(0.7)
     .linkDirectionalArrowLength(5)
     .linkDirectionalArrowRelPos(0.92)
     .linkCurvature(linkCurvature)
     .onNodeClick(n => {
       selectNode(n);
-      Graph.nodeCanvasObject((node, ctx, gs) => drawNode(node, ctx, gs));
-      if (document.getElementById('layout').value === 'radial') {
-        clearPins();
-        applyRadial(n.id);
-        reheat();
-      }
+      refreshDraw();
     })
     .onBackgroundClick(() => {
       selectNode(null);
-      Graph.nodeCanvasObject((node, ctx, gs) => drawNode(node, ctx, gs));
+      refreshDraw();
     })
-    .onNodeDragEnd(n => { n.fx = n.x; n.fy = n.y; })
-    .onNodeHover(n => { host.style.cursor = n ? 'pointer' : null; });
+    .onNodeHover(n => {
+      host.style.cursor = n ? 'pointer' : null;
+      const next = n?.id ?? null;
+      if (hoverId !== next) {
+        hoverId = next;
+        requestRedraw();
+      }
+    });
 
-  applyForces();
-  reheat();
+  const linkForce = Graph.d3Force('link');
+  if (linkForce) linkForce.strength(0);
+  Graph.d3Force('charge', null);
+  Graph.d3Force('center', null);
+  const collision = Graph.d3Force('collision');
+  if (collision) Graph.d3Force('collision', null);
+  syncGraphToLayout();
+
+  window.addEventListener('resize', () => {
+    if (!Graph) return;
+    Graph.width(host.clientWidth).height(host.clientHeight);
+    frameGraph();
+  });
+}
+
+function onLayoutChange() {
+  applyCurrentLayout();
 }
 
 async function main() {
@@ -465,7 +842,6 @@ async function main() {
       fetch('docs/links.json').then(r => { if (!r.ok) throw new Error('links'); return r.json(); }),
     ]);
     graphData = buildGraph(links, structure);
-    loadEl.remove();
     setupLegend();
     document.getElementById('stat').textContent =
       `${graphData.nodes.length} odrednica · ${graphData.links.length} veza (od → do)`;
@@ -473,27 +849,23 @@ async function main() {
       document.getElementById(id).disabled = false
     );
     initGraph();
+    loadEl.remove();
 
-    document.getElementById('layout').addEventListener('change', onLayoutChange);
+    const layoutEl = document.getElementById('layout');
+    layoutEl.addEventListener('change', onLayoutChange);
+    layoutEl.addEventListener('input', onLayoutChange);
     document.getElementById('space').addEventListener('input', e => {
       spacing = Number(e.target.value);
-      applyForces();
-      reheat();
+      applyCurrentLayout();
     });
-    document.getElementById('reheat').addEventListener('click', () => {
-      clearPins();
-      const layout = document.getElementById('layout').value;
-      if (layout === 'books') applyBookSeeds();
-      if (layout === 'radial' && selectedId) applyRadial(selectedId);
-      reheat();
-    });
+    document.getElementById('reheat').addEventListener('click', () => applyCurrentLayout());
     document.getElementById('clear').addEventListener('click', () => {
       selectNode(null);
-      Graph.nodeCanvasObject((node, ctx, gs) => drawNode(node, ctx, gs));
+      refreshDraw();
     });
   } catch (err) {
     loadEl.className = 'err';
-    loadEl.textContent = 'Greška (python -m http.server iz korena repoa).';
+    loadEl.textContent = 'Greška (python3 -m http.server iz korena repoa).';
     console.error(err);
   }
 }
