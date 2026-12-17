@@ -14,7 +14,7 @@ Three full-book views of the same `links.json` + `structure.json` graph:
 
 1. **3D** — [`index3D.html`](../../index3D.html) (galaxy / particles).
 2. **2D ReGraph** — [`index2Dr.html`](../../index2Dr.html) (dark chart, neighbor ghost).
-3. **2D Altair** — [`index2Da.html`](../../index2Da.html) (light chart, directed arrows).
+3. **2D Altair** — [`index2Da.html`](../../index2Da.html) (dark chart, directed gray arrows, six layouts; Krug = book-order slots).
 
 Plus a legacy notes prototype: [`docs/index.html`](../../docs/index.html) (`graph.json` only).
 

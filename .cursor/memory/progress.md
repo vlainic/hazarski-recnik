@@ -5,10 +5,10 @@
 - [x] Book structure → `structure.json`.
 - [x] Name-based link map → `links.json`.
 - [x] Author notes → `parse_hazrec.py` → `graph.json` (wired only in `docs/index.html`, not on full-book pages).
-- [x] **Full-book 3D viewer** → `index3D.html` (`docs/links.json` + `structure.json`; Galaksija / particles).
+- [x] **Full-book 3D viewer** → `index3D.html`.
 - [x] **2D ReGraph-style viewer** → `index2Dr.html` (dark force-graph, neighbor ghost).
-- [x] **2D Altair-style viewer** → `index2Da.html` (arrows, mutual curves, degree size, selection ring; ReGraph page left unchanged).
-- [x] Cursor memory / rules / skills for lexicon project.
+- [x] **2D Altair-style viewer** → `index2Da.html`: dark UI; six layouts; tooltips; gray thin arrows; mutual-link curvature; degree-sized nodes; reading-order chain edges; **circular multi-slot** tri/dual nodes; short uvod/prilog titles; ReGraph page untouched.
+- [x] Cursor memory / rules / skills (incl. **agent-approach**, dark Altair in `viewer-ui`).
 
 ## Not done
 
@@ -22,7 +22,8 @@
 
 - Links are text **mentions**, not printed cross symbols.
 - "Hazari" excluded as link target in `links.json`.
-- Empty redirect slugs (e.g. Grgur) omitted so they do not fly off the force layout.
+- Empty redirect slugs omitted so they do not fly off force layouts.
 - `map.json` legacy only.
-- Altair organic layout starts as a tight cluster; arrows/curves need zoom.
+- Non-circular Altair layouts can be dense; use Razmak / zoom.
+- Circular layout shows **more nodes** than merged count (~slots along book index).
 - `python` may be missing; use `python3`. A server whose cwd is `docs/` will 404 the root HTML pages.

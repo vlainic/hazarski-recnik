@@ -14,7 +14,7 @@ my-path.md      →  parse_hazrec.py  →  graph.json  →  personal subgraph
 
 - `intro`, `crvena`, `zelena`, `zuta`, `appendix`
 - Slugs: `ateh`, `kagan`, `mokadasa-al-safer`, `appendix_I`, etc.
-- Same entity in multiple books: one merged node in the graph; `structure.json` lists `crvena:ateh`, `zelena:ateh`, …
+- Same entity in multiple books: **one merged node** in 3D/ReGraph/non-circular Altair; `structure.json` lists `crvena:ateh`, `zelena:ateh`, … **Exception:** Altair **Krug** expands to one node per book index slot (`id@crvena`, etc.).
 
 ## Full-book graph (shared by the three viewers)
 
@@ -26,7 +26,7 @@ Each of `index3D.html`, `index2Dr.html`, `index2Da.html` builds the same graph i
 4. **Kind:** `crvena` / `zelena` / `zuta` from a single home book; `allThree` if in `same_entity_in_several_books` or three books; `dual` if two books or slug `mokadasa-al-safer`; `intro`; `appendix` (`appendix_I`, `appendix_II`, `zavrsna_napomena`).
 5. Node `degree` = incident directed edges (used for size).
 
-Expect ~38 nodes, 184 directed links.
+Expect ~38 merged nodes; ~184 mention links from `links.json`, plus sequential edges along `bookOrder` in Altair JS. Krug displays more graph nodes (slots). Link records keep **section** key for circular remapping.
 
 ## Notes notation (`my-path.md`)
 
@@ -56,4 +56,4 @@ Edge types in `graph.json`: `tree`, reference types, `cross` flag for cross-book
 - Layouts pin nodes (`fx`/`fy` or 3D coords) then reheat forces; isolated nodes must stay anchored.
 - 3D: default spheres + `linkWidth(0)` + `linkDirectionalParticles`; ESM Three pinned via `?deps=three@0.181.0`.
 - 2D ReGraph: gray web, custom canvas for dual split disc, fade non-neighbors on click.
-- 2D Altair: `linkDirectionalArrowLength`, `linkCurvature` ± ~0.28 on mutual pairs, labels under nodes, selection ring only.
+- 2D Altair: fixed layouts (precompute `x`/`y`, pin `fx`/`fy`, null d3 forces); `nodeLabel` tooltips; gray links; `linkCurvature` ± ~0.28 on mutual pairs; selection ring only; circular slot expansion + `makeCircularLinks()`.

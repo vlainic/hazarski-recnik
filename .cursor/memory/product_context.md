@@ -12,7 +12,7 @@
 - **Color** = book affinity: Crvena (Christian), Zelena (Islamic), Žuta (Hebrew), plus shared entries (all three books), two-book (Mokadasa), uvod, prilozi.
 - **Bridges** = entities that appear in more than one book (e.g. Ateh, Kagan, Hazari, Hazarska polemika; Mokadasa in Zelena and Žuta).
 
-Full-book chart is about **38** merged nodes and **184** directed mention edges.
+Full-book chart is about **38** merged nodes; mention edges ~**184**, plus reading-order chain edges in Altair build (panel stat higher). **Krug** shows one node per index slot (tri/dual entries appear 3× or 2×).
 
 ## Three viewers (same data, different drawing)
 
@@ -20,7 +20,7 @@ Full-book chart is about **38** merged nodes and **184** directed mention edges.
 |------|------|-----------|----------|
 | `index3D.html` | Dark 3D galaxy, particle streams, book-colored threads | Camera / panel | Dual-book kind (teal) |
 | `index2Dr.html` | Dark 2D ReGraph web, thin gray links | Click **ghosts** non-neighbors | Split disc (zelena / žuta) |
-| `index2Da.html` | Light 2D Altair network, arrows, source-colored links | Click **rings** the node; graph stays fully visible | Single “dve knjige” fill |
+| `index2Da.html` | Dark 2D Altair network; gray thin arrows; hover **tooltips** | Click **rings** the node; graph stays fully visible | Split disc (two books); **2× on Krug**; tri-knige **3× on Krug** (white \| book) |
 
 Do **not** copy ghost fade from ReGraph onto Altair. Do **not** restyle `index2Dr.html` when changing the Altair page.
 
@@ -33,7 +33,7 @@ Do **not** copy ghost fade from ReGraph onto Altair. Do **not** restyle `index2D
 ## Interaction goals
 
 - Click node → panel shows title, books, degree (3D also flies the camera).
-- Layouts: 3D Galaksija / Sila / Po knjigama; 2D Organski / Po knjigama / Radijalno.
+- Layouts: 3D Galaksija / Sila / Po knjigama; ReGraph Organski / Po knjigama / Radijalno; Altair Krug / Ljuske / Sila / Opruga / Spektralni / Kamada–Kawai.
 - Pages link to each other (Altair ↔ ReGraph ↔ 3D).
 - Later: full structure vs reference vs cross-book-only; reading-path overlay; PNG + path JSON.
 

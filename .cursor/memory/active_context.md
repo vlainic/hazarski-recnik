@@ -1,27 +1,30 @@
 # Active context
 
-**Last focus:** Altair-style 2D network as a **new** page. Plan `altair_2d_network` is implemented; `index2Dr.html` was not restyled.
+**Last focus:** `index2Da.html` — dark Altair 2D viewer: six fixed layouts, gray thin directed links, circular multi-slot book positions, short front/back matter titles.
 
 ## Current state
 
 - **3D:** [`index3D.html`](../../index3D.html) — Galaksija (default), Sila, Po knjigama; particles; ESM `3d-force-graph` + `three@0.181.0`.
 - **2D ReGraph:** [`index2Dr.html`](../../index2Dr.html) — dark `force-graph`, neighbor ghost on click, Organski / Po knjigama / Radijalno.
-- **2D Altair:** [`index2Da.html`](../../index2Da.html) — light chart, degree radius ~5–16, book-colored directed arrows, opposite curves on mutual links, one color for Mokadasa, labels, selection ring (no ghost).
+- **2D Altair:** [`index2Da.html`](../../index2Da.html) — dark canvas (`#1a1b22`), **`nodeLabel` tooltips** (no canvas labels), selection/hover ring; **gray links** `rgba(128,128,128,0.5)`, width ~0.35, arrows ~2.5; **no** `.linkOpacity()` (invalid on 2D `force-graph`). Layouts: Krug, Ljuske, Sila, Opruga, Spektralni, Kamada–Kawai; pinned nodes, forces nulled; `zoomToFit` on layout change.
+- **Krug only:** one **slot per structure index** (`entity@book`); tri-knjige → 3 nodes (half white / half book color); dve knjige → 2 nodes (half–half real book colors); sequential **slot→slot** chain plus `links.json` edges mapped by **section**.
+- **Other layouts:** one merged node per slug (as before).
+- Graph build adds **reading-order** edges along deduped `bookOrder`; stat link count is above raw mention count.
+- Display titles: **Uvod**, **Prilog 1/2**, **Napomena** for front/back matter slugs (`SHORT_TITLES`).
 - Cross-links: each full-book page points at the other two.
-- [`docs/index.html`](../../docs/index.html) remains the old **notes** prototype (`graph.json`).
-- Node kinds: crvena / zelena / žuta; four **allThree** entries; Mokadasa **dual**; uvod + prilozi muted.
-- Serve from **repo root** with `python3 -m http.server`. Do not assume port 8765 is the root (it has served `docs/`).
-- Cursor rules/skills name the three root viewers. `viewer-ui` globs include `index3D.html`, `index2Dr.html`, and `index2Da.html`. `be-brief` stays a skill (no `disable-model-invocation`).
+- [`docs/index.html`](../../docs/index.html) — notes prototype (`graph.json`).
+- Serve from **repo root** with `python3 -m http.server`. Use `python3`, not `python`.
+- Rules: **agent-approach** (simple first, ask before long loops). `index2Dr.html` unchanged when editing Altair.
 
 ## Next priorities
 
-1. **Moj put** overlay on a full-book viewer (`graph.json` / reading order highlight).
+1. **Moj put** overlay on a full-book viewer.
 2. **Tvoj put** builder + JSON download/upload + PNG export.
-3. Default entry page (root `index.html` or Pages folder) if this is published.
-4. Polish: Lovci snova distinct styling if given a dedicated slug in data.
-5. Optional Altair zoom/spread so arrows and paired curves are readable at first load.
+3. Root `index.html` / Pages folder if published.
+4. Lovci snova distinct styling if given a dedicated slug.
+5. Circular-only polish if needed (e.g. sidebar-aware framing).
 
 ## Reference
 
 - `docs/claude-chat.md`, `docs/my-path.md`
-- Altair drawing rules: [Panopticon Network Graph](https://help.altair.com/2023.2/panopticon/vizguide/Visualization_Guide/Network_Graph.htm)
+- Altair drawing metaphor: [Panopticon Network Graph](https://help.altair.com/2023.2/panopticon/vizguide/Visualization_Guide/Network_Graph.htm) (implementation is `force-graph`, not Vega)
