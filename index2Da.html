@@ -6,11 +6,11 @@
 <title>Hazarski rečnik — mreža (Altair)</title>
 <style>
   :root {
-    --bg: #e8ebf0;
-    --panel: rgba(255, 255, 255, 0.96);
-    --text: #1a1d26;
-    --muted: #5c6478;
-    --border: rgba(0, 0, 0, 0.1);
+    --bg: #1a1b22;
+    --panel: rgba(22, 24, 32, 0.94);
+    --text: #e8eaef;
+    --muted: #9aa3b5;
+    --border: rgba(255, 255, 255, 0.08);
   }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
     font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
@@ -18,7 +18,8 @@
   #g canvas { display: block; }
   #ui {
     position: absolute; top: 14px; left: 14px; z-index: 2;
-    background: var(--panel); box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    background: var(--panel); backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
     max-width: min(310px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow-y: auto;
   }
@@ -26,32 +27,34 @@
   #mode { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
   .legend { margin: 10px 0; font-size: 13px; }
   .legend div { margin: 4px 0; display: flex; align-items: center; gap: 8px; }
-  .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .dots-pair { display: flex; gap: 2px; }
+  .dots-pair span { width: 9px; height: 9px; border-radius: 50%; }
   label.row { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
   select, button {
     width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px;
-    border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 14px;
+    border: 1px solid var(--border); background: #252830; color: var(--text); font-size: 14px;
   }
   button { margin-top: 6px; cursor: pointer; }
-  button:hover { background: #f4f5f8; }
+  button:hover { background: #323844; }
   input[type=range] { width: 100%; margin-top: 4px; accent-color: #c45c4a; }
   #stat, #sel, #hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
   #sel { color: var(--text); min-height: 2.5em; }
   #load { color: var(--muted); }
-  .err { color: #b03030; }
+  .err { color: #f08080; }
   .btn-row { display: flex; gap: 6px; margin-top: 6px; }
   .btn-row button { flex: 1; margin-top: 0; }
   .nav { margin-top: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
-  .nav a { color: #2d5bbf; text-decoration: none; }
+  .nav a { color: #9ab4ff; text-decoration: none; }
   .nav a:hover { text-decoration: underline; }
   .force-graph-container .float-tooltip-kap {
     padding: 6px 10px !important; max-width: 280px !important;
     font: 13px/1.35 "Segoe UI", system-ui, sans-serif !important;
     color: var(--text) !important;
-    background: rgba(255, 255, 255, 0.97) !important;
+    background: rgba(28, 30, 38, 0.96) !important;
     border: 1px solid var(--border) !important;
     border-radius: 8px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
     z-index: 10;
   }
 </style>
@@ -100,23 +103,22 @@ import {
 } from 'https://esm.sh/d3-force@3';
 
 const COL = {
-  crvena: '#d45642',
-  zelena: '#2aab6a',
-  zuta: '#c99a2e',
-  allThree: '#4a4f5c',
-  dual: '#3d9a8a',
-  intro: '#8a7d6a',
-  appendix: '#6b7380',
+  crvena: '#e07058',
+  zelena: '#3dce8a',
+  zuta: '#e6b84a',
+  allThree: '#eef1f8',
+  dualL: '#3dce8a',
+  dualR: '#e6b84a',
+  meta: '#8aa8c8',
 };
 
 const EDGE = {
-  crvena: 'rgba(212, 86, 66, 0.62)',
-  zelena: 'rgba(42, 171, 106, 0.62)',
-  zuta: 'rgba(201, 154, 46, 0.62)',
-  allThree: 'rgba(90, 98, 112, 0.56)',
-  dual: 'rgba(61, 154, 138, 0.62)',
-  intro: 'rgba(138, 125, 106, 0.58)',
-  appendix: 'rgba(122, 131, 144, 0.55)',
+  crvena: 'rgba(224, 112, 88, 0.55)',
+  zelena: 'rgba(61, 206, 138, 0.55)',
+  zuta: 'rgba(230, 184, 74, 0.55)',
+  allThree: 'rgba(238, 241, 248, 0.42)',
+  dual: 'rgba(230, 184, 74, 0.5)',
+  meta: 'rgba(138, 168, 200, 0.55)',
 };
 
 const KIND_LABEL = {
@@ -279,7 +281,15 @@ function endId(end) {
 }
 
 function nodePaint(n) {
-  return COL[n.kind] || COL.appendix;
+  if (n.kind === 'intro' || n.kind === 'appendix') return COL.meta;
+  if (n.kind === 'dual') return COL.dualL;
+  return COL[n.kind] || COL.meta;
+}
+
+function edgePaint(kind) {
+  if (kind === 'intro' || kind === 'appendix') return EDGE.meta;
+  if (kind === 'dual') return EDGE.dual;
+  return EDGE[kind] || EDGE.meta;
 }
 
 function nodeRadius(n) {
@@ -295,7 +305,7 @@ function bookListLabel(books) {
 function edgeColor(l) {
   const srcId = endId(l.source);
   const src = graphData.nodes.find(n => n.id === srcId);
-  return EDGE[src?.kind] || '#888';
+  return edgePaint(src?.kind);
 }
 
 function linkCurvature(l) {
@@ -740,27 +750,50 @@ function setupLegend() {
     <div><span class="dot" style="background:${COL.zelena}"></span>Zelena knjiga</div>
     <div><span class="dot" style="background:${COL.zuta}"></span>Žuta knjiga</div>
     <div><span class="dot" style="background:${COL.allThree}"></span>U sve tri knjige</div>
-    <div><span class="dot" style="background:${COL.dual}"></span>U dve knjige</div>
-    <div><span class="dot" style="background:${COL.intro}"></span>Uvod</div>
-    <div><span class="dot" style="background:${COL.appendix}"></span>Prilozi</div>
+    <div><span class="dots-pair"><span style="background:${COL.dualL}"></span><span style="background:${COL.dualR}"></span></span>U dve knjige</div>
+    <div><span class="dot" style="background:${COL.meta}"></span>Uvod</div>
+    <div><span class="dot" style="background:${COL.meta}"></span>Prilozi</div>
   `;
   document.getElementById('legend').hidden = false;
   document.getElementById('hint').hidden = false;
 }
 
+function drawDualNode(n, ctx, globalScale) {
+  const r = nodeRadius(n) / globalScale;
+  const { x, y } = n;
+  ctx.beginPath();
+  ctx.arc(x, y, r, Math.PI / 2, (3 * Math.PI) / 2);
+  ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fillStyle = COL.dualL;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2);
+  ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fillStyle = COL.dualR;
+  ctx.fill();
+}
+
 function drawNode(n, ctx, globalScale) {
   const r = nodeRadius(n) / globalScale;
+  if (n.kind === 'dual') {
+    drawDualNode(n, ctx, globalScale);
+  } else {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+    ctx.fillStyle = nodePaint(n);
+    ctx.fill();
+  }
   ctx.beginPath();
   ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
-  ctx.fillStyle = nodePaint(n);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
   ctx.lineWidth = 1 / globalScale;
   ctx.stroke();
   if (selectedId === n.id || hoverId === n.id) {
     ctx.beginPath();
     ctx.arc(n.x, n.y, r + 3 / globalScale, 0, 2 * Math.PI);
-    ctx.strokeStyle = selectedId === n.id ? '#1a1d26' : 'rgba(26, 29, 38, 0.7)';
+    ctx.strokeStyle = selectedId === n.id ? '#eef1f8' : 'rgba(238, 241, 248, 0.65)';
     ctx.lineWidth = 2 / globalScale;
     ctx.stroke();
   }
@@ -774,7 +807,7 @@ function escapeHtml(s) {
 
 function nodeTooltip(n) {
   const kind = KIND_LABEL[n.kind] || n.kind;
-  return `<strong>${escapeHtml(n.title)}</strong><br><span style="color:#5c6478">${escapeHtml(kind)} · ${n.degree} veza</span>`;
+  return `<strong>${escapeHtml(n.title)}</strong><br><span style="color:#9aa3b5">${escapeHtml(kind)} · ${n.degree} veza</span>`;
 }
 
 function initGraph() {
@@ -783,7 +816,7 @@ function initGraph() {
   Graph = ForceGraph()(host)
     .width(host.clientWidth)
     .height(host.clientHeight)
-    .backgroundColor('#e8ebf0')
+    .backgroundColor('#1a1b22')
     .nodeId('id')
     .enableNodeDrag(false)
     .autoPauseRedraw(false)

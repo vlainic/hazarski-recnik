@@ -13,7 +13,7 @@ Load **viewer-ui** rule and `product_context.md` before editing.
 
 ## Target experience
 
-1. **Full viewport** graph. 3D and ReGraph stay dark; Altair stays light.
+1. **Full viewport** graph. 3D, ReGraph, and Altair use the same dark canvas (`#1a1b22`).
 2. **Panel**: title *Hazarski rečnik*, legend with book colors, layout controls, selected node.
 3. **Click** updates the panel. On `index3D.html`, also `cameraPosition` toward the node (~1.5s).
 4. **Do not mix drawings.** Ghost fade is ReGraph only. Altair keeps arrows and a selection ring.

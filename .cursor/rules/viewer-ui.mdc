@@ -12,7 +12,7 @@ Three full-book pages share `docs/links.json` + `docs/structure.json`. `docs/ind
 |------|---------|
 | `index3D.html` | Dark 3D galaxy, particles, camera focus on click |
 | `index2Dr.html` | Dark 2D web; click ghosts non-neighbors |
-| `index2Da.html` | Light 2D Altair; arrows and a selection ring |
+| `index2Da.html` | Dark 2D Altair; arrows and a selection ring |
 
 Do not copy ReGraph's ghost fade onto Altair. Do not restyle `index2Dr.html` when changing Altair.
 
