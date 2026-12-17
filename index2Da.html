@@ -164,6 +164,11 @@ let canonicalNode = new Map();
 let spacing = 90;
 let selectedId = null;
 let hoverId = null;
+let shellAnglesById = null;
+let shellOptimizeKey = '';
+
+const SHELL_RING_ORDER = ['intro', 'crvena', 'zelena', 'zuta', 'appendix'];
+const SHELL_RESHUFFLE_RINGS = ['crvena', 'zelena', 'zuta', 'appendix'];
 
 function buildMeta(structure) {
   const books = {};
@@ -331,6 +336,8 @@ function buildGraph(links, structure) {
     };
   });
   canonicalNode = new Map(nodes.map(n => [n.id, n]));
+  shellAnglesById = null;
+  shellOptimizeKey = '';
   return { nodes, links: rawLinks };
 }
 
@@ -467,28 +474,170 @@ function usesCircularSlots() {
   return v === 'circular' || v === 'shell';
 }
 
-function layoutShell(scale) {
+function shellCacheKey() {
+  return `${circularSlots.map(s => s.id).join('\0')}\0${linkRecords.length}`;
+}
+
+function equalShellSlotAngles(count) {
+  return Array.from(
+    { length: count },
+    (_, i) => (2 * Math.PI * i) / count - Math.PI / 2,
+  );
+}
+
+function shellEdgeLengthScore(angle, ringOf, links) {
+  let sum = 0;
+  for (const l of links) {
+    const s = endId(l.source);
+    const t = endId(l.target);
+    if (angle[s] == null || angle[t] == null) continue;
+    const rs = SHELL_RING[ringOf.get(s)] ?? 1;
+    const rt = SHELL_RING[ringOf.get(t)] ?? 1;
+    const dx = rt * Math.cos(angle[t]) - rs * Math.cos(angle[s]);
+    const dy = rt * Math.sin(angle[t]) - rs * Math.sin(angle[s]);
+    sum += Math.hypot(dx, dy);
+  }
+  return sum;
+}
+
+function shellAnglesFromSeating(seating, ringPhaseRad = null) {
+  const angle = {};
+  for (const ring of SHELL_RING_ORDER) {
+    const ids = seating[ring];
+    if (!ids.length) continue;
+    const slots = equalShellSlotAngles(ids.length);
+    const phi = ringPhaseRad ? (ringPhaseRad[ring] || 0) : 0;
+    ids.forEach((id, i) => {
+      angle[id] = slots[i] + phi;
+    });
+  }
+  return angle;
+}
+
+function buildShellRingData() {
   const nodes = makeCircularNodes();
   const nodeById = new Map(nodes.map(n => [n.id, n]));
   const rings = { intro: [], crvena: [], zelena: [], zuta: [], appendix: [] };
+  const ringOf = new Map();
   for (const n of nodes) {
-    rings[shellRingForSlot(n)].push(n.id);
+    const ring = shellRingForSlot(n);
+    rings[ring].push(n.id);
+    ringOf.set(n.id, ring);
   }
-  for (const key of Object.keys(rings)) {
+  for (const key of SHELL_RING_ORDER) {
     rings[key].sort((a, b) => {
       const ea = nodeById.get(a).entityId || a;
       const eb = nodeById.get(b).entityId || b;
       return orderIndex(ea) - orderIndex(eb);
     });
   }
+  return { rings, ringOf, nodes };
+}
+
+function shellPass1Reshuffle(seating, ringOf, links) {
+  for (const ring of SHELL_RESHUFFLE_RINGS) {
+    const ids = seating[ring];
+    const n = ids.length;
+    if (n < 2) continue;
+    let bestShift = 0;
+    let bestScore = Infinity;
+    for (let shift = 0; shift < n; shift++) {
+      seating[ring] = ids.slice(shift).concat(ids.slice(0, shift));
+      const sc = shellEdgeLengthScore(shellAnglesFromSeating(seating), ringOf, links);
+      if (sc < bestScore) {
+        bestScore = sc;
+        bestShift = shift;
+      }
+    }
+    seating[ring] = ids.slice(bestShift).concat(ids.slice(0, bestShift));
+  }
+
+  const ringPhaseRad = { crvena: 0, zelena: 0, zuta: 0, appendix: 0 };
+  const PHASE_ROUNDS = 3;
+  for (let round = 0; round < PHASE_ROUNDS; round++) {
+    for (const ring of SHELL_RESHUFFLE_RINGS) {
+      if (!seating[ring].length) continue;
+      let bestDeg = 0;
+      let bestScore = Infinity;
+      for (let deg = 0; deg < 360; deg++) {
+        ringPhaseRad[ring] = (deg * Math.PI) / 180;
+        const sc = shellEdgeLengthScore(
+          shellAnglesFromSeating(seating, ringPhaseRad),
+          ringOf,
+          links,
+        );
+        if (sc < bestScore) {
+          bestScore = sc;
+          bestDeg = deg;
+        }
+      }
+      ringPhaseRad[ring] = (bestDeg * Math.PI) / 180;
+    }
+  }
+  return shellAnglesFromSeating(seating, ringPhaseRad);
+}
+
+function shellSeparationOk(trial, id, others, angle, minSep) {
+  for (const o of others) {
+    let d = Math.abs(trial - angle[o]);
+    if (d > Math.PI) d = 2 * Math.PI - d;
+    if (d < minSep) return false;
+  }
+  return true;
+}
+
+function shellPass2Slide(angle, rings, ringOf, links) {
+  const minSep = (15 * Math.PI) / 180; // 15 degrees minimum separation between nodes in the same ring
+  for (const ring of SHELL_RESHUFFLE_RINGS) {
+    const ringIds = rings[ring];
+    for (const id of ringIds) {
+      const others = ringIds.filter(x => x !== id);
+      let bestA = angle[id];
+      let best = shellEdgeLengthScore(angle, ringOf, links);
+      for (let deg = 0; deg < 360; deg++) {
+        const trial = (deg * Math.PI) / 180 - Math.PI / 2;
+        if (!shellSeparationOk(trial, id, others, angle, minSep)) continue;
+        const prev = angle[id];
+        angle[id] = trial;
+        const sc = shellEdgeLengthScore(angle, ringOf, links);
+        if (sc < best) {
+          best = sc;
+          bestA = trial;
+        }
+        angle[id] = prev;
+      }
+      angle[id] = bestA;
+    }
+  }
+  return angle;
+}
+
+function computeShellAngles() {
+  const key = shellCacheKey();
+  if (shellAnglesById && shellOptimizeKey === key) return shellAnglesById;
+
+  const { rings, ringOf } = buildShellRingData();
+  const seating = {};
+  for (const ring of SHELL_RING_ORDER) seating[ring] = [...rings[ring]];
+
+  const links = makeCircularLinks();
+  let angle = shellPass1Reshuffle(seating, ringOf, links);
+  angle = shellPass2Slide(angle, rings, ringOf, links);
+
+  shellAnglesById = angle;
+  shellOptimizeKey = key;
+  return angle;
+}
+
+function layoutShell(scale) {
+  const angle = computeShellAngles();
+  const nodes = makeCircularNodes();
   const pos = {};
-  for (const [ring, ids] of Object.entries(rings)) {
-    if (!ids.length) continue;
+  for (const n of nodes) {
+    const ring = shellRingForSlot(n);
     const rad = scale * (SHELL_RING[ring] ?? 1);
-    ids.forEach((id, i) => {
-      const a = (2 * Math.PI * i) / ids.length - Math.PI / 2;
-      pos[id] = { x: rad * Math.cos(a), y: rad * Math.sin(a) };
-    });
+    const a = angle[n.id] ?? -Math.PI / 2;
+    pos[n.id] = { x: rad * Math.cos(a), y: rad * Math.sin(a) };
   }
   return pos;
 }
