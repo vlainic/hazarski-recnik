@@ -5,6 +5,7 @@ alwaysApply: true
 
 # Workflow
 
+- Follow **agent-approach** (simple first, gradual steps, ask before long agentic loops).
 - Read all of `.cursor/memory/` (or invoke **core-memory-bank**) before non-trivial tasks.
 - Prefer **minimal diffs**; one concern per change when possible.
 - **Static only:** no backend, accounts, or stored visitor submissions unless the user explicitly asks.

@@ -1,0 +1,24 @@
+---
+description: Gradual work, ask before long loops, prefer the simplest fix.
+alwaysApply: true
+---
+
+# Agent approach
+
+## Simple first
+
+- Start with the **smallest change** that could explain or fix the symptom (one line, one API, revert one bad call).
+- **Do not over-engineer:** no extra layouts, helpers, or refactors until the simple path is tried or the user asks for more.
+- Match existing patterns in the file; avoid “while we’re here” edits.
+
+## Gradual building
+
+- **One concern per step:** implement → user can see/test → then the next layer (e.g. render graph, then layout switch, then hover).
+- Prefer **one focused diff** over a large rewrite in a single turn.
+- If the task has several parts, say what you’ll do **first** and stop there unless the user wants the rest in the same pass.
+
+## No long loops without asking
+
+- **Do not** run long chains of retries, browser passes, or speculative fixes without checking in.
+- After **one or two** failed attempts on the same issue (or if the fix would touch many files), **stop and ask** the user: what they see, whether to continue, or which direction to prefer.
+- Verification should be **proportionate** to the change (e.g. one layout + one control), not exhaustive automation unless the user requests it.
