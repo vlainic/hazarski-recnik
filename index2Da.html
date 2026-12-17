@@ -134,6 +134,17 @@ const BOOK_LABEL = {
 const APPENDIX_KEYS = new Set(['appendix_I', 'appendix_II', 'zavrsna_napomena']);
 const DUAL_ENTITY = 'mokadasa-al-safer';
 
+const SHORT_TITLES = {
+  prethodne_napomene: 'Uvod',
+  appendix_I: 'Prilog 1',
+  appendix_II: 'Prilog 2',
+  zavrsna_napomena: 'Napomena',
+};
+
+function displayTitle(id, fallback) {
+  return SHORT_TITLES[id] || fallback;
+}
+
 const SHELL_RING = {
   intro: 0.32,
   crvena: 0.52,
@@ -308,10 +319,12 @@ function buildGraph(links, structure) {
   const nodes = [...slugSet].map(id => {
     const booksSet = meta.books[id] || new Set(['appendix']);
     const kind = nodeKind(id, booksSet, meta.inAllThree);
+    const rawTitle = meta.titles[id] || id.replace(/-/g, ' ');
+    const title = displayTitle(id, rawTitle);
     return {
       id,
-      title: meta.titles[id] || id.replace(/-/g, ' '),
-      label: shortLabel(meta.titles[id] || id),
+      title,
+      label: shortLabel(title),
       books: [...booksSet].sort(),
       kind,
       degree: degree[id] || 0,
