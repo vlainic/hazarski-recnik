@@ -16,6 +16,18 @@ my-path.md      →  parse_hazrec.py  →  graph.json  →  personal subgraph
 - Slugs: `ateh`, `kagan`, `mokadasa-al-safer`, `appendix_I`, etc.
 - Same entity in multiple books: one merged node in the graph; `structure.json` lists `crvena:ateh`, `zelena:ateh`, …
 
+## Full-book graph (shared by the three viewers)
+
+Each of `index3D.html`, `index2Dr.html`, `index2Da.html` builds the same graph in page JS:
+
+1. Collect slugs from `links.json` plus titles/kinds from `structure.json`.
+2. Merge appearances into one node per slug; drop empty redirect entities (e.g. Grgur with no links).
+3. Directed edges = mention lists; skip self-links. Record reverse pairs for curvature / threads.
+4. **Kind:** `crvena` / `zelena` / `zuta` from a single home book; `allThree` if in `same_entity_in_several_books` or three books; `dual` if two books or slug `mokadasa-al-safer`; `intro`; `appendix` (`appendix_I`, `appendix_II`, `zavrsna_napomena`).
+5. Node `degree` = incident directed edges (used for size).
+
+Expect ~38 nodes, 184 directed links.
+
 ## Notes notation (`my-path.md`)
 
 | Symbol | Meaning |
@@ -35,10 +47,13 @@ Edge types in `graph.json`: `tree`, reference types, `cross` flag for cross-book
 
 **Personal (`graph.json`):** nodes with `id`, `group`, `degree`, `appears_in`, etc.; links with `type`, `cross`.
 
-**Full book (to build for viewer):** derive nodes from slugs across `links.json` + `structure.json`; links from each section's adjacency lists; mark cross-book when source section ≠ target's home section.
+**Full book:** derived in the viewer as above; mark cross-book when source section ≠ target's home section (used more in 3D threads / future toggles than in Altair).
 
-## UI architecture (target)
+## UI architecture
 
-- Full-viewport canvas `#g`
-- Side panel: mode (full book / my path / build path), legend, toggles, selected node, export buttons
-- Single source of truth in page JS for which dataset is loaded
+- Full-viewport canvas `#g`; left panel `#ui` (legend, raspored, razmak, Ponovo, selection).
+- Serbian copy; mode line states which chart (Cela knjiga · 2D · Altair mreža, etc.).
+- Layouts pin nodes (`fx`/`fy` or 3D coords) then reheat forces; isolated nodes must stay anchored.
+- 3D: default spheres + `linkWidth(0)` + `linkDirectionalParticles`; ESM Three pinned via `?deps=three@0.181.0`.
+- 2D ReGraph: gray web, custom canvas for dual split disc, fade non-neighbors on click.
+- 2D Altair: `linkDirectionalArrowLength`, `linkCurvature` ± ~0.28 on mutual pairs, labels under nodes, selection ring only.

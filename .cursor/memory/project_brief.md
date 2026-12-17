@@ -8,18 +8,28 @@ The lexicon is a **network**, not a sequence. The visual should make that obviou
 
 ## Deliverable
 
-One **static** site (GitHub Pages from `docs/`): a beautiful, user-friendly HTML viewer with a 3D force-directed graph.
+A **static** site (no backend). Full-book graphs live at the **repo root**; JSON and the notes prototype live in `docs/`.
+
+Three full-book views of the same `links.json` + `structure.json` graph:
+
+1. **3D** — [`index3D.html`](../../index3D.html) (galaxy / particles).
+2. **2D ReGraph** — [`index2Dr.html`](../../index2Dr.html) (dark chart, neighbor ghost).
+3. **2D Altair** — [`index2Da.html`](../../index2Da.html) (light chart, directed arrows).
+
+Plus a legacy notes prototype: [`docs/index.html`](../../docs/index.html) (`graph.json` only).
+
+GitHub Pages was originally planned from `docs/`; the full-book HTML is currently at root, so Pages folder must match that layout if deployed.
 
 ## Three layers of meaning
 
-1. **Full book** - every entry and how entries name each other (from `links.json` + `structure.json`).
-2. **Author path** - one reading order through the graph (from `my-path.md` / `graph.json`).
-3. **Visitor path** - pick entries in order in the browser; draw the path client-side; **no accounts, no server storage**.
+1. **Full book** — every entry and how entries name each other (from `links.json` + `structure.json`). This layer is what the three viewers show.
+2. **Author path** — one reading order through the graph (from `my-path.md` / `graph.json`). Not overlaid on the full-book viewers yet.
+3. **Visitor path** — pick entries in order in the browser; draw the path client-side; **no accounts, no server storage**. Not built yet.
 
 ## Session model
 
-- Live session only for visitor paths.
-- **Downloads:** PNG of the 3D view; small JSON of reading order (re-upload to restore).
+- Live session only for visitor paths (when implemented).
+- **Downloads (planned):** PNG of the view; small JSON of reading order (re-upload to restore).
 
 ## Constraints
 

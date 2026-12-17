@@ -2,26 +2,39 @@
 
 ## Stack
 
-- **Hosting:** GitHub Pages (static); content under `docs/`.
-- **Viewer:** Root [`index.html`](../index.html) (full book); data in `docs/*.json`. Legacy notes proto: `docs/index.html`.
-- **Graph library:** [3d-force-graph](https://github.com/vasturiano/3d-force-graph) (Three.js / WebGL), loaded from CDN.
-- **No** Jekyll, React build, or Node bundler for the viewer unless the user asks.
+- **Hosting:** static files. Full-book HTML at **repo root**; data and notes proto in `docs/`.
+- **No** Jekyll, React build, or Node bundler unless the user asks.
+- Libraries from **esm.sh** (UMD + a separate `three` CDN broke WebGL on the 3D page).
+
+| Page | Library |
+|------|---------|
+| [`index3D.html`](../../index3D.html) | `3d-force-graph@1.80.3?deps=three@0.181.0` |
+| [`index2Dr.html`](../../index2Dr.html), [`index2Da.html`](../../index2Da.html) | `force-graph@1.49.0` + `d3-force@3` (`forceCollide`) |
+| [`docs/index.html`](../../docs/index.html) | UMD `3d-force-graph` CDN, `graph.json` only |
+
+There is **no** root `index.html`. Open a named page.
 
 ## Local development
 
+This machine has **`python3`**, not `python`. Serve from **repo root**:
+
 ```bash
-python -m http.server
+python3 -m http.server
 ```
 
-Open `http://localhost:8000/` from **repo root** - **`file://` breaks `fetch()`** for JSON.
+Open `http://localhost:8000/index3D.html` (or `index2Dr.html` / `index2Da.html`). **`file://` breaks `fetch()`** for JSON.
+
+A process on port **8765** has served `docs/` as cwd; then `/index2Da.html` is 404. Confirm `cwd` or use another port from root.
+
+After HTML / viewer changes: serve root, open the page, exercise toggles, node click, and a narrow viewport.
 
 ## Data files (`docs/`)
 
 | File | Role |
 |------|------|
-| `structure.json` | Entry titles, order, PDF page ranges; intro; three books; appendices |
+| `structure.json` | Entry titles, order, PDF page ranges; intro; three books; appendices; `same_entity_in_several_books` |
 | `links.json` | Full-book map: `{ section: { slug: [targetSlugs] } }` |
-| `graph.json` | Author notes graph: `{ nodes, links }` for personal reading |
+| `graph.json` | Author notes graph: `{ nodes, links }` (notes proto only) |
 | `my-path.md` | Source notes for personal path |
 | `parse_hazrec.py` | Parser: notes → `graph.json` |
 | `map.json` | Legacy heavy export; not viewer input |
@@ -33,4 +46,4 @@ Open `http://localhost:8000/` from **repo root** - **`file://` breaks `fetch()`*
 
 ## Deployment
 
-Repository Settings → Pages → deploy from branch, folder `/docs` (or root if layout changes later).
+Repository Settings → Pages: folder must include the root HTML if those are the public viewers. Deploying **only** `/docs` would expose the notes proto, not `index3D.html` / `index2D*.html`.
