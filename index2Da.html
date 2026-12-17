@@ -369,11 +369,10 @@ function linkCurvature(l) {
   return s < t ? 0.28 : -0.28;
 }
 
-function shellRingForNode(n) {
-  if (n.kind === 'intro') return 'intro';
-  if (n.kind === 'appendix' || APPENDIX_KEYS.has(n.id)) return 'appendix';
-  if (n.kind === 'allThree' || n.kind === 'dual') return 'crvena';
-  if (n.kind === 'crvena' || n.kind === 'zelena' || n.kind === 'zuta') return n.kind;
+function shellRingForSlot(n) {
+  const book = n.circularBook;
+  if (book === 'intro') return 'intro';
+  if (book === 'crvena' || book === 'zelena' || book === 'zuta') return book;
   return 'appendix';
 }
 
@@ -463,17 +462,24 @@ function makeCircularLinks() {
   return out;
 }
 
-function isCircularLayout() {
-  return document.getElementById('layout').value === 'circular';
+function usesCircularSlots() {
+  const v = document.getElementById('layout').value;
+  return v === 'circular' || v === 'shell';
 }
 
 function layoutShell(scale) {
+  const nodes = makeCircularNodes();
+  const nodeById = new Map(nodes.map(n => [n.id, n]));
   const rings = { intro: [], crvena: [], zelena: [], zuta: [], appendix: [] };
-  for (const n of graphData.nodes) {
-    rings[shellRingForNode(n)].push(n.id);
+  for (const n of nodes) {
+    rings[shellRingForSlot(n)].push(n.id);
   }
   for (const key of Object.keys(rings)) {
-    rings[key].sort((a, b) => orderIndex(a) - orderIndex(b));
+    rings[key].sort((a, b) => {
+      const ea = nodeById.get(a).entityId || a;
+      const eb = nodeById.get(b).entityId || b;
+      return orderIndex(ea) - orderIndex(eb);
+    });
   }
   const pos = {};
   for (const [ring, ids] of Object.entries(rings)) {
@@ -839,7 +845,7 @@ function applyPositions(nodes, pos) {
 function syncGraphToLayout() {
   if (!Graph) return;
   const pos = computeLayoutPositions();
-  if (isCircularLayout()) {
+  if (usesCircularSlots()) {
     const nodes = makeCircularNodes();
     applyPositions(nodes, pos);
     Graph.graphData({ nodes, links: makeCircularLinks() });
