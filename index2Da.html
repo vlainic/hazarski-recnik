@@ -144,8 +144,12 @@ const SHELL_RING = {
 
 let Graph = null;
 let graphData = { nodes: [], links: [] };
+let linkRecords = [];
 let reversePairs = new Set();
 let bookOrder = [];
+let circularSlots = [];
+let circularSlotIds = new Set();
+let canonicalNode = new Map();
 let spacing = 90;
 let selectedId = null;
 let hoverId = null;
@@ -197,6 +201,43 @@ function buildBookOrder(structure, slugSet) {
   return order;
 }
 
+function buildCircularSlots(structure, slugSet) {
+  circularSlotIds.clear();
+  const slots = [];
+  const push = (entity, book) => {
+    if (!slugSet.has(entity)) return;
+    const id = `${entity}@${book}`;
+    if (circularSlotIds.has(id)) return;
+    circularSlotIds.add(id);
+    slots.push({ id, entity, book });
+  };
+  if (slugSet.has('prethodne_napomene')) push('prethodne_napomene', 'intro');
+  for (const book of structure.books) {
+    for (const e of book.entries) {
+      push(e.redirect_to_entity || e.entity, book.key);
+    }
+  }
+  for (const k of ['appendix_I', 'appendix_II', 'zavrsna_napomena']) push(k, 'appendix');
+  for (const id of slugSet) {
+    if (!slots.some(s => s.entity === id)) push(id, 'extra');
+  }
+  return slots;
+}
+
+function sectionBookKey(section) {
+  if (section === 'intro') return 'intro';
+  if (section === 'crvena' || section === 'zelena' || section === 'zuta') return section;
+  return 'appendix';
+}
+
+function circularNodeId(entity, section) {
+  const book = sectionBookKey(section);
+  const id = `${entity}@${book}`;
+  if (circularSlotIds.has(id)) return id;
+  const slot = circularSlots.find(s => s.entity === entity);
+  return slot ? slot.id : entity;
+}
+
 function nodeKind(slug, booksSet, inAllThree) {
   if (slug === 'prethodne_napomene') return 'intro';
   if (APPENDIX_KEYS.has(slug)) return 'appendix';
@@ -228,16 +269,21 @@ function buildGraph(links, structure) {
     }
   }
   bookOrder = buildBookOrder(structure, slugSet);
+  circularSlotIds = new Set();
+  circularSlots = buildCircularSlots(structure, slugSet);
   const edgeKeys = new Set();
   const rawLinks = [];
-  for (const [, entries] of Object.entries(links)) {
+  linkRecords = [];
+  for (const [section, entries] of Object.entries(links)) {
     for (const [src, tgts] of Object.entries(entries)) {
       for (const tgt of tgts) {
         if (src === tgt) continue;
         const key = src + '\0' + tgt;
         if (edgeKeys.has(key)) continue;
         edgeKeys.add(key);
-        rawLinks.push({ source: src, target: tgt });
+        const rec = { source: src, target: tgt, section };
+        rawLinks.push(rec);
+        linkRecords.push(rec);
       }
     }
   }
@@ -271,6 +317,7 @@ function buildGraph(links, structure) {
       degree: degree[id] || 0,
     };
   });
+  canonicalNode = new Map(nodes.map(n => [n.id, n]));
   return { nodes, links: rawLinks };
 }
 
@@ -323,14 +370,88 @@ function orderIndex(id) {
 }
 
 function layoutCircular(scale) {
-  const order = bookOrder.length ? bookOrder : graphData.nodes.map(n => n.id);
+  const slots = circularSlots.length
+    ? circularSlots
+    : graphData.nodes.map(n => ({ id: n.id, entity: n.id, book: 'extra' }));
   const r = scale * 1.25;
   const pos = {};
-  order.forEach((id, i) => {
-    const a = (2 * Math.PI * i) / order.length - Math.PI / 2;
-    pos[id] = { x: r * Math.cos(a), y: r * Math.sin(a) };
+  slots.forEach((slot, i) => {
+    const a = (2 * Math.PI * i) / slots.length - Math.PI / 2;
+    pos[slot.id] = { x: r * Math.cos(a), y: r * Math.sin(a) };
   });
   return pos;
+}
+
+function bookColorsForDual(books) {
+  const main = books.filter(b => b === 'crvena' || b === 'zelena' || b === 'zuta');
+  const order = ['crvena', 'zelena', 'zuta'];
+  main.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  if (main.length >= 2) return [COL[main[0]], COL[main[1]]];
+  return [COL.dualL, COL.dualR];
+}
+
+function makeCircularNodes() {
+  return circularSlots.map(slot => {
+    const base = canonicalNode.get(slot.entity);
+    if (!base) return null;
+    const node = {
+      ...base,
+      id: slot.id,
+      entityId: slot.entity,
+      circularBook: slot.book,
+    };
+    if (base.kind === 'allThree') {
+      node.circularSplit = true;
+      node.splitLeft = COL.allThree;
+      node.splitRight = COL[slot.book] || COL.allThree;
+    } else if (base.kind === 'dual') {
+      node.circularSplit = true;
+      const [a, b] = bookColorsForDual(base.books);
+      node.splitLeft = a;
+      node.splitRight = b;
+    }
+    return node;
+  }).filter(Boolean);
+}
+
+function rebuildReversePairs(links) {
+  const keys = new Set();
+  for (const l of links) {
+    keys.add(endId(l.source) + '\0' + endId(l.target));
+  }
+  reversePairs = new Set();
+  for (const l of links) {
+    const s = endId(l.source);
+    const t = endId(l.target);
+    if (keys.has(t + '\0' + s)) reversePairs.add(s + '\0' + t);
+  }
+}
+
+function makeCircularLinks() {
+  const edgeKeys = new Set();
+  const out = [];
+  const add = (source, target) => {
+    if (source === target) return;
+    const key = source + '\0' + target;
+    if (edgeKeys.has(key)) return;
+    edgeKeys.add(key);
+    out.push({ source, target });
+  };
+  for (let i = 0; i < circularSlots.length - 1; i++) {
+    add(circularSlots[i].id, circularSlots[i + 1].id);
+  }
+  for (const rec of linkRecords) {
+    add(
+      circularNodeId(rec.source, rec.section),
+      circularNodeId(rec.target, rec.section),
+    );
+  }
+  rebuildReversePairs(out);
+  return out;
+}
+
+function isCircularLayout() {
+  return document.getElementById('layout').value === 'circular';
 }
 
 function layoutShell(scale) {
@@ -665,18 +786,6 @@ function computeLayoutPositions() {
   }
 }
 
-function applyLayoutPositions(pos) {
-  for (const n of graphData.nodes) {
-    const p = pos[n.id] || { x: 0, y: 0 };
-    n.x = p.x;
-    n.y = p.y;
-    n.fx = p.x;
-    n.fy = p.y;
-    n.vx = 0;
-    n.vy = 0;
-  }
-}
-
 function bindPointerHitArea() {
   if (!Graph) return;
   Graph.nodePointerAreaPaint((n, color, ctx, globalScale) => {
@@ -702,24 +811,47 @@ function linksForGraph() {
   }));
 }
 
+function applyPositions(nodes, pos) {
+  for (const n of nodes) {
+    const p = pos[n.id] || { x: 0, y: 0 };
+    n.x = p.x;
+    n.y = p.y;
+    n.fx = p.x;
+    n.fy = p.y;
+    n.vx = 0;
+    n.vy = 0;
+  }
+}
+
 function syncGraphToLayout() {
   if (!Graph) return;
-  Graph.graphData({ nodes: graphData.nodes, links: linksForGraph() });
+  const pos = computeLayoutPositions();
+  if (isCircularLayout()) {
+    const nodes = makeCircularNodes();
+    applyPositions(nodes, pos);
+    Graph.graphData({ nodes, links: makeCircularLinks() });
+  } else {
+    applyPositions(graphData.nodes, pos);
+    Graph.graphData({ nodes: graphData.nodes, links: linksForGraph() });
+    rebuildReversePairs(graphData.links);
+  }
   bindPointerHitArea();
   requestRedraw();
   frameGraph();
 }
 
 function applyCurrentLayout() {
-  applyLayoutPositions(computeLayoutPositions());
   syncGraphToLayout();
 }
 
 function selectNode(node) {
   selectedId = node?.id ?? null;
   if (node) {
+    const bookHint = node.circularBook && node.circularBook !== 'extra'
+      ? `${BOOK_LABEL[node.circularBook] || node.circularBook} · `
+      : '';
     document.getElementById('sel').innerHTML =
-      `<strong>${node.title}</strong><br>${bookListLabel(node.books)} · ${node.degree} veza`;
+      `<strong>${node.title}</strong><br>${bookHint}${bookListLabel(node.books)} · ${node.degree} veza`;
   } else {
     document.getElementById('sel').textContent = '';
   }
@@ -751,27 +883,30 @@ function setupLegend() {
   document.getElementById('hint').hidden = false;
 }
 
-function drawDualNode(n, ctx, globalScale) {
+function drawSplitNode(n, ctx, globalScale, leftColor, rightColor) {
   const r = nodeRadius(n) / globalScale;
   const { x, y } = n;
   ctx.beginPath();
   ctx.arc(x, y, r, Math.PI / 2, (3 * Math.PI) / 2);
   ctx.lineTo(x, y);
   ctx.closePath();
-  ctx.fillStyle = COL.dualL;
+  ctx.fillStyle = leftColor;
   ctx.fill();
   ctx.beginPath();
   ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2);
   ctx.lineTo(x, y);
   ctx.closePath();
-  ctx.fillStyle = COL.dualR;
+  ctx.fillStyle = rightColor;
   ctx.fill();
 }
 
 function drawNode(n, ctx, globalScale) {
   const r = nodeRadius(n) / globalScale;
-  if (n.kind === 'dual') {
-    drawDualNode(n, ctx, globalScale);
+  if (n.circularSplit) {
+    drawSplitNode(n, ctx, globalScale, n.splitLeft, n.splitRight);
+  } else if (n.kind === 'dual') {
+    const [a, b] = bookColorsForDual(n.books);
+    drawSplitNode(n, ctx, globalScale, a, b);
   } else {
     ctx.beginPath();
     ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
@@ -800,11 +935,13 @@ function escapeHtml(s) {
 
 function nodeTooltip(n) {
   const kind = KIND_LABEL[n.kind] || n.kind;
-  return `<strong>${escapeHtml(n.title)}</strong><br><span style="color:#9aa3b5">${escapeHtml(kind)} · ${n.degree} veza</span>`;
+  const slot = n.circularBook && n.circularBook !== 'extra'
+    ? `${BOOK_LABEL[n.circularBook] || n.circularBook} · `
+    : '';
+  return `<strong>${escapeHtml(n.title)}</strong><br><span style="color:#9aa3b5">${slot}${escapeHtml(kind)} · ${n.degree} veza</span>`;
 }
 
 function initGraph() {
-  applyLayoutPositions(computeLayoutPositions());
   const host = document.getElementById('g');
   Graph = ForceGraph()(host)
     .width(host.clientWidth)
