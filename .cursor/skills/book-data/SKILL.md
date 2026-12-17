@@ -27,7 +27,7 @@ Read `system_patterns.md` and **book-data** rule first.
 Source: `docs/my-path.md`. Parser: `docs/parse_hazrec.py`.
 
 ```bash
-cd docs && python parse_hazrec.py my-path.md graph.json
+cd docs && python3 parse_hazrec.py my-path.md graph.json
 ```
 
 Notation reference in parser docstring and `system_patterns.md`.

@@ -1,10 +1,10 @@
 ---
 name: viewer-ui
 description: >-
-  Designs and implements the Hazarski rečnik 3D graph page in docs/ (HTML/CSS/JS,
-  3d-force-graph). Use when improving layout, colors, Serbian labels, toggles,
-  path overlay, PNG export, or path JSON load/save; or when the user wants a
-  beautiful or user-friendly viewer.
+  Designs the Hazarski rečnik viewers: index3D.html (3d-force-graph),
+  index2Dr.html and index2Da.html (force-graph), and the docs/index.html notes
+  prototype. Use when changing layout, colors, Serbian labels, toggles, path
+  overlay, PNG export, or path JSON load/save.
 ---
 
 # Viewer UI skill
@@ -13,12 +13,12 @@ Load **viewer-ui** rule and `product_context.md` before editing.
 
 ## Target experience
 
-1. **Full viewport** force graph, dark restrained background.
-2. **Panel** (left or right): title *Hazarski rečnik*, mode selector, legend with book colors, toggles, stats line, selected node.
-3. **Focus on click** - `cameraPosition` toward node (~1.5s).
-4. **Layers** - reference edges vs cross-book (and tree only in "moj put" mode).
-5. **Path** - highlight nodes/edges in reading order; optional fly-through timer.
-6. **Export** - PNG of canvas (or library screenshot path); download `path.json` / file input to restore.
+1. **Full viewport** graph. 3D and ReGraph stay dark; Altair stays light.
+2. **Panel**: title *Hazarski rečnik*, legend with book colors, layout controls, selected node.
+3. **Click** updates the panel. On `index3D.html`, also `cameraPosition` toward the node (~1.5s).
+4. **Do not mix drawings.** Ghost fade is ReGraph only. Altair keeps arrows and a selection ring.
+5. **Path** (not built yet) — highlight nodes/edges in reading order.
+6. **Export** (not built yet) — PNG of the canvas; download `path.json` / file input to restore.
 
 ## Color map (starting point)
 
@@ -43,7 +43,7 @@ Never switch datasets without updating the panel heading.
 
 ## Verification
 
-Serve `docs/`, test load, toggles, click, resize to mobile width, failed fetch message.
+Serve the **repo root** with `python3 -m http.server`. Open the page you changed. Test load, layout controls, node click, a narrow viewport, and a failed fetch.
 
 ## Avoid
 

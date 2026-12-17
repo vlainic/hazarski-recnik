@@ -1,42 +1,30 @@
 ---
-description: UI and UX for the Hazarski rečnik 3D graph viewer in docs/.
-globs: "{index.html,docs/**/*.{html,css,js}}"
+description: UI for the three Hazarski rečnik full-book viewers (3D, ReGraph, Altair).
+globs: "{index.html,index3D.html,index2Dr.html,index2Da.html,docs/**/*.{html,css,js}}"
 alwaysApply: false
 ---
 
 # Viewer UI
 
-The page should feel like a **book you can walk through**, not a debug console.
+Three full-book pages share `docs/links.json` + `docs/structure.json`. `docs/index.html` is the notes prototype (`graph.json` only).
 
-## Layout
+| Page | Drawing |
+|------|---------|
+| `index3D.html` | Dark 3D galaxy, particles, camera focus on click |
+| `index2Dr.html` | Dark 2D web; click ghosts non-neighbors |
+| `index2Da.html` | Light 2D Altair; arrows and a selection ring |
 
-- 3D graph **fills the viewport** (`#g` edge to edge).
-- One **side panel**: current mode (cela knjiga / moj put / tvoj put), legend, layer toggles, selected node detail.
-- Visible **loading** and **error** states when JSON fails to load.
+Do not copy ReGraph's ghost fade onto Altair. Do not restyle `index2Dr.html` when changing Altair.
 
 ## Visual language
 
-- **Crvena knjiga** - warm red/gold accent (Christian).
-- **Zelena knjiga** - green accent (Islamic).
-- **Žuta knjiga** - amber/gold or soft yellow accent (Hebrew).
-- **Shared** (∇ entries in all three) - neutral light, not garish.
-- **Annexes** - muted gray.
-- **Lovci snova** - distinct "ubiquitous unmarked" treatment (e.g. outline, halo, or separate label).
-- **Cross-book links** - clearly distinct from within-book references.
-
-## Copy
-
-- Prefer **Serbian** labels for books and primary controls.
-- Body text **readable** (avoid 13px-only chrome); contrast on dark background.
+- Crvena / Zelena / Žuta book colors; shared entries neutral; annexes muted gray; Mokadasa is one dual-book node.
+- Serbian labels for books and primary controls. Readable type, not 13px-only chrome.
+- Cross-book links distinct from within-book references.
+- The panel states which chart is active. Loading and fetch-error states stay visible.
 
 ## Interaction
 
-- Click node → camera focus + panel update.
-- Toggles: structure vs references vs cross-book-only; path overlay when implemented.
-- Future: PNG export, path JSON save/load (client-side only).
-
-## Avoid
-
-- English debug palette (`christian` / `islamic` in the legend) without translation.
-- Extra chart libraries beyond **3d-force-graph** unless the user asks.
-- Showing `graph.json` and full-book data **without** labeling which mode is active.
+- Click a node → panel shows title, books, and degree. 3D also moves the camera.
+- 3D stays on `3d-force-graph` with Three pinned via the esm.sh `deps` query. 2D stays on `force-graph`.
+- No backend, accounts, or a new npm build for styling.

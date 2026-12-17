@@ -11,6 +11,7 @@
 - [`docs/index.html`](../../docs/index.html) remains the old **notes** prototype (`graph.json`).
 - Node kinds: crvena / zelena / žuta; four **allThree** entries; Mokadasa **dual**; uvod + prilozi muted.
 - Serve from **repo root** with `python3 -m http.server`. Do not assume port 8765 is the root (it has served `docs/`).
+- Cursor rules/skills name the three root viewers. `viewer-ui` globs include `index3D.html`, `index2Dr.html`, and `index2Da.html`. `be-brief` stays a skill (no `disable-model-invocation`).
 
 ## Next priorities
 

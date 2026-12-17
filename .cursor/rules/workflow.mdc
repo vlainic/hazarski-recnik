@@ -9,6 +9,6 @@ alwaysApply: true
 - Prefer **minimal diffs**; one concern per change when possible.
 - **Static only:** no backend, accounts, or stored visitor submissions unless the user explicitly asks.
 - Do **not** copy the book's body text from the PDF into the repo (titles, slugs, structure are OK).
-- Focus on `docs/` (HTML, JSON, parser) and `.cursor/` when configuring the project.
+- Full-book pages are `index3D.html`, `index2Dr.html`, and `index2Da.html` at the repo root. Data, the notes prototype, and the parser stay in `docs/`.
 - **No Jupyter notebooks** unless the user requests them.
-- After **HTML / viewer** changes: serve from **repo root** (`python -m http.server`), open `/index.html`, then exercise toggles, node click, and a narrow viewport. A single screenshot is not enough.
+- After **HTML / viewer** changes: serve from **repo root** (`python3 -m http.server`), open the page you changed (`/index3D.html`, `/index2Dr.html`, or `/index2Da.html`), then exercise toggles, node click, and a narrow viewport. A single screenshot is not enough. There is no root `index.html`.

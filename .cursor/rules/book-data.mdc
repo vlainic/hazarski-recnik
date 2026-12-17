@@ -24,7 +24,7 @@ alwaysApply: false
 ## Parsing notes (`my-path.md`)
 
 - Markers: `÷` `( ` `×` `§`; `>` references; `->` unread mention; `A1`/`A2` annexes.
-- Regenerate `graph.json` with `python parse_hazrec.py my-path.md graph.json` when notes change.
+- Regenerate `graph.json` with `python3 parse_hazrec.py my-path.md graph.json` from `docs/` when notes change.
 
 ## Caveats (when interpreting or regenerating links)
 
