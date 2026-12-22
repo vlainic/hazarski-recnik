@@ -121,6 +121,8 @@
   .path-handle:active { cursor: grabbing; }
   .path-handle--off { cursor: default; visibility: hidden; }
   #pathPanel.path-locked .path-handle { visibility: hidden; }
+  #pathPanel:not(.path-locked) .path-item { cursor: grab; touch-action: none; }
+  #pathPanel:not(.path-locked) .path-item:active { cursor: grabbing; }
   .path-step {
     flex-shrink: 0; width: 1.6em; text-align: right; color: #e87d5c; font-weight: 600; font-size: 12px;
   }
@@ -416,7 +418,8 @@ let shellOptimizeKey = '';
 
 const PATH_INDENT_BASE = 8;
 const PATH_INDENT_STEP = 14;
-const PATH_INDENT_DRAG_THRESHOLD = 8;
+const PATH_INDENT_DRAG_THRESHOLD = 4;
+const PATH_INDENT_PX_PER_LEVEL = 8;
 
 const SHELL_RING_ORDER = ['intro', 'crvena', 'zelena', 'zuta', 'appendix'];
 const SHELL_RESHUFFLE_RINGS = ['crvena', 'zelena', 'zuta', 'appendix'];
@@ -1092,9 +1095,12 @@ function setupPathSortables() {
   const group = { name: 'path-items', pull: true, put: true };
   const common = {
     group,
-    handle: '.path-handle',
     animation: 150,
     ghostClass: 'sortable-ghost',
+    onStart: () => {
+      if (indentDrag?.active) return;
+      indentDrag = null;
+    },
     onEnd: () => {
       readPathListsFromDom();
       renderPathLists();
@@ -1170,7 +1176,6 @@ function initPathPanel() {
       suppressPathListClick = false;
       return;
     }
-    if (e.target.closest('.path-handle')) return;
     const li = e.target.closest('.path-item');
     if (!li || !Graph) return;
     const node = graphNodeById(pathGraphNodeId(li.dataset.id));
@@ -1180,6 +1185,7 @@ function initPathPanel() {
   pathListEl.addEventListener('click', onListClick);
   document.getElementById('unusedList').addEventListener('click', onListClick);
   pathListEl.addEventListener('pointerdown', onPathIndentPointerDown);
+  pathListEl.addEventListener('pointermove', onPathIndentPointerMove, true);
   window.addEventListener('pointermove', onPathIndentPointerMove);
   window.addEventListener('pointerup', onPathIndentPointerUp);
   window.addEventListener('pointercancel', onPathIndentPointerUp);
@@ -1192,7 +1198,6 @@ function maxIndentDepthForIndex(index) {
 
 function onPathIndentPointerDown(e) {
   if (!pathEditable()) return;
-  if (e.target.closest('.path-handle')) return;
   const pathListEl = document.getElementById('pathList');
   const li = e.target.closest('.path-item');
   if (!li || !pathListEl.contains(li)) return;
@@ -1216,13 +1221,19 @@ function onPathIndentPointerMove(e) {
   const dx = e.clientX - indentDrag.startX;
   const dy = e.clientY - indentDrag.startY;
   if (!indentDrag.active) {
-    if (Math.hypot(dx, dy) < PATH_INDENT_DRAG_THRESHOLD) return;
-    if (Math.abs(dx) <= Math.abs(dy)) return;
+    if (Math.abs(dy) >= PATH_INDENT_DRAG_THRESHOLD && Math.abs(dy) > Math.abs(dx)) {
+      indentDrag = null;
+      return;
+    }
+    if (Math.abs(dx) < PATH_INDENT_DRAG_THRESHOLD) return;
+    if (Math.abs(dx) < Math.abs(dy)) return;
     indentDrag.active = true;
     if (pathSortablePath) pathSortablePath.option('disabled', true);
     indentDrag.li.setPointerCapture(e.pointerId);
   }
-  const deltaSteps = Math.round(dx / PATH_INDENT_STEP);
+  e.preventDefault();
+  e.stopPropagation();
+  const deltaSteps = Math.round(dx / PATH_INDENT_PX_PER_LEVEL);
   let preview = Math.max(0, indentDrag.startDepth + deltaSteps);
   preview = Math.min(preview, maxIndentDepthForIndex(indentDrag.index));
   indentDrag.li.style.paddingLeft = `${depthToPadding(preview)}px`;
