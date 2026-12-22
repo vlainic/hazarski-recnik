@@ -5,7 +5,8 @@
 ```text
 structure.json  →  metadata (pages, titles, sections)
 links.json      →  full-book directed edges (by section + slug)
-my-path.md      →  parse_hazrec.py  →  graph.json  →  personal subgraph
+my-path.md           →  parse_hazrec.py  →  graph.json  →  personal subgraph
+my-path-mermaid.md   →  parse_vlainic_path.py  →  vlainic-path.json  →  Altair **Vlainic path** preset
 ```
 
 `map.json` is an intermediate full export; prefer `links.json` for the whole book.
@@ -34,7 +35,14 @@ Expect ~38 merged nodes; ~184 mention links from `links.json`, plus sequential e
 |--------|---------|
 | `÷` `( ` `×` | Entity's book: Christian / Islamic / Judaic |
 | `§` | Shared across all three books |
-| `1.1.2.1)` | Tree address (reading structure); parent = id minus last segment |
+| `1.1.2.1)` | Tree address (reading structure); **tree parent** = tail of nearest ancestor line’s `>` chain (not the line head) |
+| `1.1.2.1×)` | Same numeric stem as `1.1.2.1(` but a **distinct** tree key (alternate book branch) |
+
+## Vlainic path indent (`my-path-mermaid.md`)
+
+- **Source of truth** for preset order, `parent` hops, and RHS indent in `index2Da.html` (not `my-path.md`).
+- Syntax: `-->` = chain; `&` = fork; `[1']` markers ignored; one graph per `## Tree N` block, emitted in **DFS preorder** so each branch's children stay directly below it.
+- **`depth`** (padding): roots start at 0; a child steps in (+1) when its parent forks (`>1` children) or has siblings, and stays flat along unbranched chains.
 | `>` | Cross-reference edge |
 | `->` | Mentioned but not read (e.g. `[A1]`) |
 | `\|` | Unlinked entries on one line |

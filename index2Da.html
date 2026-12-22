@@ -403,6 +403,7 @@ let pathSortablePath = null;
 let pathSortableUnused = null;
 let entitySlotCounts = new Map();
 let vlainicPathSlots = [];
+let vlainicPathMeta = new Map();
 let shellAnglesById = null;
 let shellOptimizeKey = '';
 
@@ -843,18 +844,51 @@ function pathGraphNodeId(slotId) {
   return usesCircularSlots() ? slot.id : slot.entity;
 }
 
+function loadVlainicPathData(data) {
+  vlainicPathMeta = new Map();
+  if (data?.steps?.length) {
+    vlainicPathSlots = data.steps.map(s => s.id);
+    for (const s of data.steps) {
+      vlainicPathMeta.set(s.id, { depth: s.depth || 0, parent: s.parent || null });
+    }
+    return;
+  }
+  if (data?.slotIds?.length) {
+    vlainicPathSlots = data.slotIds;
+    for (const id of data.slotIds) {
+      vlainicPathMeta.set(id, { depth: 0, parent: null });
+    }
+    return;
+  }
+  vlainicPathSlots = [];
+}
+
 function rebuildPathSteps() {
-  pathSteps = pathIds.map((slotId, i) => ({
-    slotId,
-    step: i + 1,
-    nodeId: pathGraphNodeId(slotId),
-  }));
+  pathSteps = pathIds.map((slotId, i) => {
+    const meta = pathMode === 'vlainic' ? vlainicPathMeta.get(slotId) : null;
+    return {
+      slotId,
+      step: i + 1,
+      nodeId: pathGraphNodeId(slotId),
+      parentSlotId: meta?.parent ?? null,
+    };
+  });
   pathHopKeys = new Set();
-  for (let i = 0; i < pathSteps.length - 1; i++) {
-    const a = pathSteps[i].nodeId;
-    const b = pathSteps[i + 1].nodeId;
-    if (a === b) continue;
-    pathHopKeys.add(a + '\0' + b);
+  if (pathMode === 'vlainic' && vlainicPathMeta.size) {
+    for (const ps of pathSteps) {
+      if (!ps.parentSlotId) continue;
+      const a = pathGraphNodeId(ps.parentSlotId);
+      const b = ps.nodeId;
+      if (a === b) continue;
+      pathHopKeys.add(a + '\0' + b);
+    }
+  } else {
+    for (let i = 0; i < pathSteps.length - 1; i++) {
+      const a = pathSteps[i].nodeId;
+      const b = pathSteps[i + 1].nodeId;
+      if (a === b) continue;
+      pathHopKeys.add(a + '\0' + b);
+    }
   }
 }
 
@@ -874,13 +908,15 @@ function onPathChanged() {
   refreshDraw();
 }
 
-function pathItemHtml(slotId, { showStep, stepNum }) {
+function pathItemHtml(slotId, { showStep, stepNum, depth = 0 }) {
   const slot = slotById(slotId);
   if (!slot) return '';
   const step = showStep
     ? `<span class="path-step">${stepNum}</span>`
     : '';
-  return `<li class="path-item" data-id="${escapeHtml(slotId)}">
+  const indentPx = depth > 0 ? 8 + depth * 14 : 0;
+  const indentAttr = indentPx ? ` style="padding-left:${indentPx}px"` : '';
+  return `<li class="path-item" data-id="${escapeHtml(slotId)}"${indentAttr}>
     <span class="path-handle">⋮⋮</span>${step}<span class="path-title">${escapeHtml(slotLabel(slot))}</span>
   </li>`;
 }
@@ -950,9 +986,12 @@ function renderPathLists() {
   unusedIds = sortBySlotOrder(unusedIds);
   const pathList = document.getElementById('pathList');
   const unusedList = document.getElementById('unusedList');
-  pathList.innerHTML = pathIds.map((id, i) =>
-    pathItemHtml(id, { showStep: true, stepNum: i + 1 })
-  ).join('');
+  pathList.innerHTML = pathIds.map((id, i) => {
+    const depth = pathMode === 'vlainic'
+      ? (vlainicPathMeta.get(id)?.depth ?? 0)
+      : 0;
+    return pathItemHtml(id, { showStep: true, stepNum: i + 1, depth });
+  }).join('');
   unusedList.innerHTML = unusedIds.map(id =>
     pathItemHtml(id, { showStep: false, stepNum: 0 })
   ).join('');
@@ -1794,8 +1833,8 @@ async function main() {
         .then(r => (r.ok ? r.json() : null))
         .catch(() => null),
     ]);
-    if (vlainicPath?.slotIds) {
-      vlainicPathSlots = vlainicPath.slotIds;
+    if (vlainicPath) {
+      loadVlainicPathData(vlainicPath);
     } else {
       console.warn('vlainic-path.json missing or empty');
     }

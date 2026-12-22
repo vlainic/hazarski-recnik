@@ -193,16 +193,20 @@
  },
  "zuta": {
   "ateh": [
-   "koen-samuel",
-   "lukarevic-efrosinija",
+   "veridbeni-ugovor-koena",
    "kagan",
    "hazarska-polemika",
    "brankovic-avram",
-   "lovci-snova",
    "mokadasa-al-safer",
    "daubmanus-joanes",
    "sangari-isak",
    "halevi-jehuda"
+  ],
+  "veridbeni-ugovor-koena": [
+   "koen-samuel",
+   "lukarevic-efrosinija",
+   "lovci-snova",
+   "brankovic-avram"
   ],
   "daubmanus-joanes": [],
   "kagan": [
@@ -212,6 +216,7 @@
    "koen-samuel"
   ],
   "koen-samuel": [
+   "veridbeni-ugovor-koena",
    "lukarevic-efrosinija",
    "masudi-jusuf",
    "mustaj-beg-sabljak",

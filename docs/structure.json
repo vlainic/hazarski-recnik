@@ -404,15 +404,18 @@
        {
         "title": "ATEH",
         "start_page": 189,
-        "pieces": [
-         {
-          "title": "VERIDBENI UGOVOR SAMUELA KOENA I LIDISIJE SARUK",
-          "page": 192
-         }
-        ],
-        "end_page": 194,
+        "pieces": [],
+        "end_page": 191,
         "id": "zuta:ateh",
         "entity": "ateh"
+       },
+       {
+        "title": "VERIDBENI UGOVOR SAMUELA KOENA I LIDISIJE SARUK",
+        "start_page": 192,
+        "pieces": [],
+        "end_page": 194,
+        "id": "zuta:veridbeni-ugovor-koena",
+        "entity": "veridbeni-ugovor-koena"
        },
        {
         "title": "DAUBMANUS JOANES",

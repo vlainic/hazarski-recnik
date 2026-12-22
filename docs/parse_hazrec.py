@@ -5,7 +5,8 @@ Notation (as read from the notes):
   ÷ ( ×   = Christian / Islamic / Judaic;  § = shared across books
   marker after a name = the entity's own book; section header = book being read
   unmarked name in a line = belongs to the section it appears in
-  1.1.2.1)  = tree address (parent = id with last segment removed)
+  1.1.2.1)  = tree address; line registers its **tail** (last read name on the line)
+  1.1.2.1×)  = same numeric id, different book branch (distinct tree key)
   a > b     = reference;  a -> b = "mentioned, not read";  | = unlinked entries
   {text}    = comment (but a {name} inside a chain = ubiquitous entity)
   ;  text   = note,  &... = "and more",  ? = uncertain
@@ -50,6 +51,87 @@ def parse_name(raw):
     if m:
         alias, raw = m.group(1).strip(), m.group(2).strip()
     return raw, marker, alias, flags
+
+
+def _prepare_body(body):
+    notes = []
+    if ';' in body:
+        body, *rest = body.split(';')
+        notes += [r.strip() for r in rest]
+    m = re.search(r'\{([^{}]*)\}\s*$', body)
+    if m and not body[:m.start()].rstrip().endswith('>'):
+        notes.append(m.group(1).strip())
+        body = body[:m.start()]
+    body = re.sub(r'\s*&\.\.\.\s*$', '', body)
+    return body, notes
+
+
+def walk_body(body, section, implicit):
+    body, _notes = _prepare_body(body)
+    pipe = '|' in body
+    segs = [s.strip() for s in body.split('|')] if pipe else [body.strip()]
+    for seg in segs:
+        parts = OP_RE.split(seg)
+        steps, ops = parts[0::2], parts[1::2]
+        step_names = []
+        for st in steps:
+            names = []
+            for r in ([st] if pipe else st.split(',')):
+                if not r.strip():
+                    continue
+                name, marker, alias, flags = parse_name(r)
+                n = get_node(name)
+                (n['markers'].add(marker) if marker else n['implicit'].add(implicit))
+                n['sections'].add(section)
+                n['flags'] |= flags
+                if alias:
+                    n['aliases'].add(alias)
+                names.append(name)
+            step_names.append(names)
+        if step_names:
+            for nm in step_names[0]:
+                yield nm
+        for i, op in enumerate(ops):
+            if op == '->':
+                continue
+            if i + 1 < len(step_names):
+                for nm in step_names[i + 1]:
+                    yield nm
+
+
+def tail_of_body(body, section, implicit):
+    read = list(walk_body(body, section, implicit))
+    return read[-1] if read else None
+
+
+def tree_key(id_, mark):
+    if not id_ or mark == '*':
+        return None
+    return f'{id_}{mark}' if mark else id_
+
+
+def idmap_lookup(prefix, mapping):
+    if prefix in mapping:
+        return prefix
+    for sfx in ('(', '×', '÷', '§'):
+        key = f'{prefix}{sfx}'
+        if key in mapping:
+            return key
+    return None
+
+
+def parent_tree_key(key):
+    m = re.match(r'^(\d+(?:\.\d+)*)([÷(×§]?)$', key)
+    if not m:
+        return None
+    parts = m.group(1).split('.')
+    suf = m.group(2)
+    max_depth = len(parts) - 1 if suf in ('×', '÷', '(', '§') else len(parts)
+    for n in range(max_depth, 0, -1):
+        hit = idmap_lookup('.'.join(parts[:n]), idmap)
+        if hit:
+            return hit
+    return None
 
 
 def parse_body(body, section, implicit, uncertain=False):
@@ -121,31 +203,28 @@ def main(src, dst):
         if uncertain:
             line = line[1:].strip()
         m = ID_RE.match(line)
-        id_, body = (None, line)
+        id_, mark, body = (None, '', line)
         if m:
             id_, mark, body = m.group(1), m.group(2), m.group(3)
             if mark == '*':
                 id_ = None
-        head = parse_body(body, section, implicit, uncertain)
-        if id_ and head:
-            idmap.setdefault(id_, set()).add(head)
-            nodes[head]['ids'].add(id_)
+        parse_body(body, section, implicit, uncertain)
+        key = tree_key(id_, mark)
+        tail = tail_of_body(body, section, implicit) if section else None
+        if key and tail:
+            idmap.setdefault(key, set()).add(tail)
+            nodes[tail]['ids'].add(id_)
 
-    # tree edges from dotted ids (nearest existing ancestor)
     for i, names in idmap.items():
         if len(names) > 1:
             print('WARN id used by several entities:', i, names, file=sys.stderr)
-        parts = i.split('.')
-        for k in range(len(parts) - 1, 0, -1):
-            p = '.'.join(parts[:k])
-            if p in idmap:
-                for par in idmap[p]:
-                    for ch in names:
-                        add_link(par, ch, 'tree')
-                break
-        else:
-            if len(parts) > 1:
-                print('WARN no parent for', i, file=sys.stderr)
+        pk = parent_tree_key(i)
+        if pk:
+            for par in idmap[pk]:
+                for ch in names:
+                    add_link(par, ch, 'tree')
+        elif re.match(r'^\d+\.\d', i):
+            print('WARN no parent for', i, file=sys.stderr)
 
     def bookset(n):
         if re.fullmatch(r'A\d+', n['id']):  # annexes belong to no book
