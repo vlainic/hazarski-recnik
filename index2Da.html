@@ -44,7 +44,9 @@
   .err { color: #f08080; }
   .btn-row { display: flex; gap: 6px; margin-top: 6px; }
   .btn-row button { flex: 1; margin-top: 0; }
-  #ui.circular-layout #layout-actions { display: none; }
+  #layout-actions, #shell-angle-controls { display: none; }
+  #ui:not(.circular-layout):not(.shell-layout) #layout-actions { display: flex; }
+  #ui.shell-layout #shell-angle-controls { display: block; }
   .nav { margin-top: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
   .nav a { color: #9ab4ff; text-decoration: none; }
   .nav a:hover { text-decoration: underline; }
@@ -77,6 +79,10 @@
   </select>
   <label class="row" for="space">Razmak</label>
   <input type="range" id="space" min="50" max="160" value="90" disabled>
+  <div id="shell-angle-controls">
+    <label class="row" for="shellMinAngle">Min. ugao</label>
+    <input type="range" id="shellMinAngle" min="5" max="20" value="15" disabled>
+  </div>
   <div class="btn-row" id="layout-actions">
     <button type="button" id="reheat" disabled>Ponovo</button>
     <button type="button" id="clear" disabled>Poništi izbor</button>
@@ -164,6 +170,7 @@ let circularSlots = [];
 let circularSlotIds = new Set();
 let canonicalNode = new Map();
 let spacing = 90;
+let shellMinAngleDeg = 15;
 let selectedId = null;
 let hoverId = null;
 let shellAnglesById = null;
@@ -481,7 +488,7 @@ function usesCircularSlots() {
 }
 
 function shellCacheKey() {
-  return `${circularSlots.map(s => s.id).join('\0')}\0${linkRecords.length}`;
+  return `${circularSlots.map(s => s.id).join('\0')}\0${linkRecords.length}\0${shellMinAngleDeg}`;
 }
 
 function equalShellSlotAngles(count) {
@@ -593,7 +600,7 @@ function shellSeparationOk(trial, id, others, angle, minSep) {
 }
 
 function shellPass2Slide(angle, rings, ringOf, links) {
-  const minSep = (15 * Math.PI) / 180; // 15 degrees minimum separation between nodes in the same ring
+  const minSep = (shellMinAngleDeg * Math.PI) / 180;
   for (const ring of SHELL_RESHUFFLE_RINGS) {
     const ringIds = rings[ring];
     for (const id of ringIds) {
@@ -1177,8 +1184,10 @@ function initGraph() {
 }
 
 function syncLayoutControls() {
-  const circular = document.getElementById('layout').value === 'circular';
-  document.getElementById('ui').classList.toggle('circular-layout', circular);
+  const layout = document.getElementById('layout').value;
+  const ui = document.getElementById('ui');
+  ui.classList.toggle('circular-layout', layout === 'circular');
+  ui.classList.toggle('shell-layout', layout === 'shell');
 }
 
 function onLayoutChange() {
@@ -1197,7 +1206,7 @@ async function main() {
     setupLegend();
     document.getElementById('stat').textContent =
       `${graphData.nodes.length} odrednica · ${graphData.links.length} veza (od → do)`;
-    ['layout', 'space', 'reheat', 'clear'].forEach(id =>
+    ['layout', 'space', 'shellMinAngle', 'reheat', 'clear'].forEach(id =>
       document.getElementById(id).disabled = false
     );
     initGraph();
@@ -1209,6 +1218,12 @@ async function main() {
     layoutEl.addEventListener('input', onLayoutChange);
     document.getElementById('space').addEventListener('input', e => {
       spacing = Number(e.target.value);
+      applyCurrentLayout();
+    });
+    document.getElementById('shellMinAngle').addEventListener('input', e => {
+      shellMinAngleDeg = Number(e.target.value);
+      shellAnglesById = null;
+      shellOptimizeKey = '';
       applyCurrentLayout();
     });
     document.getElementById('reheat').addEventListener('click', () => applyCurrentLayout());

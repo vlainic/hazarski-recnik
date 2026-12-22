@@ -7,7 +7,7 @@
 - **3D:** [`index3D.html`](../../index3D.html) — Galaksija (default), Sila, Po knjigama; particles; ESM `3d-force-graph` + `three@0.181.0`.
 - **2D ReGraph:** [`index2Dr.html`](../../index2Dr.html) — dark `force-graph`, neighbor ghost on click, Organski / Po knjigama / Radijalno.
 - **2D Altair:** [`index2Da.html`](../../index2Da.html) — dark canvas (`#1a1b22`), **`nodeLabel` tooltips** (no canvas labels), selection/hover ring; **gray links** `rgba(128,128,128,0.5)`, width ~0.35, arrows ~2.5; **no** `.linkOpacity()` (invalid on 2D `force-graph`). Layouts: Krug, Ljuske, Sila, Opruga, Spektralni, Kamada–Kawai; pinned nodes, forces nulled; `zoomToFit` on layout change.
-- **Krug i Ljuske:** one **slot per structure index** (`entity@book`); tri-knjige → 3 nodes; dve knjige → 2 nodes; section-mapped links + reading-order chain. **Ljuske:** angles cached once — pass 1 cyclic seating + 4×360° ring phase (3 rounds); pass 2 per-node 1° slide; Razmak scales radii only.
+- **Krug i Ljuske:** one **slot per structure index** (`entity@book`); tri-knjige → 3 nodes; dve knjige → 2 nodes; section-mapped links + reading-order chain. **Ljuske:** angles cached (key includes **Min. ugao** 5–20°, default 15); pass 1 + pass 2 slide; Razmak scales radii. Krug: no extra controls; other layouts: Ponovo / Poništi izbor.
 - **Other layouts:** one merged node per slug (as before). **Sila:** link spring strength `0.35 × nodeWeight(a) × nodeWeight(b)` — intro/prilozi 0.5, one book 1, dual 2, allThree 3 (two tri-book nodes → 9).
 - Graph build adds **reading-order** edges along deduped `bookOrder`; stat link count is above raw mention count.
 - Display titles: **Uvod**, **Prilog 1/2**, **Napomena** for front/back matter slugs (`SHORT_TITLES`).
