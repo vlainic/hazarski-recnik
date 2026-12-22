@@ -44,6 +44,7 @@
   .err { color: #f08080; }
   .btn-row { display: flex; gap: 6px; margin-top: 6px; }
   .btn-row button { flex: 1; margin-top: 0; }
+  #ui.circular-layout #layout-actions { display: none; }
   .nav { margin-top: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
   .nav a { color: #9ab4ff; text-decoration: none; }
   .nav a:hover { text-decoration: underline; }
@@ -76,13 +77,13 @@
   </select>
   <label class="row" for="space">Razmak</label>
   <input type="range" id="space" min="50" max="160" value="90" disabled>
-  <div class="btn-row">
+  <div class="btn-row" id="layout-actions">
     <button type="button" id="reheat" disabled>Ponovo</button>
     <button type="button" id="clear" disabled>Poništi izbor</button>
   </div>
   <div id="stat"></div>
   <div id="sel"></div>
-  <p id="hint" hidden>Strelica = od → do. Dva luka ako veza ide u oba smera. Naziv čvorova samo pri prelasku mišem.</p>
+  <p id="hint">Strelica = od → do. Dva luka ako veza ide u oba smera. Naziv čvorova samo pri prelasku mišem.</p>
   <nav class="nav">
     <a href="index2Dr.html">ReGraph 2D →</a>
     <a href="index3D.html">3D prikaz →</a>
@@ -1069,7 +1070,6 @@ function setupLegend() {
     <div><span class="dot" style="background:${COL.meta}"></span>Uvod i prilozi</div>
   `;
   document.getElementById('legend').hidden = false;
-  document.getElementById('hint').hidden = false;
 }
 
 function drawSplitNode(n, ctx, globalScale, leftColor, rightColor) {
@@ -1176,7 +1176,13 @@ function initGraph() {
   });
 }
 
+function syncLayoutControls() {
+  const circular = document.getElementById('layout').value === 'circular';
+  document.getElementById('ui').classList.toggle('circular-layout', circular);
+}
+
 function onLayoutChange() {
+  syncLayoutControls();
   applyCurrentLayout();
 }
 
@@ -1195,6 +1201,7 @@ async function main() {
       document.getElementById(id).disabled = false
     );
     initGraph();
+    syncLayoutControls();
     loadEl.remove();
 
     const layoutEl = document.getElementById('layout');
