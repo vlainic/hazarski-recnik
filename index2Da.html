@@ -54,7 +54,8 @@
   #reheat:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
   #reheat svg { width: 18px; height: 18px; display: block; }
   #ui.circular-layout #reheat,
-  #ui.shell-layout #reheat { display: none; }
+  #ui.shell-layout #reheat,
+  #ui.spectral-layout #reheat { display: none; }
   #shell-angle-controls { display: none; }
   #ui.shell-layout #shell-angle-controls { display: block; }
   .nav { margin-top: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
@@ -1009,18 +1010,64 @@ function layoutKamada(scale) {
   return pos;
 }
 
+function separateNodePositions(nodes, pos) {
+  const ids = nodes.map(n => n.id);
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  for (let iter = 0; iter < 32; iter++) {
+    let moved = false;
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        const pa = pos[ids[i]];
+        const pb = pos[ids[j]];
+        if (!pa || !pb) continue;
+        const ra = nodeRadius(byId.get(ids[i]));
+        const rb = nodeRadius(byId.get(ids[j]));
+        const gap = (ra + rb) / 2;
+        const minD = ra + rb + gap;
+        let dx = pb.x - pa.x;
+        let dy = pb.y - pa.y;
+        let d = Math.hypot(dx, dy);
+        if (d < 1e-4) {
+          const ang = (i + j + iter) * 0.618;
+          const push = minD / 2;
+          pa.x -= Math.cos(ang) * push;
+          pa.y -= Math.sin(ang) * push;
+          pb.x += Math.cos(ang) * push;
+          pb.y += Math.sin(ang) * push;
+          moved = true;
+          continue;
+        }
+        if (d < minD) {
+          const push = (minD - d) / 2;
+          const ux = dx / d;
+          const uy = dy / d;
+          pa.x -= ux * push;
+          pa.y -= uy * push;
+          pb.x += ux * push;
+          pb.y += uy * push;
+          moved = true;
+        }
+      }
+    }
+    if (!moved) break;
+  }
+}
+
 function computeLayoutPositions() {
   const kind = document.getElementById('layout').value;
   const scale = spacing;
+  let pos;
   switch (kind) {
-    case 'shell': return layoutShell(scale);
-    case 'force': return layoutForce(scale);
-    case 'spring': return layoutSpring(scale);
-    case 'spectral': return layoutSpectral(scale);
-    case 'kamada': return layoutKamada(scale);
+    case 'shell': pos = layoutShell(scale); break;
+    case 'force': pos = layoutForce(scale); break;
+    case 'spring': pos = layoutSpring(scale); break;
+    case 'spectral': pos = layoutSpectral(scale); break;
+    case 'kamada': pos = layoutKamada(scale); break;
     case 'circular':
-    default: return layoutCircular(scale);
+    default: pos = layoutCircular(scale);
   }
+  if (!usesCircularSlots()) separateNodePositions(graphData.nodes, pos);
+  return pos;
 }
 
 function bindPointerHitArea() {
@@ -1229,6 +1276,7 @@ function syncLayoutControls() {
   const ui = document.getElementById('ui');
   ui.classList.toggle('circular-layout', layout === 'circular');
   ui.classList.toggle('shell-layout', layout === 'shell');
+  ui.classList.toggle('spectral-layout', layout === 'spectral');
 }
 
 function onLayoutChange() {
