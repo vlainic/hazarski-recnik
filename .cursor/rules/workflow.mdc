@@ -12,4 +12,4 @@ alwaysApply: true
 - Do **not** copy the book's body text from the PDF into the repo (titles, slugs, structure are OK).
 - Full-book pages are `index3D.html`, `index2Dr.html`, and `index2Da.html` at the repo root. Data, the notes prototype, and the parser stay in `docs/`.
 - **No Jupyter notebooks** unless the user requests them.
-- After **HTML / viewer** changes: serve from **repo root** (`python3 -m http.server`), open the page you changed (`/index3D.html`, `/index2Dr.html`, or `/index2Da.html`), then exercise toggles, node click, and a narrow viewport. A single screenshot is not enough. There is no root `index.html`.
+- After **HTML / viewer** changes: browser check **only when the user asks** (see **no-auto-browser**). Otherwise skip MCP browser preview. Local check when needed: serve **repo root** (`python3 -m http.server`), open `/index3D.html`, `/index2Dr.html`, or `/index2Da.html` — there is no root `index.html`.

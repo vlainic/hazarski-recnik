@@ -43,7 +43,7 @@ Never switch datasets without updating the panel heading.
 
 ## Verification
 
-Serve the **repo root** with `python3 -m http.server`. Open the page you changed. Test load, layout controls, node click, a narrow viewport, and a failed fetch.
+Browser MCP only when the user requests it (**no-auto-browser** rule). Optional manual check: serve repo root with `python3 -m http.server`, open the page changed; toggles, node click, narrow viewport.
 
 ## Avoid
 

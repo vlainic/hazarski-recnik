@@ -26,7 +26,7 @@ Open `http://localhost:8000/index3D.html` (or `index2Dr.html` / `index2Da.html`)
 
 A process on port **8765** has served `docs/` as cwd; then `/index2Da.html` is 404. Confirm `cwd` or use another port from root.
 
-After HTML / viewer changes: serve root, open the page, exercise toggles, node click, and a narrow viewport.
+After HTML / viewer changes: no automatic browser preview (`.cursor/rules/no-auto-browser.mdc`); manual check only when the user wants it.
 
 ## Data files (`docs/`)
 

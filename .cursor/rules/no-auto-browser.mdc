@@ -1,0 +1,12 @@
+---
+description: Do not open browser previews after HTML/viewer edits unless the user asks.
+alwaysApply: true
+---
+
+# No automatic browser preview
+
+When editing viewer HTML or related UI:
+
+- Do **not** navigate, screenshot, or exercise the page in the browser MCP unless the user **explicitly** asks to verify, test in the browser, or debug something they see on screen.
+- Code review and reasoning are enough for routine edits; mention how they can check locally if useful (`python3 -m http.server` from repo root, then open the page they changed).
+- If the user says preview is annoying or to stop opening HTML, treat that as standing preference for this repo.
