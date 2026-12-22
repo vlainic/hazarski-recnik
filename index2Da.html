@@ -180,6 +180,7 @@
     <select id="pathMode">
       <option value="empty" selected>Empty</option>
       <option value="book">Book order</option>
+      <option value="vlainic">Vlainic path</option>
       <option value="custom">Custom</option>
     </select>
     <div class="path-list-block">
@@ -231,7 +232,12 @@ const I18N = {
     pathToggle: 'Your path',
     pathHeading: 'Your path',
     pathModeLabel: 'Order',
-    pathModes: { empty: 'Empty', book: 'Book order', custom: 'Custom' },
+    pathModes: {
+      empty: 'Empty',
+      book: 'Book order',
+      vlainic: 'Vlainic path',
+      custom: 'Custom',
+    },
     pathSection: 'Path',
     unusedSection: 'Unused',
     pathClose: 'Close',
@@ -294,7 +300,12 @@ const I18N = {
     pathToggle: 'Tvoj put',
     pathHeading: 'Tvoj put',
     pathModeLabel: 'Redosled',
-    pathModes: { empty: 'Prazno', book: 'Redosled knjige', custom: 'Prilagođeno' },
+    pathModes: {
+      empty: 'Prazno',
+      book: 'Redosled knjige',
+      vlainic: 'Vlainićev put',
+      custom: 'Prilagođeno',
+    },
     pathSection: 'Put',
     unusedSection: 'Neiskorišćeno',
     pathClose: 'Zatvori',
@@ -391,6 +402,7 @@ let pathHopKeys = new Set();
 let pathSortablePath = null;
 let pathSortableUnused = null;
 let entitySlotCounts = new Map();
+let vlainicPathSlots = [];
 let shellAnglesById = null;
 let shellOptimizeKey = '';
 
@@ -920,6 +932,12 @@ function applyPathMode(mode) {
   if (mode === 'empty') {
     pathIds = [];
     unusedIds = [...all];
+  } else if (mode === 'vlainic') {
+    const pathSet = new Set(
+      vlainicPathSlots.filter(id => circularSlotIds.has(id))
+    );
+    pathIds = vlainicPathSlots.filter(id => pathSet.has(id));
+    unusedIds = sortBySlotOrder(all.filter(id => !pathSet.has(id)));
   } else {
     pathIds = [...all];
     unusedIds = [];
@@ -1769,10 +1787,18 @@ async function main() {
   applyChrome();
   const loadEl = document.getElementById('load');
   try {
-    const [structure, links] = await Promise.all([
+    const [structure, links, vlainicPath] = await Promise.all([
       fetch('docs/structure.json').then(r => { if (!r.ok) throw new Error('structure'); return r.json(); }),
       fetch('docs/links.json').then(r => { if (!r.ok) throw new Error('links'); return r.json(); }),
+      fetch('docs/vlainic-path.json')
+        .then(r => (r.ok ? r.json() : null))
+        .catch(() => null),
     ]);
+    if (vlainicPath?.slotIds) {
+      vlainicPathSlots = vlainicPath.slotIds;
+    } else {
+      console.warn('vlainic-path.json missing or empty');
+    }
     graphData = buildGraph(links, structure);
     setupLegend();
     document.getElementById('stat').textContent =
