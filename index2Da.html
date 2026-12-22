@@ -752,7 +752,8 @@ function layoutSpring(scale) {
       const dx = pos[t].x - pos[s].x;
       const dy = pos[t].y - pos[s].y;
       const d = Math.hypot(dx, dy) || 0.01;
-      const f = (d * d) / k;
+      const mult = linkForceMultiplier(s, t);
+      const f = ((d * d) / k) * mult;
       const ux = dx / d;
       const uy = dy / d;
       disp[s].x += ux * f;
