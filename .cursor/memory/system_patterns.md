@@ -64,4 +64,4 @@ Edge types in `graph.json`: `tree`, reference types, `cross` flag for cross-book
 - Layouts pin nodes (`fx`/`fy` or 3D coords) then reheat forces; isolated nodes must stay anchored.
 - 3D: default spheres + `linkWidth(0)` + `linkDirectionalParticles`; ESM Three pinned via `?deps=three@0.181.0`.
 - 2D ReGraph: gray web, custom canvas for dual split disc, fade non-neighbors on click.
-- 2D Altair: fixed layouts (precompute `x`/`y`, pin `fx`/`fy`, null d3 forces); `nodeLabel` tooltips; gray links; `linkCurvature` ± ~0.28 on mutual pairs; selection ring only; circular slot expansion + `makeCircularLinks()`.
+- 2D Altair: fixed layouts (precompute `x`/`y`, pin `fx`/`fy`, null d3 forces); `nodeLabel` tooltips; gray links; `linkCurvature` ± ~0.28 on mutual pairs; selection ring only; circular slot expansion + `makeCircularLinks()`. Path overlay: thicken existing directed hops 3×; **dashed 0.7 / 2× arrows** for path hops missing from the graph (`pathGhost`, `linkLineDash`).

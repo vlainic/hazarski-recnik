@@ -399,6 +399,7 @@ let unusedIds = [];
 let pathMode = 'empty';
 let pathSteps = [];
 let pathHopKeys = new Set();
+let pathGhostHopKeys = new Set();
 let pathSortablePath = null;
 let pathSortableUnused = null;
 let entitySlotCounts = new Map();
@@ -612,8 +613,16 @@ function linkTouchesSelected(l) {
   return endId(l.source) === selectedId || endId(l.target) === selectedId;
 }
 
+function hopKey(a, b) {
+  return a + '\0' + b;
+}
+
 function linkOnPath(l) {
-  return pathHopKeys.has(endId(l.source) + '\0' + endId(l.target));
+  return pathHopKeys.has(hopKey(endId(l.source), endId(l.target)));
+}
+
+function linkIsPathGhost(l) {
+  return !!l.pathGhost || pathGhostHopKeys.has(hopKey(endId(l.source), endId(l.target)));
 }
 
 function parseHexColor(hex) {
@@ -653,11 +662,12 @@ function linkTargetNode(l) {
 }
 
 function linkColor(l) {
-  if (linkOnPath(l)) return nodeLinkColor(linkTargetNode(l));
+  if (linkIsPathGhost(l) || linkOnPath(l)) return nodeLinkColor(linkTargetNode(l));
   return linkTouchesSelected(l) ? LINK_SELECTED : LINK;
 }
 
 function linkWidth(l) {
+  if (linkIsPathGhost(l)) return 0.7;
   if (linkOnPath(l)) return LINK_BASE * 3;
   return linkTouchesSelected(l) ? 0.7 : LINK_BASE;
 }
@@ -684,11 +694,16 @@ function baseLinkDirectionalArrowLength(l) {
 
 function linkDirectionalArrowLengthFor(l) {
   const base = baseLinkDirectionalArrowLength(l);
+  if (linkIsPathGhost(l)) return base * 2;
   return linkOnPath(l) ? base * 3 : base;
 }
 
 function linkDirectionalArrowColor(l) {
   return linkColor(l);
+}
+
+function linkLineDashFor(l) {
+  return linkIsPathGhost(l) ? [4, 4] : null;
 }
 
 function linkCurvature(l) {
@@ -880,16 +895,39 @@ function rebuildPathSteps() {
       const a = pathGraphNodeId(ps.parentSlotId);
       const b = ps.nodeId;
       if (a === b) continue;
-      pathHopKeys.add(a + '\0' + b);
+      pathHopKeys.add(hopKey(a, b));
     }
   } else {
     for (let i = 0; i < pathSteps.length - 1; i++) {
       const a = pathSteps[i].nodeId;
       const b = pathSteps[i + 1].nodeId;
       if (a === b) continue;
-      pathHopKeys.add(a + '\0' + b);
+      pathHopKeys.add(hopKey(a, b));
     }
   }
+}
+
+function graphEdgeKeysFrom(links) {
+  const keys = new Set();
+  for (const l of links) {
+    if (l.pathGhost) continue;
+    keys.add(hopKey(endId(l.source), endId(l.target)));
+  }
+  return keys;
+}
+
+function withPathGhostLinks(links) {
+  pathGhostHopKeys = new Set();
+  const keys = graphEdgeKeysFrom(links);
+  const extra = [];
+  for (const hop of pathHopKeys) {
+    if (keys.has(hop)) continue;
+    const [source, target] = hop.split('\0');
+    extra.push({ source, target, pathGhost: true });
+    pathGhostHopKeys.add(hop);
+  }
+  if (!extra.length) return links;
+  return links.concat(extra);
 }
 
 function updateModeLine() {
@@ -905,6 +943,14 @@ function graphNodeById(id) {
 function onPathChanged() {
   updateModeLine();
   rebuildPathSteps();
+  if (Graph) {
+    const { nodes } = Graph.graphData();
+    const links = usesCircularSlots()
+      ? withPathGhostLinks(makeCircularLinks())
+      : linksForGraph();
+    Graph.graphData({ nodes, links });
+    if (!usesCircularSlots()) rebuildReversePairs(graphData.links);
+  }
   refreshDraw();
 }
 
@@ -1588,10 +1634,10 @@ function requestRedraw() {
 }
 
 function linksForGraph() {
-  return graphData.links.map(l => ({
+  return withPathGhostLinks(graphData.links.map(l => ({
     source: endId(l.source),
     target: endId(l.target),
-  }));
+  })));
 }
 
 function applyPositions(nodes, pos) {
@@ -1613,7 +1659,7 @@ function syncGraphToLayout() {
   if (usesCircularSlots()) {
     const nodes = makeCircularNodes();
     applyPositions(nodes, pos);
-    Graph.graphData({ nodes, links: makeCircularLinks() });
+    Graph.graphData({ nodes, links: withPathGhostLinks(makeCircularLinks()) });
   } else {
     applyPositions(graphData.nodes, pos);
     Graph.graphData({ nodes: graphData.nodes, links: linksForGraph() });
@@ -1742,6 +1788,7 @@ function initGraph() {
     .nodeCanvasObjectMode(() => 'replace')
     .linkColor(linkColor)
     .linkWidth(linkWidth)
+    .linkLineDash(linkLineDashFor)
     .linkDirectionalArrowLength(linkDirectionalArrowLengthFor)
     .linkDirectionalArrowColor(linkDirectionalArrowColor)
     .linkDirectionalArrowRelPos(0.88)

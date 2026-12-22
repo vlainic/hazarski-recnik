@@ -1,6 +1,6 @@
 # Active context
 
-**Last focus:** **Vlainic path** from `docs/my-path-mermaid.md` emitted in **DFS preorder** so each branch's children sit directly under their parent (`kagan@crvena` → `ateh@crvena`, `daubmanus` before `metodije`); chains stay flat, forks/siblings step in. `my-path.md` still feeds `graph.json` only. English default, `?lang=sr`.
+**Last focus:** Altair path overlay: existing graph hops stay **solid 3×**; hops in the path that are **not** in `links.json` / reading-order chain get **dashed 0.7 (2×)** extra arrows (`pathGhost`). English default, `?lang=sr`.
 
 ## Current state
 
