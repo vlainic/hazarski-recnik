@@ -1,6 +1,6 @@
 # Active context
 
-**Last focus:** all three full-book viewers — English default, `?lang=sr` for Serbian Latin, cross-links keep language. `index2Da.html`: six layouts, selected-node links white and 2× width, per-link arrow length, node-pair separation after layout.
+**Last focus:** `index2Da.html` **Tvoj put** — full-height Path/Unused panel; path hops highlight **existing** graph arrows (3× width/arrow), color = mixed target node fill (split/dual); no node numbering on canvas. English default, `?lang=sr`.
 
 ## Current state
 
@@ -19,7 +19,7 @@
 ## Next priorities
 
 1. **Moj put** overlay on a full-book viewer.
-2. **Tvoj put** builder + JSON download/upload + PNG export.
+2. **Tvoj put** — path JSON download/upload + PNG export (list/reorder on Altair done).
 3. Root `index.html` / Pages folder if published.
 4. Lovci snova distinct styling if given a dedicated slug.
 5. Circular-only polish if needed (e.g. sidebar-aware framing).

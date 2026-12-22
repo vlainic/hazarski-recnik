@@ -75,6 +75,56 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
     z-index: 10;
   }
+  #pathToggle {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    width: auto; margin: 0; padding: 8px 14px;
+  }
+  #pathPanel {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 3;
+    background: var(--panel); backdrop-filter: blur(8px);
+    box-shadow: -2px 0 16px rgba(0, 0, 0, 0.35);
+    padding: 14px 16px; border-radius: 0; border-left: 1px solid var(--border);
+    width: min(320px, 100vw);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  #pathPanel[hidden] { display: none; }
+  #pathPanel h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .path-panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-shrink: 0; margin-bottom: 8px;
+  }
+  #pathClose {
+    width: auto; flex-shrink: 0; margin: 0; padding: 4px 8px; font-size: 18px; line-height: 1;
+  }
+  #pathPanelBody { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #pathMode { margin-top: 4px; }
+  .path-list-block {
+    flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 6px;
+  }
+  .path-list-block label.row { margin: 0 0 4px; flex-shrink: 0; }
+  .path-items {
+    list-style: none; margin: 0; padding: 0; flex: 1; min-height: 48px;
+    overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;
+    background: rgba(0, 0, 0, 0.12);
+  }
+  .path-item {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 8px; border-radius: 4px; font-size: 13px;
+    border: 1px solid transparent;
+  }
+  .path-item:hover { background: rgba(255, 255, 255, 0.04); }
+  .path-item.sortable-ghost { opacity: 0.45; border-color: var(--border); }
+  .path-handle {
+    flex-shrink: 0; width: 1.1em; cursor: grab; color: var(--muted); font-size: 11px;
+    letter-spacing: -2px; padding: 2px 0; user-select: none; text-align: center;
+  }
+  .path-handle:active { cursor: grabbing; }
+  .path-handle--off { cursor: default; visibility: hidden; }
+  #pathPanel.path-locked .path-handle { visibility: hidden; }
+  .path-step {
+    flex-shrink: 0; width: 1.6em; text-align: right; color: #e87d5c; font-weight: 600; font-size: 12px;
+  }
+  .path-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -119,10 +169,34 @@
     <a href="index3D.html" id="nav3d">3D flexible →</a>
   </nav>
 </div>
+<button type="button" id="pathToggle" hidden>Your path</button>
+<aside id="pathPanel" hidden>
+  <div class="path-panel-head">
+    <h2 id="pathHeading">Your path</h2>
+    <button type="button" id="pathClose" aria-label="Close">×</button>
+  </div>
+  <div id="pathPanelBody">
+    <label class="row" for="pathMode" id="pathModeLabel">Order</label>
+    <select id="pathMode">
+      <option value="empty" selected>Empty</option>
+      <option value="book">Book order</option>
+      <option value="custom">Custom</option>
+    </select>
+    <div class="path-list-block">
+      <label class="row" id="pathSectionLabel">Path</label>
+      <ul id="pathList" class="path-items"></ul>
+    </div>
+    <div class="path-list-block">
+      <label class="row" id="unusedSectionLabel">Unused</label>
+      <ul id="unusedList" class="path-items"></ul>
+    </div>
+  </div>
+</aside>
 <div id="g"></div>
 
 <script type="module">
 import ForceGraph from 'https://esm.sh/force-graph@1.49.0';
+import Sortable from 'https://esm.sh/sortablejs@1.15.6';
 import {
   forceCollide,
   forceSimulation,
@@ -145,6 +219,7 @@ const COL = {
 
 const LINK = 'rgba(128, 128, 128, 0.5)';
 const LINK_SELECTED = '#ffffff';
+const LINK_BASE = 0.35;
 
 const I18N = {
   en: {
@@ -152,6 +227,14 @@ const I18N = {
     docTitle: 'Dictionary of the Khazars — 2D fixed',
     heading: 'Dictionary of the Khazars',
     mode: 'Whole book · 2D fixed',
+    modeYourPath: 'Your path · 2D fixed',
+    pathToggle: 'Your path',
+    pathHeading: 'Your path',
+    pathModeLabel: 'Order',
+    pathModes: { empty: 'Empty', book: 'Book order', custom: 'Custom' },
+    pathSection: 'Path',
+    unusedSection: 'Unused',
+    pathClose: 'Close',
     loading: 'Loading…',
     layout: 'Layout',
     layouts: {
@@ -207,6 +290,14 @@ const I18N = {
     docTitle: 'Hazarski rečnik — 2D fiksno',
     heading: 'Hazarski rečnik',
     mode: 'Cela knjiga · 2D fiksno',
+    modeYourPath: 'Tvoj put · 2D fiksno',
+    pathToggle: 'Tvoj put',
+    pathHeading: 'Tvoj put',
+    pathModeLabel: 'Redosled',
+    pathModes: { empty: 'Prazno', book: 'Redosled knjige', custom: 'Prilagođeno' },
+    pathSection: 'Put',
+    unusedSection: 'Neiskorišćeno',
+    pathClose: 'Zatvori',
     loading: 'Učitavanje…',
     layout: 'Raspored',
     layouts: {
@@ -292,6 +383,14 @@ let spacing = 90;
 let shellMinAngleDeg = 15;
 let selectedId = null;
 let hoverId = null;
+let pathIds = [];
+let unusedIds = [];
+let pathMode = 'empty';
+let pathSteps = [];
+let pathHopKeys = new Set();
+let pathSortablePath = null;
+let pathSortableUnused = null;
+let entitySlotCounts = new Map();
 let shellAnglesById = null;
 let shellOptimizeKey = '';
 
@@ -500,12 +599,54 @@ function linkTouchesSelected(l) {
   return endId(l.source) === selectedId || endId(l.target) === selectedId;
 }
 
+function linkOnPath(l) {
+  return pathHopKeys.has(endId(l.source) + '\0' + endId(l.target));
+}
+
+function parseHexColor(hex) {
+  const raw = String(hex || '').replace('#', '');
+  const expanded = raw.length === 3
+    ? raw.split('').map(c => c + c).join('')
+    : raw;
+  const n = parseInt(expanded, 16);
+  if (Number.isNaN(n)) return { r: 128, g: 128, b: 128 };
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function mixHexColors(a, b, t = 0.5) {
+  const ca = parseHexColor(a);
+  const cb = parseHexColor(b);
+  const ch = x => Math.round(x).toString(16).padStart(2, '0');
+  const r = ca.r + (cb.r - ca.r) * t;
+  const g = ca.g + (cb.g - ca.g) * t;
+  const bl = ca.b + (cb.b - ca.b) * t;
+  return `#${ch(r)}${ch(g)}${ch(bl)}`;
+}
+
+function nodeLinkColor(n) {
+  if (!n) return LINK;
+  if (n.circularSplit) return mixHexColors(n.splitLeft, n.splitRight);
+  if (n.kind === 'dual') {
+    const [a, b] = bookColorsForDual(n.books);
+    return mixHexColors(a, b);
+  }
+  return nodePaint(n);
+}
+
+function linkTargetNode(l) {
+  const { t } = linkNodeEnds(l);
+  if (t) return t;
+  return Graph ? graphNodeById(endId(l.target)) : null;
+}
+
 function linkColor(l) {
+  if (linkOnPath(l)) return nodeLinkColor(linkTargetNode(l));
   return linkTouchesSelected(l) ? LINK_SELECTED : LINK;
 }
 
 function linkWidth(l) {
-  return linkTouchesSelected(l) ? 0.7 : 0.35;
+  if (linkOnPath(l)) return LINK_BASE * 3;
+  return linkTouchesSelected(l) ? 0.7 : LINK_BASE;
 }
 
 function linkNodeEnds(l) {
@@ -522,10 +663,19 @@ function linkDrawLength(l) {
   return Math.max(0, d - pad);
 }
 
-function linkDirectionalArrowLengthFor(l) {
+function baseLinkDirectionalArrowLength(l) {
   const chord = linkDrawLength(l);
   if (chord < 8) return 0;
   return Math.min(2.5, chord * 0.42);
+}
+
+function linkDirectionalArrowLengthFor(l) {
+  const base = baseLinkDirectionalArrowLength(l);
+  return linkOnPath(l) ? base * 3 : base;
+}
+
+function linkDirectionalArrowColor(l) {
+  return linkColor(l);
 }
 
 function linkCurvature(l) {
@@ -636,6 +786,188 @@ function makeCircularLinks() {
 function usesCircularSlots() {
   const v = document.getElementById('layout').value;
   return v === 'circular' || v === 'shell';
+}
+
+function refreshEntitySlotCounts() {
+  entitySlotCounts = new Map();
+  for (const s of circularSlots) {
+    entitySlotCounts.set(s.entity, (entitySlotCounts.get(s.entity) || 0) + 1);
+  }
+}
+
+function allSlotIds() {
+  return circularSlots.map(s => s.id);
+}
+
+function slotById(slotId) {
+  return circularSlots.find(s => s.id === slotId);
+}
+
+function slotIndex(slotId) {
+  const i = circularSlots.findIndex(s => s.id === slotId);
+  return i >= 0 ? i : 99999;
+}
+
+function sortBySlotOrder(ids) {
+  return [...ids].sort((a, b) => slotIndex(a) - slotIndex(b));
+}
+
+function slotLabel(slot) {
+  const base = canonicalNode.get(slot.entity);
+  const title = base ? base.title : slot.entity.replace(/-/g, ' ');
+  if ((entitySlotCounts.get(slot.entity) || 1) <= 1) return title;
+  if (slot.book === 'intro') return `${title} · ${BOOK_LABEL.intro}`;
+  if (slot.book === 'crvena' || slot.book === 'zelena' || slot.book === 'zuta') {
+    return `${title} · ${BOOK_LABEL[slot.book]}`;
+  }
+  return title;
+}
+
+function pathGraphNodeId(slotId) {
+  const slot = slotById(slotId);
+  if (!slot) {
+    return slotId.includes('@') ? slotId.split('@')[0] : slotId;
+  }
+  return usesCircularSlots() ? slot.id : slot.entity;
+}
+
+function rebuildPathSteps() {
+  pathSteps = pathIds.map((slotId, i) => ({
+    slotId,
+    step: i + 1,
+    nodeId: pathGraphNodeId(slotId),
+  }));
+  pathHopKeys = new Set();
+  for (let i = 0; i < pathSteps.length - 1; i++) {
+    const a = pathSteps[i].nodeId;
+    const b = pathSteps[i + 1].nodeId;
+    if (a === b) continue;
+    pathHopKeys.add(a + '\0' + b);
+  }
+}
+
+function updateModeLine() {
+  document.getElementById('mode').textContent =
+    pathIds.length ? T.modeYourPath : T.mode;
+}
+
+function graphNodeById(id) {
+  if (!Graph) return null;
+  return Graph.graphData().nodes.find(n => n.id === id) || null;
+}
+
+function onPathChanged() {
+  updateModeLine();
+  rebuildPathSteps();
+  refreshDraw();
+}
+
+function pathItemHtml(slotId, { showStep, stepNum }) {
+  const slot = slotById(slotId);
+  if (!slot) return '';
+  const step = showStep
+    ? `<span class="path-step">${stepNum}</span>`
+    : '';
+  return `<li class="path-item" data-id="${escapeHtml(slotId)}">
+    <span class="path-handle">⋮⋮</span>${step}<span class="path-title">${escapeHtml(slotLabel(slot))}</span>
+  </li>`;
+}
+
+function destroyPathSortables() {
+  if (pathSortablePath) {
+    pathSortablePath.destroy();
+    pathSortablePath = null;
+  }
+  if (pathSortableUnused) {
+    pathSortableUnused.destroy();
+    pathSortableUnused = null;
+  }
+}
+
+function readPathListsFromDom() {
+  const pathList = document.getElementById('pathList');
+  const unusedList = document.getElementById('unusedList');
+  pathIds = [...pathList.querySelectorAll('.path-item')].map(li => li.dataset.id);
+  unusedIds = sortBySlotOrder(
+    [...unusedList.querySelectorAll('.path-item')].map(li => li.dataset.id),
+  );
+}
+
+function setupPathSortables() {
+  destroyPathSortables();
+  const panel = document.getElementById('pathPanel');
+  const draggable = pathMode === 'empty' || pathMode === 'custom';
+  panel.classList.toggle('path-locked', !draggable);
+  if (!draggable) return;
+  const group = { name: 'path-items', pull: true, put: true };
+  const common = {
+    group,
+    handle: '.path-handle',
+    animation: 150,
+    ghostClass: 'sortable-ghost',
+    onEnd: () => {
+      readPathListsFromDom();
+      renderPathLists();
+    },
+  };
+  pathSortablePath = Sortable.create(document.getElementById('pathList'), common);
+  pathSortableUnused = Sortable.create(document.getElementById('unusedList'), common);
+}
+
+function applyPathMode(mode) {
+  pathMode = mode;
+  const all = allSlotIds();
+  if (mode === 'empty') {
+    pathIds = [];
+    unusedIds = [...all];
+  } else {
+    pathIds = [...all];
+    unusedIds = [];
+  }
+  document.getElementById('pathMode').value = mode;
+  renderPathLists();
+}
+
+function renderPathLists() {
+  unusedIds = sortBySlotOrder(unusedIds);
+  const pathList = document.getElementById('pathList');
+  const unusedList = document.getElementById('unusedList');
+  pathList.innerHTML = pathIds.map((id, i) =>
+    pathItemHtml(id, { showStep: true, stepNum: i + 1 })
+  ).join('');
+  unusedList.innerHTML = unusedIds.map(id =>
+    pathItemHtml(id, { showStep: false, stepNum: 0 })
+  ).join('');
+  setupPathSortables();
+  onPathChanged();
+}
+
+function initPathPanel() {
+  refreshEntitySlotCounts();
+  applyPathMode('empty');
+  document.getElementById('pathToggle').hidden = false;
+
+  document.getElementById('pathToggle').addEventListener('click', () => {
+    document.getElementById('pathPanel').hidden = false;
+    document.getElementById('pathToggle').hidden = true;
+  });
+  document.getElementById('pathClose').addEventListener('click', () => {
+    document.getElementById('pathPanel').hidden = true;
+    document.getElementById('pathToggle').hidden = false;
+  });
+  document.getElementById('pathMode').addEventListener('change', e => {
+    applyPathMode(e.target.value);
+  });
+
+  const onListClick = e => {
+    if (e.target.closest('.path-handle')) return;
+    const li = e.target.closest('.path-item');
+    if (!li || !Graph) return;
+    const node = graphNodeById(pathGraphNodeId(li.dataset.id));
+    if (node) selectNode(node);
+  };
+  document.getElementById('pathList').addEventListener('click', onListClick);
+  document.getElementById('unusedList').addEventListener('click', onListClick);
 }
 
 function shellCacheKey() {
@@ -1219,6 +1551,7 @@ function applyPositions(nodes, pos) {
 
 function syncGraphToLayout() {
   if (!Graph) return;
+  rebuildPathSteps();
   const pos = computeLayoutPositions();
   if (usesCircularSlots()) {
     const nodes = makeCircularNodes();
@@ -1353,6 +1686,7 @@ function initGraph() {
     .linkColor(linkColor)
     .linkWidth(linkWidth)
     .linkDirectionalArrowLength(linkDirectionalArrowLengthFor)
+    .linkDirectionalArrowColor(linkDirectionalArrowColor)
     .linkDirectionalArrowRelPos(0.88)
     .linkCurvature(linkCurvature)
     .onNodeClick(n => selectNode(n))
@@ -1419,6 +1753,16 @@ function applyChrome() {
   for (const a of document.querySelectorAll('#lang a')) {
     if (a.dataset.lang === LANG) a.setAttribute('aria-current', 'page');
   }
+  document.getElementById('pathToggle').textContent = T.pathToggle;
+  document.getElementById('pathHeading').textContent = T.pathHeading;
+  document.getElementById('pathModeLabel').textContent = T.pathModeLabel;
+  for (const opt of document.getElementById('pathMode').options) {
+    opt.textContent = T.pathModes[opt.value] || opt.value;
+  }
+  document.getElementById('pathSectionLabel').textContent = T.pathSection;
+  document.getElementById('unusedSectionLabel').textContent = T.unusedSection;
+  document.getElementById('pathClose').setAttribute('aria-label', T.pathClose);
+  updateModeLine();
 }
 
 async function main() {
@@ -1437,6 +1781,7 @@ async function main() {
       document.getElementById(id).disabled = false
     );
     initGraph();
+    initPathPanel();
     syncLayoutControls();
     loadEl.remove();
 

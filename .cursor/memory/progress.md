@@ -15,7 +15,8 @@
 ## Not done
 
 - [ ] Overlay **moj put** on a full-book graph.
-- [ ] Visitor path picker + session JSON + PNG download.
+- [x] **Tvoj put** on `index2Da.html` — full-height RHS panel, Empty/Book order/Custom, Path+Unused slot lists, SortableJS, path overlay.
+- [ ] Visitor path JSON download/upload + PNG export.
 - [ ] Root `index.html` / GitHub Pages folder aligned with the three viewers.
 - [ ] Symbol-accurate cross-references (PDF symbols largely absent).
 - [ ] Lovci snova as dedicated ubiquitous node in full-book graph.
