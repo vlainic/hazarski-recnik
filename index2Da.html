@@ -397,10 +397,35 @@ function linkColor(l) {
   return LINK;
 }
 
+function linkNodeEnds(l) {
+  const s = typeof l.source === 'object' ? l.source : null;
+  const t = typeof l.target === 'object' ? l.target : null;
+  return { s, t };
+}
+
+function linkDrawLength(l) {
+  const { s, t } = linkNodeEnds(l);
+  if (!s || !t || s.x == null || t.x == null) return 0;
+  const d = Math.hypot(t.x - s.x, t.y - s.y);
+  const pad = nodeRadius(s) + nodeRadius(t) + 4;
+  return Math.max(0, d - pad);
+}
+
+function linkDirectionalArrowLengthFor(l) {
+  const chord = linkDrawLength(l);
+  if (chord < 8) return 0;
+  return Math.min(2.5, chord * 0.42);
+}
+
 function linkCurvature(l) {
   const s = endId(l.source);
   const t = endId(l.target);
   if (!reversePairs.has(s + '\0' + t)) return 0;
+  const { s: sn, t: tn } = linkNodeEnds(l);
+  if (sn && tn && sn.x != null) {
+    const d = Math.hypot(tn.x - sn.x, tn.y - sn.y);
+    if (d < 32) return 0;
+  }
   return s < t ? 0.28 : -0.28;
 }
 
@@ -1170,8 +1195,8 @@ function initGraph() {
     .nodeCanvasObjectMode(() => 'replace')
     .linkColor(linkColor)
     .linkWidth(0.35)
-    .linkDirectionalArrowLength(2.5)
-    .linkDirectionalArrowRelPos(0.92)
+    .linkDirectionalArrowLength(linkDirectionalArrowLengthFor)
+    .linkDirectionalArrowRelPos(0.88)
     .linkCurvature(linkCurvature)
     .onNodeClick(n => selectNode(n))
     .onBackgroundClick(() => selectNode(null))
