@@ -1,6 +1,6 @@
 # Active context
 
-**Last focus:** Vlainic path start/end marks from `my-path-mermaid.md` (`[1']`…`[8"]`) stored on `vlainic-path.json` steps and drawn on those nodes in Altair. English default, `?lang=sr`.
+**Last focus:** `index2Da.html` Custom/Empty path — horizontal drag on a Path row to indent/outdent (commits on pointerup); parent→child hops + dashed ghosts when any row is indented; flat Custom still uses consecutive hops. English default, `?lang=sr`.
 
 ## Current state
 

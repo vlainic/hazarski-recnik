@@ -408,8 +408,15 @@ let pathSortableUnused = null;
 let entitySlotCounts = new Map();
 let vlainicPathSlots = [];
 let vlainicPathMeta = new Map();
+let customPathMeta = new Map();
+let indentDrag = null;
+let suppressPathListClick = false;
 let shellAnglesById = null;
 let shellOptimizeKey = '';
+
+const PATH_INDENT_BASE = 8;
+const PATH_INDENT_STEP = 14;
+const PATH_INDENT_DRAG_THRESHOLD = 8;
 
 const SHELL_RING_ORDER = ['intro', 'crvena', 'zelena', 'zuta', 'appendix'];
 const SHELL_RESHUFFLE_RINGS = ['crvena', 'zelena', 'zuta', 'appendix'];
@@ -871,6 +878,68 @@ function pathGraphNodeId(slotId) {
   return usesCircularSlots() ? slot.id : slot.entity;
 }
 
+function pathEditable() {
+  return pathMode === 'empty' || pathMode === 'custom';
+}
+
+function depthToPadding(depth) {
+  return depth > 0 ? PATH_INDENT_BASE + depth * PATH_INDENT_STEP : 0;
+}
+
+function paddingToDepth(px) {
+  if (!px || px < PATH_INDENT_BASE) return 0;
+  return Math.max(0, Math.round((px - PATH_INDENT_BASE) / PATH_INDENT_STEP));
+}
+
+function recomputeCustomParents() {
+  if (!pathEditable()) return;
+  const depths = [];
+  for (let i = 0; i < pathIds.length; i++) {
+    const id = pathIds[i];
+    let d = customPathMeta.get(id)?.depth ?? 0;
+    if (i === 0) {
+      d = 0;
+    } else {
+      d = Math.max(0, Math.min(d, depths[i - 1] + 1));
+    }
+    depths[i] = d;
+    let parent = null;
+    if (d > 0) {
+      for (let j = i - 1; j >= 0; j--) {
+        if (depths[j] === d - 1) {
+          parent = pathIds[j];
+          break;
+        }
+      }
+    }
+    customPathMeta.set(id, { depth: d, parent });
+  }
+  for (const key of [...customPathMeta.keys()]) {
+    if (!pathIds.includes(key)) customPathMeta.delete(key);
+  }
+}
+
+function syncCustomMetaFromPath() {
+  if (!pathEditable()) return;
+  for (const id of pathIds) {
+    if (!customPathMeta.has(id)) {
+      customPathMeta.set(id, { depth: 0, parent: null });
+    }
+  }
+  recomputeCustomParents();
+}
+
+function customPathUsesTreeHops() {
+  if (!pathEditable()) return false;
+  return pathIds.some(id => (customPathMeta.get(id)?.depth ?? 0) > 0);
+}
+
+function pathDepthForSlot(slotId) {
+  if (pathMode === 'vlainic') return vlainicPathMeta.get(slotId)?.depth ?? 0;
+  if (pathEditable()) return customPathMeta.get(slotId)?.depth ?? 0;
+  return 0;
+}
+
 function loadVlainicPathData(data) {
   vlainicPathMeta = new Map();
   if (data?.steps?.length) {
@@ -896,16 +965,23 @@ function loadVlainicPathData(data) {
 
 function rebuildPathSteps() {
   pathSteps = pathIds.map((slotId, i) => {
-    const meta = pathMode === 'vlainic' ? vlainicPathMeta.get(slotId) : null;
+    let parentSlotId = null;
+    if (pathMode === 'vlainic') {
+      parentSlotId = vlainicPathMeta.get(slotId)?.parent ?? null;
+    } else if (pathEditable()) {
+      parentSlotId = customPathMeta.get(slotId)?.parent ?? null;
+    }
     return {
       slotId,
       step: i + 1,
       nodeId: pathGraphNodeId(slotId),
-      parentSlotId: meta?.parent ?? null,
+      parentSlotId,
     };
   });
   pathHopKeys = new Set();
-  if (pathMode === 'vlainic' && vlainicPathMeta.size) {
+  const useParentHops =
+    (pathMode === 'vlainic' && vlainicPathMeta.size) || customPathUsesTreeHops();
+  if (useParentHops) {
     for (const ps of pathSteps) {
       if (!ps.parentSlotId) continue;
       const a = pathGraphNodeId(ps.parentSlotId);
@@ -976,7 +1052,7 @@ function pathItemHtml(slotId, { showStep, stepNum, depth = 0 }) {
   const step = showStep
     ? `<span class="path-step">${stepNum}</span>`
     : '';
-  const indentPx = depth > 0 ? 8 + depth * 14 : 0;
+  const indentPx = depthToPadding(depth);
   const indentAttr = indentPx ? ` style="padding-left:${indentPx}px"` : '';
   const mark = pathMode === 'vlainic' ? (vlainicPathMeta.get(slotId)?.mark || '') : '';
   const markHtml = mark
@@ -1034,15 +1110,23 @@ function applyPathMode(mode) {
   if (mode === 'empty') {
     pathIds = [];
     unusedIds = [...all];
+    customPathMeta = new Map();
   } else if (mode === 'vlainic') {
     const pathSet = new Set(
       vlainicPathSlots.filter(id => circularSlotIds.has(id))
     );
     pathIds = vlainicPathSlots.filter(id => pathSet.has(id));
     unusedIds = sortBySlotOrder(all.filter(id => !pathSet.has(id)));
-  } else {
+  } else if (mode === 'book') {
     pathIds = [...all];
     unusedIds = [];
+  } else if (mode === 'custom') {
+    pathIds = [...all];
+    unusedIds = [];
+    customPathMeta = new Map();
+    for (const id of pathIds) {
+      customPathMeta.set(id, { depth: 0, parent: null });
+    }
   }
   document.getElementById('pathMode').value = mode;
   renderPathLists();
@@ -1050,12 +1134,11 @@ function applyPathMode(mode) {
 
 function renderPathLists() {
   unusedIds = sortBySlotOrder(unusedIds);
+  syncCustomMetaFromPath();
   const pathList = document.getElementById('pathList');
   const unusedList = document.getElementById('unusedList');
   pathList.innerHTML = pathIds.map((id, i) => {
-    const depth = pathMode === 'vlainic'
-      ? (vlainicPathMeta.get(id)?.depth ?? 0)
-      : 0;
+    const depth = pathDepthForSlot(id);
     return pathItemHtml(id, { showStep: true, stepNum: i + 1, depth });
   }).join('');
   unusedList.innerHTML = unusedIds.map(id =>
@@ -1083,14 +1166,87 @@ function initPathPanel() {
   });
 
   const onListClick = e => {
+    if (suppressPathListClick) {
+      suppressPathListClick = false;
+      return;
+    }
     if (e.target.closest('.path-handle')) return;
     const li = e.target.closest('.path-item');
     if (!li || !Graph) return;
     const node = graphNodeById(pathGraphNodeId(li.dataset.id));
     if (node) selectNode(node);
   };
-  document.getElementById('pathList').addEventListener('click', onListClick);
+  const pathListEl = document.getElementById('pathList');
+  pathListEl.addEventListener('click', onListClick);
   document.getElementById('unusedList').addEventListener('click', onListClick);
+  pathListEl.addEventListener('pointerdown', onPathIndentPointerDown);
+  window.addEventListener('pointermove', onPathIndentPointerMove);
+  window.addEventListener('pointerup', onPathIndentPointerUp);
+  window.addEventListener('pointercancel', onPathIndentPointerUp);
+}
+
+function maxIndentDepthForIndex(index) {
+  if (index <= 0) return 0;
+  return (customPathMeta.get(pathIds[index - 1])?.depth ?? 0) + 1;
+}
+
+function onPathIndentPointerDown(e) {
+  if (!pathEditable()) return;
+  if (e.target.closest('.path-handle')) return;
+  const pathListEl = document.getElementById('pathList');
+  const li = e.target.closest('.path-item');
+  if (!li || !pathListEl.contains(li)) return;
+  const slotId = li.dataset.id;
+  const idx = pathIds.indexOf(slotId);
+  if (idx < 0) return;
+  indentDrag = {
+    slotId,
+    index: idx,
+    startX: e.clientX,
+    startY: e.clientY,
+    startDepth: customPathMeta.get(slotId)?.depth ?? 0,
+    li,
+    active: false,
+    pointerId: e.pointerId,
+  };
+}
+
+function onPathIndentPointerMove(e) {
+  if (!indentDrag || e.pointerId !== indentDrag.pointerId) return;
+  const dx = e.clientX - indentDrag.startX;
+  const dy = e.clientY - indentDrag.startY;
+  if (!indentDrag.active) {
+    if (Math.hypot(dx, dy) < PATH_INDENT_DRAG_THRESHOLD) return;
+    if (Math.abs(dx) <= Math.abs(dy)) return;
+    indentDrag.active = true;
+    if (pathSortablePath) pathSortablePath.option('disabled', true);
+    indentDrag.li.setPointerCapture(e.pointerId);
+  }
+  const deltaSteps = Math.round(dx / PATH_INDENT_STEP);
+  let preview = Math.max(0, indentDrag.startDepth + deltaSteps);
+  preview = Math.min(preview, maxIndentDepthForIndex(indentDrag.index));
+  indentDrag.li.style.paddingLeft = `${depthToPadding(preview)}px`;
+}
+
+function onPathIndentPointerUp(e) {
+  if (!indentDrag || e.pointerId !== indentDrag.pointerId) return;
+  const drag = indentDrag;
+  indentDrag = null;
+  if (pathSortablePath) pathSortablePath.option('disabled', false);
+  if (!drag.active) return;
+  try {
+    drag.li.releasePointerCapture(e.pointerId);
+  } catch (_) { /* noop */ }
+  const px = parseInt(drag.li.style.paddingLeft, 10) || 0;
+  let depth = paddingToDepth(px);
+  depth = Math.min(depth, maxIndentDepthForIndex(drag.index));
+  if (drag.index === 0) depth = 0;
+  customPathMeta.set(drag.slotId, {
+    ...customPathMeta.get(drag.slotId),
+    depth,
+  });
+  suppressPathListClick = true;
+  renderPathLists();
 }
 
 function shellCacheKey() {
