@@ -113,6 +113,7 @@ const COL = {
 };
 
 const LINK = 'rgba(128, 128, 128, 0.5)';
+const LINK_SELECTED = '#ffffff';
 
 const KIND_LABEL = {
   crvena: 'Crvena',
@@ -365,7 +366,11 @@ function bookListLabel(books) {
   return books.map(b => BOOK_LABEL[b] || b).join(', ');
 }
 
-function edgeColor() {
+function linkColor(l) {
+  if (!selectedId) return LINK;
+  const s = endId(l.source);
+  const t = endId(l.target);
+  if (s === selectedId || t === selectedId) return LINK_SELECTED;
   return LINK;
 }
 
@@ -1038,6 +1043,7 @@ function selectNode(node) {
   } else {
     document.getElementById('sel').textContent = '';
   }
+  refreshDraw();
 }
 
 function frameGraph() {
@@ -1139,19 +1145,13 @@ function initGraph() {
     .nodeVal(n => nodeRadius(n))
     .nodeCanvasObject((n, ctx, gs) => drawNode(n, ctx, gs))
     .nodeCanvasObjectMode(() => 'replace')
-    .linkColor(edgeColor)
+    .linkColor(linkColor)
     .linkWidth(0.35)
     .linkDirectionalArrowLength(2.5)
     .linkDirectionalArrowRelPos(0.92)
     .linkCurvature(linkCurvature)
-    .onNodeClick(n => {
-      selectNode(n);
-      refreshDraw();
-    })
-    .onBackgroundClick(() => {
-      selectNode(null);
-      refreshDraw();
-    })
+    .onNodeClick(n => selectNode(n))
+    .onBackgroundClick(() => selectNode(null))
     .onNodeHover(n => {
       host.style.cursor = n ? 'pointer' : null;
       const next = n?.id ?? null;
@@ -1205,10 +1205,7 @@ async function main() {
       applyCurrentLayout();
     });
     document.getElementById('reheat').addEventListener('click', () => applyCurrentLayout());
-    document.getElementById('clear').addEventListener('click', () => {
-      selectNode(null);
-      refreshDraw();
-    });
+    document.getElementById('clear').addEventListener('click', () => selectNode(null));
   } catch (err) {
     loadEl.className = 'err';
     loadEl.textContent = 'Greška (python3 -m http.server iz korena repoa).';
