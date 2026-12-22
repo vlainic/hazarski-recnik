@@ -22,7 +22,7 @@ This machine has **`python3`**, not `python`. Serve from **repo root**:
 python3 -m http.server
 ```
 
-Open `http://localhost:8000/index3D.html` (or `index2Dr.html` / `index2Da.html`). **`file://` breaks `fetch()`** for JSON.
+Open `http://localhost:8000/index3D.html` (or `index2Dr.html` / `index2Da.html`; add `?lang=sr` for Serbian Latin). **`file://` breaks `fetch()`** for JSON.
 
 A process on port **8765** has served `docs/` as cwd; then `/index2Da.html` is 404. Confirm `cwd` or use another port from root.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dictionary of the Khazars — 2D network</title>
+<title>Dictionary of the Khazars — 2D flexible</title>
 <style>
   :root {
     --bg: #1a1b22;
@@ -55,7 +55,7 @@
     <a href="index2Dr.html?lang=sr" data-lang="sr">Srpski</a>
   </p>
   <h1 id="title">Dictionary of the Khazars</h1>
-  <p id="mode">Whole book · 2D</p>
+  <p id="mode">Whole book · 2D flexible</p>
   <p id="load">Loading…</p>
   <div class="legend" id="legend" hidden></div>
   <label class="row" for="layout" id="layoutLabel">Layout</label>
@@ -73,7 +73,7 @@
   <div id="stat"></div>
   <div id="sel"></div>
   <p id="hint" hidden>Click a node to highlight neighbors. Empty space clears.</p>
-  <p><a class="switch" id="navAltair" href="index2Da.html">Altair 2D →</a> · <a class="switch" id="nav3d" href="index3D.html">3D →</a></p>
+  <p><a class="switch" id="navAltair" href="index2Da.html">2D fixed →</a> · <a class="switch" id="nav3d" href="index3D.html">3D flexible →</a></p>
 </div>
 <div id="g"></div>
 
@@ -95,9 +95,9 @@ const COL = {
 const I18N = {
   en: {
     htmlLang: 'en',
-    docTitle: 'Dictionary of the Khazars — 2D network',
+    docTitle: 'Dictionary of the Khazars — 2D flexible',
     heading: 'Dictionary of the Khazars',
-    mode: 'Whole book · 2D',
+    mode: 'Whole book · 2D flexible',
     loading: 'Loading…',
     layout: 'Layout',
     layouts: { organic: 'Organic', books: 'By books', radial: 'Radial' },
@@ -105,6 +105,8 @@ const I18N = {
     again: 'Again',
     clear: 'Clear selection',
     hint: 'Click a node to highlight neighbors. Empty space clears.',
+    navAltair: '2D fixed →',
+    nav3d: '3D flexible →',
     legend: {
       crvena: 'Red book', zelena: 'Green book', zuta: 'Yellow book',
       allThree: 'In all three books', dual: 'In two books',
@@ -121,9 +123,9 @@ const I18N = {
   },
   sr: {
     htmlLang: 'sr',
-    docTitle: 'Hazarski rečnik — 2D mreža',
+    docTitle: 'Hazarski rečnik — 2D fleksibilno',
     heading: 'Hazarski rečnik',
-    mode: 'Cela knjiga · 2D',
+    mode: 'Cela knjiga · 2D fleksibilno',
     loading: 'Učitavanje…',
     layout: 'Raspored',
     layouts: { organic: 'Organski', books: 'Po knjigama', radial: 'Radijalno' },
@@ -131,6 +133,8 @@ const I18N = {
     again: 'Ponovo',
     clear: 'Poništi izbor',
     hint: 'Klik na čvor: istakni susede. Prazno polje: poništi.',
+    navAltair: '2D fiksno →',
+    nav3d: '3D fleksibilno →',
     legend: {
       crvena: 'Crvena knjiga', zelena: 'Zelena knjiga', zuta: 'Žuta knjiga',
       allThree: 'U sve tri knjige', dual: 'U dve knjige',
@@ -517,8 +521,12 @@ function applyChrome() {
   document.getElementById('reheat').textContent = T.again;
   document.getElementById('clear').textContent = T.clear;
   document.getElementById('hint').textContent = T.hint;
-  document.getElementById('navAltair').href = pageHref('index2Da.html');
-  document.getElementById('nav3d').href = pageHref('index3D.html');
+  const navAltair = document.getElementById('navAltair');
+  navAltair.href = pageHref('index2Da.html');
+  navAltair.textContent = T.navAltair;
+  const nav3d = document.getElementById('nav3d');
+  nav3d.href = pageHref('index3D.html');
+  nav3d.textContent = T.nav3d;
   for (const a of document.querySelectorAll('#lang a')) {
     if (a.dataset.lang === LANG) a.setAttribute('aria-current', 'page');
   }

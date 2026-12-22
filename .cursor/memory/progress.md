@@ -8,6 +8,8 @@
 - [x] **Full-book 3D viewer** → `index3D.html`.
 - [x] **2D ReGraph-style viewer** → `index2Dr.html` (dark force-graph, neighbor ghost).
 - [x] **2D Altair-style viewer** → `index2Da.html`: dark UI; six layouts; tooltips; gray thin arrows; mutual-link curvature; degree-sized nodes; reading-order chain edges; **circular multi-slot** tri/dual nodes; short uvod/prilog titles; ReGraph page untouched.
+- [x] **English default + Serbian Latin** (`?lang=sr`) on `index2Da.html`, `index2Dr.html`, `index3D.html`; language kept on cross-links.
+- [x] Altair: Ljuske min-angle slider (5–20°); refresh icon only where useful; selected-node links white at 2× width.
 - [x] Cursor memory / rules / skills (incl. **agent-approach**, dark Altair in `viewer-ui`).
 
 ## Not done

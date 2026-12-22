@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dictionary of the Khazars — network (Altair)</title>
+<title>Dictionary of the Khazars — 2D fixed</title>
 <style>
   :root {
     --bg: #1a1b22;
@@ -84,7 +84,7 @@
     <a href="index2Da.html?lang=sr" data-lang="sr">Srpski</a>
   </p>
   <h1 id="title">Dictionary of the Khazars</h1>
-  <p id="mode">Whole book · 2D · Altair network</p>
+  <p id="mode">Whole book · 2D fixed</p>
   <p id="load">Loading…</p>
   <div class="legend" id="legend" hidden></div>
   <label class="row" for="layout" id="layoutLabel">Layout</label>
@@ -115,8 +115,8 @@
   <div id="sel"></div>
   <p id="hint">Arrow = from → to. Two arcs if the link goes both ways. Node names on hover only.</p>
   <nav class="nav">
-    <a href="index2Dr.html" id="navRegraph">ReGraph 2D →</a>
-    <a href="index3D.html" id="nav3d">3D view →</a>
+    <a href="index2Dr.html" id="navRegraph">2D flexible →</a>
+    <a href="index3D.html" id="nav3d">3D flexible →</a>
   </nav>
 </div>
 <div id="g"></div>
@@ -149,9 +149,9 @@ const LINK_SELECTED = '#ffffff';
 const I18N = {
   en: {
     htmlLang: 'en',
-    docTitle: 'Dictionary of the Khazars — network (Altair)',
+    docTitle: 'Dictionary of the Khazars — 2D fixed',
     heading: 'Dictionary of the Khazars',
-    mode: 'Whole book · 2D · Altair network',
+    mode: 'Whole book · 2D fixed',
     loading: 'Loading…',
     layout: 'Layout',
     layouts: {
@@ -166,7 +166,8 @@ const I18N = {
     refresh: 'Refresh',
     minAngle: 'Min. angle',
     hint: 'Arrow = from → to. Two arcs if the link goes both ways. Node names on hover only.',
-    nav3d: '3D view →',
+    navRegraph: '2D flexible →',
+    nav3d: '3D flexible →',
     legend: {
       crvena: 'Red book',
       zelena: 'Green book',
@@ -203,9 +204,9 @@ const I18N = {
   },
   sr: {
     htmlLang: 'sr',
-    docTitle: 'Hazarski rečnik — mreža (Altair)',
+    docTitle: 'Hazarski rečnik — 2D fiksno',
     heading: 'Hazarski rečnik',
-    mode: 'Cela knjiga · 2D · Altair mreža',
+    mode: 'Cela knjiga · 2D fiksno',
     loading: 'Učitavanje…',
     layout: 'Raspored',
     layouts: {
@@ -220,7 +221,8 @@ const I18N = {
     refresh: 'Ponovo',
     minAngle: 'Min. ugao',
     hint: 'Strelica = od → do. Dva luka ako veza ide u oba smera. Naziv čvorova samo pri prelasku mišem.',
-    nav3d: '3D prikaz →',
+    navRegraph: '2D fleksibilno →',
+    nav3d: '3D fleksibilno →',
     legend: {
       crvena: 'Crvena knjiga',
       zelena: 'Zelena knjiga',
@@ -1409,6 +1411,7 @@ function applyChrome() {
   reheat.title = T.refresh;
   document.getElementById('minAngleLabel').textContent = T.minAngle;
   document.getElementById('hint').textContent = T.hint;
+  document.getElementById('navRegraph').textContent = T.navRegraph;
   document.getElementById('nav3d').textContent = T.nav3d;
   const q = LANG === 'sr' ? '?lang=sr' : '';
   document.getElementById('navRegraph').href = `index2Dr.html${q}`;
