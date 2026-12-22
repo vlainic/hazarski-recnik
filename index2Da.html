@@ -493,12 +493,17 @@ function bookListLabel(books) {
   return books.map(b => BOOK_LABEL[b] || b).join(', ');
 }
 
+function linkTouchesSelected(l) {
+  if (!selectedId) return false;
+  return endId(l.source) === selectedId || endId(l.target) === selectedId;
+}
+
 function linkColor(l) {
-  if (!selectedId) return LINK;
-  const s = endId(l.source);
-  const t = endId(l.target);
-  if (s === selectedId || t === selectedId) return LINK_SELECTED;
-  return LINK;
+  return linkTouchesSelected(l) ? LINK_SELECTED : LINK;
+}
+
+function linkWidth(l) {
+  return linkTouchesSelected(l) ? 0.7 : 0.35;
 }
 
 function linkNodeEnds(l) {
@@ -1344,7 +1349,7 @@ function initGraph() {
     .nodeCanvasObject((n, ctx, gs) => drawNode(n, ctx, gs))
     .nodeCanvasObjectMode(() => 'replace')
     .linkColor(linkColor)
-    .linkWidth(0.35)
+    .linkWidth(linkWidth)
     .linkDirectionalArrowLength(linkDirectionalArrowLengthFor)
     .linkDirectionalArrowRelPos(0.88)
     .linkCurvature(linkCurvature)
