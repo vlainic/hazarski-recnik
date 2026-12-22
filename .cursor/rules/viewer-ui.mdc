@@ -19,7 +19,7 @@ Do not copy ReGraph's ghost fade onto Altair. Do not restyle `index2Dr.html` whe
 ## Visual language
 
 - Crvena / Zelena / Žuta book colors; shared entries neutral; annexes muted gray; Mokadasa is one dual-book node.
-- Serbian labels for books and primary controls. Readable type, not 13px-only chrome.
+- English UI by default; Serbian Latin via `?lang=sr`. One language per view, no mixed brackets. Readable type, not 13px-only chrome.
 - Cross-book links distinct from within-book references.
 - The panel states which chart is active. Loading and fetch-error states stay visible.
 

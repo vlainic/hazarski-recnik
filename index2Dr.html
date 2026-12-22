@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="sr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hazarski rečnik — 2D mreža</title>
+<title>Dictionary of the Khazars — 2D network</title>
 <style>
   :root {
     --bg: #1a1b22;
@@ -43,30 +43,37 @@
   .btn-row { display: flex; gap: 6px; margin-top: 6px; }
   .btn-row button { flex: 1; margin-top: 0; }
   a.switch { color: #9ab4ff; font-size: 13px; }
+  .lang { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+  .lang a { color: #9ab4ff; text-decoration: none; margin-right: 8px; }
+  .lang a[aria-current="page"] { color: var(--text); pointer-events: none; }
 </style>
 </head>
 <body>
 <div id="ui">
-  <h1>Hazarski rečnik</h1>
-  <p id="mode">Cela knjiga · 2D</p>
-  <p id="load">Učitavanje…</p>
+  <p class="lang" id="lang">
+    <a href="index2Dr.html" data-lang="en">English</a>
+    <a href="index2Dr.html?lang=sr" data-lang="sr">Srpski</a>
+  </p>
+  <h1 id="title">Dictionary of the Khazars</h1>
+  <p id="mode">Whole book · 2D</p>
+  <p id="load">Loading…</p>
   <div class="legend" id="legend" hidden></div>
-  <label class="row" for="layout">Raspored</label>
+  <label class="row" for="layout" id="layoutLabel">Layout</label>
   <select id="layout" disabled>
-    <option value="organic" selected>Organski</option>
-    <option value="books">Po knjigama</option>
-    <option value="radial">Radijalno (oko izbora)</option>
+    <option value="organic" selected>Organic</option>
+    <option value="books">By books</option>
+    <option value="radial">Radial</option>
   </select>
-  <label class="row" for="space">Razmak</label>
+  <label class="row" for="space" id="spaceLabel">Spacing</label>
   <input type="range" id="space" min="40" max="140" value="80" disabled>
   <div class="btn-row">
-    <button type="button" id="reheat" disabled>Ponovo</button>
-    <button type="button" id="clear" disabled>Poništi izbor</button>
+    <button type="button" id="reheat" disabled>Again</button>
+    <button type="button" id="clear" disabled>Clear selection</button>
   </div>
   <div id="stat"></div>
   <div id="sel"></div>
-  <p id="hint" hidden>Klik na čvor: istakni susede. Prazno polje: poništi.</p>
-  <p><a class="switch" href="index2Da.html">Altair 2D →</a> · <a class="switch" href="index3D.html">3D →</a></p>
+  <p id="hint" hidden>Click a node to highlight neighbors. Empty space clears.</p>
+  <p><a class="switch" id="navAltair" href="index2Da.html">Altair 2D →</a> · <a class="switch" id="nav3d" href="index3D.html">3D →</a></p>
 </div>
 <div id="g"></div>
 
@@ -85,22 +92,69 @@ const COL = {
   appendix: '#8b93a0',
 };
 
-const KIND_LABEL = {
-  crvena: 'Crvena',
-  zelena: 'Zelena',
-  zuta: 'Žuta',
-  allThree: 'Tri knjige',
-  dual: 'Dve knjige',
-  intro: 'Uvod',
-  appendix: 'Prilog',
+const I18N = {
+  en: {
+    htmlLang: 'en',
+    docTitle: 'Dictionary of the Khazars — 2D network',
+    heading: 'Dictionary of the Khazars',
+    mode: 'Whole book · 2D',
+    loading: 'Loading…',
+    layout: 'Layout',
+    layouts: { organic: 'Organic', books: 'By books', radial: 'Radial' },
+    spacing: 'Spacing',
+    again: 'Again',
+    clear: 'Clear selection',
+    hint: 'Click a node to highlight neighbors. Empty space clears.',
+    legend: {
+      crvena: 'Red book', zelena: 'Green book', zuta: 'Yellow book',
+      allThree: 'In all three books', dual: 'In two books',
+      intro: 'Introduction', appendix: 'Appendices',
+    },
+    kind: {
+      crvena: 'Red', zelena: 'Green', zuta: 'Yellow',
+      allThree: 'Three books', dual: 'Two books', intro: 'Introduction', appendix: 'Appendix',
+    },
+    book: { crvena: 'Red book', zelena: 'Green book', zuta: 'Yellow book', intro: 'Introduction' },
+    entries: 'entries',
+    links: 'links',
+    loadError: 'Error (run python3 -m http.server from the repo root).',
+  },
+  sr: {
+    htmlLang: 'sr',
+    docTitle: 'Hazarski rečnik — 2D mreža',
+    heading: 'Hazarski rečnik',
+    mode: 'Cela knjiga · 2D',
+    loading: 'Učitavanje…',
+    layout: 'Raspored',
+    layouts: { organic: 'Organski', books: 'Po knjigama', radial: 'Radijalno' },
+    spacing: 'Razmak',
+    again: 'Ponovo',
+    clear: 'Poništi izbor',
+    hint: 'Klik na čvor: istakni susede. Prazno polje: poništi.',
+    legend: {
+      crvena: 'Crvena knjiga', zelena: 'Zelena knjiga', zuta: 'Žuta knjiga',
+      allThree: 'U sve tri knjige', dual: 'U dve knjige',
+      intro: 'Uvod', appendix: 'Prilozi',
+    },
+    kind: {
+      crvena: 'Crvena', zelena: 'Zelena', zuta: 'Žuta',
+      allThree: 'Tri knjige', dual: 'Dve knjige', intro: 'Uvod', appendix: 'Prilog',
+    },
+    book: { crvena: 'Crvena knjiga', zelena: 'Zelena knjiga', zuta: 'Žuta knjiga', intro: 'Uvod' },
+    entries: 'odrednica',
+    links: 'veza',
+    loadError: 'Greška (python3 -m http.server iz korena repoa).',
+  },
 };
 
-const BOOK_LABEL = {
-  crvena: 'Crvena knjiga',
-  zelena: 'Zelena knjiga',
-  zuta: 'Žuta knjiga',
-  intro: 'Uvod',
-};
+const LANG = new URLSearchParams(location.search).get('lang') === 'sr' ? 'sr' : 'en';
+const T = I18N[LANG];
+const KIND_LABEL = T.kind;
+const BOOK_LABEL = T.book;
+
+function pageHref(file) {
+  return LANG === 'sr' ? `${file}?lang=sr` : file;
+}
 
 const APPENDIX_KEYS = new Set(['appendix_I', 'appendix_II', 'zavrsna_napomena']);
 const DUAL_ENTITY = 'mokadasa-al-safer';
@@ -131,8 +185,10 @@ function buildMeta(structure) {
     books.prethodne_napomene = new Set(['intro']);
   }
   const bm = structure.back_matter || {};
-  if (bm.appendix_I) titles.appendix_I = bm.appendix_I.title.replace(/^Appendix I —\s*/, 'Prilog I — ');
-  if (bm.appendix_II) titles.appendix_II = bm.appendix_II.title.replace(/^Appendix II —\s*/, 'Prilog II — ');
+  if (LANG === 'sr') {
+    if (bm.appendix_I) titles.appendix_I = bm.appendix_I.title.replace(/^Appendix I —\s*/, 'Prilog I — ');
+    if (bm.appendix_II) titles.appendix_II = bm.appendix_II.title.replace(/^Appendix II —\s*/, 'Prilog II — ');
+  }
   if (bm.zavrsna_napomena) titles.zavrsna_napomena = bm.zavrsna_napomena.title;
   for (const k of APPENDIX_KEYS) {
     if (!books[k]) books[k] = new Set(['appendix']);
@@ -374,13 +430,13 @@ function onLayoutChange() {
 
 function setupLegend() {
   document.getElementById('legend').innerHTML = `
-    <div><span class="dot" style="background:${COL.crvena}"></span>Crvena knjiga</div>
-    <div><span class="dot" style="background:${COL.zelena}"></span>Zelena knjiga</div>
-    <div><span class="dot" style="background:${COL.zuta}"></span>Žuta knjiga</div>
-    <div><span class="dot" style="background:${COL.allThree}"></span>U sve tri knjige</div>
-    <div><span class="dots-pair"><span style="background:${COL.dualL}"></span><span style="background:${COL.dualR}"></span></span>U dve knjige</div>
-    <div><span class="dot" style="background:${COL.intro}"></span>Uvod</div>
-    <div><span class="dot" style="background:${COL.appendix}"></span>Prilozi</div>
+    <div><span class="dot" style="background:${COL.crvena}"></span>${T.legend.crvena}</div>
+    <div><span class="dot" style="background:${COL.zelena}"></span>${T.legend.zelena}</div>
+    <div><span class="dot" style="background:${COL.zuta}"></span>${T.legend.zuta}</div>
+    <div><span class="dot" style="background:${COL.allThree}"></span>${T.legend.allThree}</div>
+    <div><span class="dots-pair"><span style="background:${COL.dualL}"></span><span style="background:${COL.dualR}"></span></span>${T.legend.dual}</div>
+    <div><span class="dot" style="background:${COL.intro}"></span>${T.legend.intro}</div>
+    <div><span class="dot" style="background:${COL.appendix}"></span>${T.legend.appendix}</div>
   `;
   document.getElementById('legend').hidden = false;
   document.getElementById('hint').hidden = false;
@@ -447,7 +503,29 @@ function initGraph() {
   reheat();
 }
 
+function applyChrome() {
+  document.documentElement.lang = T.htmlLang;
+  document.title = T.docTitle;
+  document.getElementById('title').textContent = T.heading;
+  document.getElementById('mode').textContent = T.mode;
+  document.getElementById('load').textContent = T.loading;
+  document.getElementById('layoutLabel').textContent = T.layout;
+  for (const opt of document.getElementById('layout').options) {
+    opt.textContent = T.layouts[opt.value] || opt.value;
+  }
+  document.getElementById('spaceLabel').textContent = T.spacing;
+  document.getElementById('reheat').textContent = T.again;
+  document.getElementById('clear').textContent = T.clear;
+  document.getElementById('hint').textContent = T.hint;
+  document.getElementById('navAltair').href = pageHref('index2Da.html');
+  document.getElementById('nav3d').href = pageHref('index3D.html');
+  for (const a of document.querySelectorAll('#lang a')) {
+    if (a.dataset.lang === LANG) a.setAttribute('aria-current', 'page');
+  }
+}
+
 async function main() {
+  applyChrome();
   const loadEl = document.getElementById('load');
   try {
     const [structure, links] = await Promise.all([
@@ -458,7 +536,7 @@ async function main() {
     loadEl.remove();
     setupLegend();
     document.getElementById('stat').textContent =
-      `${graphData.nodes.length} odrednica · ${graphData.links.length} veza`;
+      `${graphData.nodes.length} ${T.entries} · ${graphData.links.length} ${T.links}`;
     ['layout', 'space', 'reheat', 'clear'].forEach(id =>
       document.getElementById(id).disabled = false
     );
@@ -480,7 +558,7 @@ async function main() {
     document.getElementById('clear').addEventListener('click', () => setFocus(null));
   } catch (err) {
     loadEl.className = 'err';
-    loadEl.textContent = 'Greška (python -m http.server iz korena repoa).';
+    loadEl.textContent = T.loadError;
     console.error(err);
   }
 }

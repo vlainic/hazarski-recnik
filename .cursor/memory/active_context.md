@@ -4,9 +4,9 @@
 
 ## Current state
 
-- **3D:** [`index3D.html`](../../index3D.html) — Galaksija (default), Sila, Po knjigama; particles; ESM `3d-force-graph` + `three@0.181.0`.
-- **2D ReGraph:** [`index2Dr.html`](../../index2Dr.html) — dark `force-graph`, neighbor ghost on click, Organski / Po knjigama / Radijalno.
-- **2D Altair:** [`index2Da.html`](../../index2Da.html) — dark canvas (`#1a1b22`), **`nodeLabel` tooltips** (no canvas labels), selection/hover ring; **gray links** `rgba(128,128,128,0.5)`, width ~0.35, arrows ~2.5; **no** `.linkOpacity()` (invalid on 2D `force-graph`). Layouts: Krug, Ljuske, Sila, Opruga, Spektralni, Kamada–Kawai; pinned nodes, forces nulled; `zoomToFit` on layout change.
+- **3D:** [`index3D.html`](../../index3D.html) — English default (`?lang=sr` for Serbian Latin). Galaxy / Force / By books; particles; ESM `3d-force-graph` + `three@0.181.0`.
+- **2D ReGraph:** [`index2Dr.html`](../../index2Dr.html) — English default (`?lang=sr`). Dark `force-graph`, neighbor ghost on click, Organic / By books / Radial. Cross-links keep `lang`.
+- **2D Altair:** [`index2Da.html`](../../index2Da.html) — English default; Serbian Latin via `?lang=sr`. Dark canvas (`#1a1b22`), **`nodeLabel` tooltips** (no canvas labels), selection/hover ring; **gray links** `rgba(128,128,128,0.5)`, width ~0.35, arrows ~2.5; **no** `.linkOpacity()` (invalid on 2D `force-graph`). Layouts: Circle / Shells / Force / Spring / Spectral / Kamada–Kawai (one language, no mixed brackets); pinned nodes, forces nulled; `zoomToFit` on layout change.
 - **Krug i Ljuske:** one **slot per structure index** (`entity@book`); tri-knjige → 3 nodes; dve knjige → 2 nodes; section-mapped links + reading-order chain. **Ljuske:** angles cached (key includes **Min. ugao** 5–20°, default 15); pass 1 + pass 2 slide; Razmak scales radii. **Ponovo** = refresh icon on Razmak row (Sila, Opruga only); hidden on Krug, Ljuske, Spektralni, Kamada–Kawai; clear selection = click background.
 - **Other layouts:** one merged node per slug (as before). **Sila / Opruga:** same node weights on links — Sila multiplies d3 link strength; Opruga multiplies attraction `(d²/k) × weight(a)×weight(b)` (intro 0.5, one book 1, dual 2, allThree 3).
 - Graph build adds **reading-order** edges along deduped `bookOrder`; stat link count is above raw mention count.
