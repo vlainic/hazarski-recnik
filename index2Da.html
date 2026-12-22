@@ -642,6 +642,19 @@ function layoutShell(scale) {
   return pos;
 }
 
+function nodeForceWeight(n) {
+  if (!n) return 1;
+  if (n.kind === 'intro' || n.kind === 'appendix') return 0.5;
+  if (n.kind === 'allThree') return 3;
+  if (n.kind === 'dual') return 2;
+  return 1;
+}
+
+function linkForceMultiplier(sourceId, targetId) {
+  return nodeForceWeight(canonicalNode.get(sourceId))
+    * nodeForceWeight(canonicalNode.get(targetId));
+}
+
 function layoutForce(scale) {
   const nodes = graphData.nodes.map(n => ({
     id: n.id,
@@ -657,7 +670,9 @@ function layoutForce(scale) {
     }))
     .filter(l => l.source && l.target);
   const sim = forceSimulation(nodes)
-    .force('link', forceLink(links).distance(scale * 0.9).strength(0.35))
+    .force('link', forceLink(links)
+      .distance(scale * 0.9)
+      .strength(l => 0.35 * linkForceMultiplier(l.source.id, l.target.id)))
     .force('charge', forceManyBody().strength(-scale * 2.2))
     .force('center', forceCenter(0, 0))
     .force('x', forceX(0).strength(0.06))
