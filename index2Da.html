@@ -99,11 +99,12 @@
   #pathPanelBody { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   #pathMode { margin-top: 4px; }
   .path-list-block {
-    flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 6px;
+    flex: 1 1 0; display: flex; flex-direction: column;
+    min-height: 96px; margin-top: 6px; overflow: hidden;
   }
   .path-list-block label.row { margin: 0 0 4px; flex-shrink: 0; }
   .path-items {
-    list-style: none; margin: 0; padding: 0; flex: 1; min-height: 48px;
+    list-style: none; margin: 0; padding: 0; flex: 1 1 0; min-height: 0;
     overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;
     background: rgba(0, 0, 0, 0.12);
   }
@@ -188,11 +189,11 @@
       <option value="vlainic">Vlainic path</option>
       <option value="custom">Custom</option>
     </select>
-    <div class="path-list-block">
+    <div class="path-list-block" id="pathListBlock">
       <label class="row" id="pathSectionLabel">Path</label>
       <ul id="pathList" class="path-items"></ul>
     </div>
-    <div class="path-list-block">
+    <div class="path-list-block" id="unusedListBlock">
       <label class="row" id="unusedSectionLabel">Unused</label>
       <ul id="unusedList" class="path-items"></ul>
     </div>
@@ -1138,9 +1139,20 @@ function applyPathMode(mode) {
   renderPathLists();
 }
 
+function syncPathListSplit() {
+  const pathBlock = document.getElementById('pathListBlock');
+  const unusedBlock = document.getElementById('unusedListBlock');
+  if (!pathBlock || !unusedBlock) return;
+  const pathGrow = pathIds.length + 1;
+  const unusedGrow = unusedIds.length + 1;
+  pathBlock.style.flex = `${pathGrow} 1 0`;
+  unusedBlock.style.flex = `${unusedGrow} 1 0`;
+}
+
 function renderPathLists() {
   unusedIds = sortBySlotOrder(unusedIds);
   syncCustomMetaFromPath();
+  syncPathListSplit();
   const pathList = document.getElementById('pathList');
   const unusedList = document.getElementById('unusedList');
   pathList.innerHTML = pathIds.map((id, i) => {
