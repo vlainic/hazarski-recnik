@@ -55,7 +55,8 @@
   #reheat svg { width: 18px; height: 18px; display: block; }
   #ui.circular-layout #reheat,
   #ui.shell-layout #reheat,
-  #ui.spectral-layout #reheat { display: none; }
+  #ui.spectral-layout #reheat,
+  #ui.kamada-layout #reheat { display: none; }
   #shell-angle-controls { display: none; }
   #ui.shell-layout #shell-angle-controls { display: block; }
   .nav { margin-top: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
@@ -1277,6 +1278,7 @@ function syncLayoutControls() {
   ui.classList.toggle('circular-layout', layout === 'circular');
   ui.classList.toggle('shell-layout', layout === 'shell');
   ui.classList.toggle('spectral-layout', layout === 'spectral');
+  ui.classList.toggle('kamada-layout', layout === 'kamada');
 }
 
 function onLayoutChange() {
