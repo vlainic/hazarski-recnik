@@ -10,6 +10,7 @@
 |------|---------|
 | [`index3D.html`](../../index3D.html) | `3d-force-graph@1.80.3?deps=three@0.181.0` |
 | [`index2Dr.html`](../../index2Dr.html), [`index2Da.html`](../../index2Da.html) | `force-graph@1.49.0` + `d3-force@3` (`forceCollide`) |
+| `index2Da.html` path panel | `sortablejs@1.15.6` (esm.sh) |
 | [`docs/index.html`](../../docs/index.html) | UMD `3d-force-graph` CDN, `graph.json` only |
 
 There is **no** root `index.html`. Open a named page.
@@ -35,9 +36,19 @@ After HTML / viewer changes: no automatic browser preview (`.cursor/rules/no-aut
 | `structure.json` | Entry titles, order, PDF page ranges; intro; three books; appendices; `same_entity_in_several_books` |
 | `links.json` | Full-book map: `{ section: { slug: [targetSlugs] } }` |
 | `graph.json` | Author notes graph: `{ nodes, links }` (notes proto only) |
-| `my-path.md` | Source notes for personal path |
-| `parse_hazrec.py` | Parser: notes → `graph.json` |
+| `my-path.md` | Source notes for `graph.json` (via `parse_hazrec.py`). Not the Vlainic path source. |
+| `my-path-mermaid.md` | **Vlainic path source** (`## Tree N` blocks, `-->` chains, `&` forks, `[..]` marks) |
+| `parse_hazrec.py` | Parser: `my-path.md` → `graph.json` |
+| `parse_vlainic_path.py` | Parser: `my-path-mermaid.md` → `vlainic-path.json` |
+| `vlainic-path.json` | Viewer preset: `{ steps: [{ id, depth, parent, mark? }], slotIds }` |
 | `map.json` | Legacy heavy export; not viewer input |
+
+Regenerate from `docs/`:
+
+```bash
+python3 parse_hazrec.py my-path.md graph.json
+python3 parse_vlainic_path.py my-path-mermaid.md vlainic-path.json
+```
 
 ## PDF
 

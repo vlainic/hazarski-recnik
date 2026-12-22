@@ -20,7 +20,7 @@ Full-book chart is about **38** merged nodes; mention edges ~**184**, plus readi
 |------|------|-----------|----------|
 | `index3D.html` | Dark 3D galaxy, particle streams, book-colored threads | Camera / panel | Dual-book kind (teal) |
 | `index2Dr.html` | Dark 2D ReGraph web, thin gray links | Click **ghosts** non-neighbors | Split disc (zelena / žuta) |
-| `index2Da.html` | Dark 2D Altair network; gray thin arrows; hover **tooltips** | Click **rings** the node; graph stays fully visible | Split disc (two books); **2× on Krug**; tri-knige **3× on Krug** (white \| book) |
+| `index2Da.html` | Dark 2D Altair network; gray thin arrows; hover **tooltips**; Tvoj put panel | Click **rings** the node; graph stays fully visible | Split disc (two books); **2× on Krug**; tri-knige **3× on Krug** (white \| book) |
 
 Do **not** copy ghost fade from ReGraph onto Altair. Do **not** restyle `index2Dr.html` when changing the Altair page.
 
@@ -29,13 +29,15 @@ Do **not** copy ghost fade from ReGraph onto Altair. Do **not** restyle `index2D
 - **Lovci snova** — mentioned everywhere but often not marked with the book's symbol; treat as an "unmarked ubiquitous" hub when given a dedicated slug (not in the full-book map yet).
 - **Annexes** A1 / A2 — outside the three religious books; muted gray (`appendix`).
 - **Mokadasa al Safer** — one merged node (`mokadasa-al-safer`); two books, not three.
+- **Veridbeni ugovor Koena** — yellow-book contract block inside Ateh's pages; its own slug `veridbeni-ugovor-koena`.
 
 ## Interaction goals
 
 - Click node → panel shows title, books, degree (3D also flies the camera).
 - Layouts: 3D Galaksija / Sila / Po knjigama; ReGraph Organski / Po knjigama / Radijalno; Altair Krug / Ljuske / Sila / Opruga / Spektralni / Kamada–Kawai.
 - Pages link to each other (Altair ↔ ReGraph ↔ 3D).
-- Later: full structure vs reference vs cross-book-only; reading-path overlay; PNG + path JSON.
+- **Tvoj put (Altair):** Order presets Empty / Book order / Vlainic path / Custom. Drag rows between Path and Unused. Indent a Path row by dragging sideways. Path hops thicken existing arrows; missing hops show as dashed arrows. Vlainic rows carry black start/end marks in their discs.
+- Later: full structure vs reference vs cross-book-only; reading-path overlay on 3D / ReGraph; PNG + path JSON.
 
 ## Tone
 
