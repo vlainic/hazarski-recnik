@@ -44,7 +44,8 @@ BARE_ENTITY_BOOK = {
 }
 
 TREE_HEADING_RE = re.compile(r'^##\s+Tree\b', re.I)
-MARKER_RE = re.compile(r'\[[^\]]*\]')
+LEADING_MARK_RE = re.compile(r'^\[([^\]]+)\]\s*')
+TRAILING_MARK_RE = re.compile(r'\s*\[([^\]]+)\]\s*$')
 
 
 def load_redirects(structure):
@@ -110,14 +111,28 @@ def build_circular_slots(structure, slug_set):
     return slot_ids
 
 
-def clean_line(raw):
+def parse_line(raw):
     line = raw.strip()
+    if not line or TREE_HEADING_RE.match(line) or line.startswith('#'):
+        return None
+    leading = []
+    trailing = []
+    while True:
+        m = LEADING_MARK_RE.match(line)
+        if not m:
+            break
+        leading.append(m.group(1))
+        line = line[m.end():]
+    while True:
+        m = TRAILING_MARK_RE.search(line)
+        if not m:
+            break
+        trailing.append(m.group(1))
+        line = line[:m.start()]
+    line = line.strip()
     if not line:
         return None
-    line = MARKER_RE.sub('', line).strip()
-    if not line or line.startswith('#'):
-        return None
-    return line
+    return line, leading, trailing
 
 
 def normalize_entity(entity, redirects):
@@ -168,6 +183,7 @@ def parse_forest(src, slot_ids, redirects, ent_books):
     seen = set()
     parent_of = {}
     children_of = {}
+    marks = {}
 
     def ensure_tree():
         nonlocal current_roots
@@ -197,12 +213,14 @@ def parse_forest(src, slot_ids, redirects, ent_books):
             current_roots = []
             trees.append(current_roots)
             continue
-        line = clean_line(raw)
-        if not line:
+        parsed = parse_line(raw)
+        if not parsed:
             continue
+        line, leading, trailing = parsed
 
         segments = [s.strip() for s in re.split(r'\s*-->\s*', line)]
         prev_nodes = []
+        line_nodes = []
         for seg_i, segment in enumerate(segments):
             names = [n.strip() for n in segment.split('&') if n.strip()]
             resolved = []
@@ -214,6 +232,7 @@ def parse_forest(src, slot_ids, redirects, ent_books):
                 resolved.append(sid)
             if not resolved:
                 continue
+            line_nodes.extend(resolved)
 
             if seg_i == 0:
                 for sid in resolved:
@@ -226,10 +245,15 @@ def parse_forest(src, slot_ids, redirects, ent_books):
                     add_edge(anchor, sid)
                 prev_nodes = resolved
 
-    return trees, parent_of, children_of
+        if line_nodes and leading:
+            marks[line_nodes[0]] = leading[0]
+        if line_nodes and trailing:
+            marks[line_nodes[-1]] = trailing[0]
+
+    return trees, parent_of, children_of, marks
 
 
-def emit_dfs(trees, parent_of, children_of):
+def emit_dfs(trees, parent_of, children_of, marks):
     steps = []
     emitted = set()
 
@@ -237,11 +261,14 @@ def emit_dfs(trees, parent_of, children_of):
         if sid in emitted:
             return
         emitted.add(sid)
-        steps.append({
+        rec = {
             'id': sid,
             'depth': depth,
             'parent': parent_of.get(sid),
-        })
+        }
+        if sid in marks:
+            rec['mark'] = marks[sid]
+        steps.append(rec)
         kids = children_of.get(sid, [])
         step_in = len(kids) > 1 or has_siblings
         child_depth = depth + 1 if step_in else depth
@@ -267,8 +294,10 @@ def main(src, dst):
     slug_set = slug_set_from_links(links, structure)
     slot_ids = build_circular_slots(structure, slug_set)
 
-    trees, parent_of, children_of = parse_forest(src, slot_ids, redirects, ent_books)
-    steps = emit_dfs(trees, parent_of, children_of)
+    trees, parent_of, children_of, marks = parse_forest(
+        src, slot_ids, redirects, ent_books
+    )
+    steps = emit_dfs(trees, parent_of, children_of, marks)
 
     out = {'steps': steps, 'slotIds': [s['id'] for s in steps]}
     json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

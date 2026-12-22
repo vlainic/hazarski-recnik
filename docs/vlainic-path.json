@@ -3,7 +3,8 @@
   {
    "id": "prethodne_napomene@intro",
    "depth": 0,
-   "parent": null
+   "parent": null,
+   "mark": "1'"
   },
   {
    "id": "hazari@crvena",
@@ -138,7 +139,8 @@
   {
    "id": "skila-averkije@crvena",
    "depth": 8,
-   "parent": "brankovic-avram@crvena"
+   "parent": "brankovic-avram@crvena",
+   "mark": "1\""
   },
   {
    "id": "aksani-jabir-ibn@zelena",
@@ -153,12 +155,14 @@
   {
    "id": "hazari@zelena",
    "depth": 0,
-   "parent": null
+   "parent": null,
+   "mark": "2"
   },
   {
    "id": "hazari@zuta",
    "depth": 0,
-   "parent": null
+   "parent": null,
+   "mark": "3'"
   },
   {
    "id": "celarevo@crvena",
@@ -168,32 +172,38 @@
   {
    "id": "suk-dr-isajlo@crvena",
    "depth": 0,
-   "parent": "celarevo@crvena"
+   "parent": "celarevo@crvena",
+   "mark": "3\""
   },
   {
    "id": "hazarska-polemika@crvena",
    "depth": 0,
-   "parent": null
+   "parent": null,
+   "mark": "4"
   },
   {
    "id": "hazarska-polemika@zelena",
    "depth": 0,
-   "parent": null
+   "parent": null,
+   "mark": "5'"
   },
   {
    "id": "kagan@zelena",
    "depth": 0,
-   "parent": "hazarska-polemika@zelena"
+   "parent": "hazarska-polemika@zelena",
+   "mark": "5\""
   },
   {
    "id": "hazarska-polemika@zuta",
    "depth": 0,
-   "parent": null
+   "parent": null,
+   "mark": "6"
   },
   {
    "id": "muavija-dr-abu-kabir@zelena",
    "depth": 0,
-   "parent": null
+   "parent": null,
+   "mark": "7"
   },
   {
    "id": "odlomak-iz-basre@zelena",
@@ -208,7 +218,8 @@
   {
    "id": "hazarski-cup@zuta",
    "depth": 0,
-   "parent": null
+   "parent": null,
+   "mark": "8'"
   },
   {
    "id": "liber-kosri@zuta",
@@ -231,12 +242,13 @@
    "parent": "sulc-dr-dorota@zuta"
   },
   {
-   "id": "veridbeni-ugovor-koena@zuta",
-   "depth": 0,
-   "parent": null
+   "id": "zavrsna_napomena@appendix",
+   "depth": 1,
+   "parent": "appendix_II@appendix",
+   "mark": "8\""
   },
   {
-   "id": "zavrsna_napomena@appendix",
+   "id": "veridbeni-ugovor-koena@zuta",
    "depth": 0,
    "parent": null
   }
@@ -288,7 +300,7 @@
   "tibon-jehuda-ibn@zuta",
   "sulc-dr-dorota@zuta",
   "appendix_II@appendix",
-  "veridbeni-ugovor-koena@zuta",
-  "zavrsna_napomena@appendix"
+  "zavrsna_napomena@appendix",
+  "veridbeni-ugovor-koena@zuta"
  ]
 }

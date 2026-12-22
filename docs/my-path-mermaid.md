@@ -44,8 +44,8 @@
 
 ## Tree 8:
 
-[8'] hazarski-cup & liber-kosri & sulc-dr-dorota & veridbeni-ugovor-koena & zavrsna_napomena [8"]
+[8'] hazarski-cup & liber-kosri & sulc-dr-dorota & veridbeni-ugovor-koena
 
 liber-kosri --> tibon-jehuda-ibn
 
-sulc-dr-dorota --> appendix_II
+sulc-dr-dorota --> appendix_II --> zavrsna_napomena [8"]

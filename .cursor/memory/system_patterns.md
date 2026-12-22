@@ -41,7 +41,7 @@ Expect ~38 merged nodes; ~184 mention links from `links.json`, plus sequential e
 ## Vlainic path indent (`my-path-mermaid.md`)
 
 - **Source of truth** for preset order, `parent` hops, and RHS indent in `index2Da.html` (not `my-path.md`).
-- Syntax: `-->` = chain; `&` = fork; `[1']` markers ignored; one graph per `## Tree N` block, emitted in **DFS preorder** so each branch's children stay directly below it.
+- Syntax: `-->` = chain; `&` = fork; `[1']` / `[1"]` (and `[2]`…`[8"]`) are **start/end marks** on the first/last node of that span; one graph per `## Tree N` block, emitted in **DFS preorder** so each branch's children stay directly below it.
 - **`depth`** (padding): roots start at 0; a child steps in (+1) when its parent forks (`>1` children) or has siblings, and stays flat along unbranched chains.
 | `>` | Cross-reference edge |
 | `->` | Mentioned but not read (e.g. `[A1]`) |

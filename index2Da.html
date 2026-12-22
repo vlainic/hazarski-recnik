@@ -124,6 +124,9 @@
   .path-step {
     flex-shrink: 0; width: 1.6em; text-align: right; color: #e87d5c; font-weight: 600; font-size: 12px;
   }
+  .path-mark {
+    flex-shrink: 0; color: #eef1f8; font-weight: 600; font-size: 12px; opacity: 0.85;
+  }
   .path-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 </head>
@@ -851,6 +854,15 @@ function slotLabel(slot) {
   return title;
 }
 
+function pathMarkForNode(n) {
+  if (pathMode !== 'vlainic' || !n) return '';
+  if (usesCircularSlots()) return vlainicPathMeta.get(n.id)?.mark || '';
+  for (const [slotId, meta] of vlainicPathMeta) {
+    if (meta.mark && pathGraphNodeId(slotId) === n.id) return meta.mark;
+  }
+  return '';
+}
+
 function pathGraphNodeId(slotId) {
   const slot = slotById(slotId);
   if (!slot) {
@@ -864,14 +876,18 @@ function loadVlainicPathData(data) {
   if (data?.steps?.length) {
     vlainicPathSlots = data.steps.map(s => s.id);
     for (const s of data.steps) {
-      vlainicPathMeta.set(s.id, { depth: s.depth || 0, parent: s.parent || null });
+      vlainicPathMeta.set(s.id, {
+        depth: s.depth || 0,
+        parent: s.parent || null,
+        mark: s.mark || '',
+      });
     }
     return;
   }
   if (data?.slotIds?.length) {
     vlainicPathSlots = data.slotIds;
     for (const id of data.slotIds) {
-      vlainicPathMeta.set(id, { depth: 0, parent: null });
+      vlainicPathMeta.set(id, { depth: 0, parent: null, mark: '' });
     }
     return;
   }
@@ -962,8 +978,12 @@ function pathItemHtml(slotId, { showStep, stepNum, depth = 0 }) {
     : '';
   const indentPx = depth > 0 ? 8 + depth * 14 : 0;
   const indentAttr = indentPx ? ` style="padding-left:${indentPx}px"` : '';
+  const mark = pathMode === 'vlainic' ? (vlainicPathMeta.get(slotId)?.mark || '') : '';
+  const markHtml = mark
+    ? `<span class="path-mark">${escapeHtml(mark)}</span>`
+    : '';
   return `<li class="path-item" data-id="${escapeHtml(slotId)}"${indentAttr}>
-    <span class="path-handle">⋮⋮</span>${step}<span class="path-title">${escapeHtml(slotLabel(slot))}</span>
+    <span class="path-handle">⋮⋮</span>${step}${markHtml}<span class="path-title">${escapeHtml(slotLabel(slot))}</span>
   </li>`;
 }
 
@@ -1754,6 +1774,14 @@ function drawNode(n, ctx, globalScale) {
     ctx.strokeStyle = selectedId === n.id ? '#eef1f8' : 'rgba(238, 241, 248, 0.65)';
     ctx.lineWidth = 2 / globalScale;
     ctx.stroke();
+  }
+  const mark = pathMarkForNode(n);
+  if (mark) {
+    ctx.font = `700 ${Math.max(r * 0.95, 6 / (globalScale || 1))}px "Segoe UI", system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#000';
+    ctx.fillText(mark, n.x, n.y);
   }
 }
 

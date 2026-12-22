@@ -1,6 +1,6 @@
 # Active context
 
-**Last focus:** Altair path overlay: existing graph hops stay **solid 3×**; hops in the path that are **not** in `links.json` / reading-order chain get **dashed 0.7 (2×)** extra arrows (`pathGhost`). English default, `?lang=sr`.
+**Last focus:** Vlainic path start/end marks from `my-path-mermaid.md` (`[1']`…`[8"]`) stored on `vlainic-path.json` steps and drawn on those nodes in Altair. English default, `?lang=sr`.
 
 ## Current state
 
