@@ -53,7 +53,9 @@ Edge types in `graph.json`: `tree`, reference types, `cross` flag for cross-book
 - **`depth`** (padding): roots start at 0; a child steps in (+1) when its parent forks (`>1` children) or has siblings; unbranched chains stay flat.
 - `vlainic-path.json` shape: `{ "steps": [{ id, depth, parent, mark? }], "slotIds": [...] }`. The viewer reads `steps` first, then falls back to `slotIds` at depth 0.
 
-## Tvoj put path rules (`index2Da.html`)
+## Draw Reading Path rules (`index2Da.html`, formerly "Tvoj put")
+
+UI: heading/toggle `drawReadingPath*` IDs, `initDrawReadingPathPanel()`, i18n `T.drawReadingPath` / `T.modeDrawReadingPath` (SR "Nacrtaj put čitanja"). Graph/path state still uses `pathIds`, `pathMode`, etc.
 
 - Order modes: **Empty** and **Custom** are editable; **Book order** and **Vlainic path** are locked.
 - Lists: whole-row SortableJS drag between Path and Unused (grip is visual only). Path and Unused heights use flex `(count + 1)` with a 96px minimum each.
@@ -71,9 +73,9 @@ Edge types in `graph.json`: `tree`, reference types, `cross` flag for cross-book
 ## UI architecture
 
 - Full-viewport canvas `#g`; left panel `#ui` (legend, raspored, razmak, Ponovo, selection).
-- Right panel `#pathPanel` (Altair only): Tvoj put, order select, Path and Unused lists.
+- Right panel `#drawReadingPathPanel` (Altair only): Draw Reading Path, order select, Path and Unused lists.
 - Serbian copy; mode line states which chart (Cela knjiga · 2D · Altair mreža, etc.).
 - Layouts pin nodes (`fx`/`fy` or 3D coords) then reheat forces; isolated nodes must stay anchored.
 - 3D: default spheres + `linkWidth(0)` + `linkDirectionalParticles`; ESM Three pinned via `?deps=three@0.181.0`.
 - 2D ReGraph: gray web, custom canvas for dual split disc, fade non-neighbors on click.
-- 2D Altair: fixed layouts (precompute `x`/`y`, pin `fx`/`fy`, null d3 forces); `nodeLabel` tooltips; gray links; `linkCurvature` ± ~0.28 on mutual pairs on Krug/Ljuske/force; **Arc, Swimlane, Sugiyama**: straight only for same-book adjacent slots, else distance-based arc bow; selection ring only; circular slot expansion + `makeCircularLinks()` for Krug, Ljuske, Swimlane, Sugiyama, Arc. **Sugiyama** uses the five book sections as ranks (vertical columns), dummy nodes on cross-rank skips, and barycenter sweeps to reorder within each book. Vlainic start/end marks are drawn as black text centered in the disc.
+- 2D Altair: fixed layouts (precompute `x`/`y`, pin `fx`/`fy`, null d3 forces); `nodeLabel` tooltips; gray links; `linkCurvature` ± ~0.28 on mutual pairs on Krug/Ljuske/force; **Arc, Swimlane, Sugiyama**: straight only for same-book adjacent slots, else distance-based arc bow; link width and arrow size × `spacingRatio()` (Razmak); selection ring only; circular slot expansion + `makeCircularLinks()` for Krug, Ljuske, Swimlane, Sugiyama, Arc. **Sugiyama** uses the five book sections as ranks (vertical columns), dummy nodes on cross-rank skips, and barycenter sweeps to reorder within each book. Vlainic start/end marks are drawn as black text centered in the disc.

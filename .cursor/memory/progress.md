@@ -13,7 +13,10 @@
 - [x] Altair: Ljuske min-angle slider (5–20°); refresh icon only where useful; selected-node links white at 2× width.
 - [x] Altair: **Show Nodes** checkbox (default on) on the Layout row; unchecked shrinks every node to half the smallest radius and hides disc marks.
 - [x] Altair: node radius scales inversely with **Razmak** (`90 / spacing`; default 90 keeps ratio 1; larger spacing → smaller circles).
-- [x] **Tvoj put** on `index2Da.html`: right panel, Order = Empty / Book order / Vlainic path / Custom, Path + Unused lists with SortableJS whole-row drag, count+1 height split with 96px minimum.
+- [x] **Draw Reading Path** (formerly "Tvoj put") on `index2Da.html`: right panel, Order = Empty / Book order / Vlainic path / Custom, Path + Unused lists with SortableJS whole-row drag, count+1 height split with 96px minimum.
+- [x] Altair: Arc / Swimlane / Sugiyama links straight only between same-book adjacent slots; everything else uses arc bow (`sameBookNeighborLink` in `linkCurvature`).
+- [x] Altair: link width and arrow size scale with Razmak (`spacingRatio()`), same as node discs.
+- [x] Altair: layout menu order Circle → Swimlane → Sugiyama → Arc → Shells → Force → …
 - [x] **Vlainic path preset**: `parse_vlainic_path.py` reads `my-path-mermaid.md` → `vlainic-path.json` (DFS order, fork-only indent, parent hops, start/end marks). Viewer shows indent, parent→child hops, and black marks inside discs.
 - [x] **Path overlay**: existing hops 3×; missing hops as dashed 0.7 / 2× ghost arrows.
 - [x] **Custom indent** by horizontal drag on Path rows; commits on release; parents and hops follow depth.
