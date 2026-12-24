@@ -443,6 +443,7 @@ let focusIds = null;
 let selectedNode = null;
 let userMovedLayout = false;
 let nodeDragState = null;
+let laneGuideRects = null;
 let pathIds = [];
 let unusedIds = [];
 let pathMode = 'empty';
@@ -2154,6 +2155,39 @@ function applyPositions(nodes, pos) {
   }
 }
 
+function cacheLaneGuideRects(nodes, pos) {
+  const layout = currentLayoutKind();
+  if (layout !== 'swimlane' && layout !== 'sugiyama') {
+    laneGuideRects = null;
+    return;
+  }
+  const byLane = new Map();
+  for (const n of nodes) {
+    const p = pos[n.id];
+    if (!p) continue;
+    const lane = shellRingForSlot(n);
+    if (!byLane.has(lane)) byLane.set(lane, []);
+    byLane.get(lane).push({ n, x: p.x, y: p.y });
+  }
+  laneGuideRects = [];
+  for (const lane of SHELL_RING_ORDER) {
+    const items = byLane.get(lane);
+    if (!items?.length) continue;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const item of items) {
+      const r = nodeRadius(item.n);
+      minX = Math.min(minX, item.x - r);
+      maxX = Math.max(maxX, item.x + r);
+      minY = Math.min(minY, item.y - r);
+      maxY = Math.max(maxY, item.y + r);
+    }
+    laneGuideRects.push({ lane, minX, maxX, minY, maxY });
+  }
+}
+
 function syncGraphToLayout() {
   if (!Graph) return;
   rebuildPathSteps();
@@ -2161,9 +2195,11 @@ function syncGraphToLayout() {
   if (usesCircularSlots()) {
     const nodes = makeCircularNodes();
     applyPositions(nodes, pos);
+    cacheLaneGuideRects(nodes, pos);
     Graph.graphData({ nodes, links: withPathGhostLinks(makeCircularLinks()) });
   } else {
     applyPositions(graphData.nodes, pos);
+    cacheLaneGuideRects(graphData.nodes, pos);
     Graph.graphData({ nodes: graphData.nodes, links: linksForGraph() });
     rebuildReversePairs(graphData.links);
   }
@@ -2293,42 +2329,21 @@ function nodeTooltip(n) {
 
 function drawBookLaneGuides(ctx, globalScale) {
   const layout = currentLayoutKind();
-  if ((layout !== 'swimlane' && layout !== 'sugiyama') || !Graph) return;
-  const nodes = Graph.graphData().nodes;
-  if (!nodes.length) return;
-  const byLane = new Map();
-  for (const n of nodes) {
-    const lane = shellRingForSlot(n);
-    if (!byLane.has(lane)) byLane.set(lane, []);
-    byLane.get(lane).push(n);
-  }
+  if ((layout !== 'swimlane' && layout !== 'sugiyama') || !laneGuideRects?.length) return;
   const pad = 22 / globalScale;
   const labelSize = Math.max(10, 12) / globalScale;
   ctx.font = `${labelSize}px "Segoe UI", system-ui, sans-serif`;
   ctx.fillStyle = 'rgba(154, 163, 181, 0.82)';
 
-  for (const lane of SHELL_RING_ORDER) {
-    const ns = byLane.get(lane);
-    if (!ns?.length) continue;
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    for (const n of ns) {
-      const r = nodeRadius(n);
-      minX = Math.min(minX, n.x - r);
-      maxX = Math.max(maxX, n.x + r);
-      minY = Math.min(minY, n.y - r);
-      maxY = Math.max(maxY, n.y + r);
-    }
-    minX -= pad;
-    maxX += pad;
-    minY -= pad;
-    maxY += pad;
+  for (const rect of laneGuideRects) {
+    const minX = rect.minX - pad;
+    const maxX = rect.maxX + pad;
+    const minY = rect.minY - pad;
+    const maxY = rect.maxY + pad;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
     ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
     ctx.fillStyle = 'rgba(154, 163, 181, 0.82)';
-    const label = laneSectionLabel(lane);
+    const label = laneSectionLabel(rect.lane);
     if (layout === 'swimlane') {
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
