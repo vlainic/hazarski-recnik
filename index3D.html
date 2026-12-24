@@ -831,15 +831,18 @@ function linkColor(l) {
 }
 
 function linkWidth(l) {
-  const k = spacingRatio();
-  if (linkIsPathGhost(l)) return 0.25 * k;
-  if (linkOnPath(l)) return LINK_BASE * 2 * k;
-  if (linkTouchesSelected(l)) return LINK_BASE * 1.5 * k;
   return 0;
 }
 
 function particleColor(l) {
   return linkColor(l);
+}
+
+function particleWidth(l) {
+  const base = 0.2;
+  if (linkIsPathGhost(l) || linkOnPath(l)) return base * 3;
+  if (linkTouchesSelected(l)) return base * 2;
+  return base;
 }
 
 function linkNodeEnds(l) {
@@ -2749,6 +2752,7 @@ function refreshGraphStyles() {
     .linkOpacity(1)
     .linkWidth(linkWidth)
     .linkDirectionalParticleColor(particleColor)
+    .linkDirectionalParticleWidth(particleWidth)
     .linkDirectionalParticles(l => {
       if (linkOnPath(l) || linkTouchesSelected(l)) return 3;
       return Math.max(1, Math.round(Math.log2(sourceDegreeForLink(l) + 1)));
@@ -2866,7 +2870,7 @@ function initGraph() {
       return Math.max(1, Math.round(Math.log2(sourceDegreeForLink(l) + 1)));
     })
     .linkDirectionalParticleSpeed(0.001)
-    .linkDirectionalParticleWidth(0.2)
+    .linkDirectionalParticleWidth(particleWidth)
     .linkDirectionalParticleColor(particleColor)
     .linkThreeObject(l => (linkIsPathGhost(l) ? ghostLinkObject(l) : null))
     .linkThreeObjectExtend(false)
