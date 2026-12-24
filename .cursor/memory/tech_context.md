@@ -8,7 +8,7 @@
 
 | Page | Library |
 |------|---------|
-| [`index3D.html`](../../index3D.html) | `3d-force-graph@1.80.3?deps=three@0.181.0` |
+| [`index3D.html`](../../index3D.html) | `3d-force-graph@1.80.3?deps=three@0.188.0`, `d3-force-3d@3`, `sortablejs@1.15.6` |
 | [`index2Dr.html`](../../index2Dr.html), [`index2Da.html`](../../index2Da.html) | `force-graph@1.49.0` + `d3-force@3` (`forceCollide`) |
 | `index2Dr.html` / `index2Da.html` path panel | `sortablejs@1.15.6` (esm.sh) |
 | [`docs/index.html`](../../docs/index.html) | UMD `3d-force-graph` CDN, `graph.json` only |
@@ -21,6 +21,13 @@ There is **no** root `index.html`. Open a named page.
 - `onNodeDrag(node, translate)`: `translate` is the change since the **last frame**. Use `graph2ScreenCoords` against the drag start to measure total movement.
 - `onNodeDragEnd(node, translate)`: `translate` is the **total** change from the start position.
 - Check edits without a browser: extract the `<script type="module">` body and run `node --check` on it.
+
+### 3d-force-graph gotchas (`index3D.html`)
+
+- **Pin `three@0.188.0`, not 0.181.** On 0.181, `three-forcegraph@1.44.6` calls `instancedMesh.getMatrixAt(i, m).setPosition(...)`. `getMatrixAt` returns `undefined` there, so the canvas stays blank with `TypeError: ... reading 'setPosition'`. Keep the `deps=` query in sync with the `three` import.
+- `linkOpacity` is a number, not an accessor (the bundle multiplies it). Pass `1` and bake alpha into `linkColor` as `rgba(...)`.
+- `linkWidth` > 0 renders thick tubes. Use `0` for hairline links. Selected and path emphasis uses `linkDirectionalParticleWidth` (accessor, works) plus color.
+- Headless smoke test: `google-chrome --headless=new --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=8000 --dump-dom "http://127.0.0.1:PORT/index3D.html"`, then grep stderr for `Uncaught`.
 
 ## Local development
 

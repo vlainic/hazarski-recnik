@@ -21,6 +21,11 @@
 - [x] **Vlainic path preset**: `parse_vlainic_path.py` reads `my-path-mermaid.md` → `vlainic-path.json` (DFS order, fork-only indent, parent hops, start/end marks). Viewer shows indent, parent→child hops, and black marks inside discs.
 - [x] **Path overlay**: existing hops 3×; missing hops as dashed 0.7 / 2× ghost arrows.
 - [x] **Custom indent** by horizontal drag on Path rows; commits on release; parents and hops follow depth.
+- [x] **3D flexible parity** (`index3D.html`), 2026-12-24: Shape Galaxy / Sphere × 8 rules (Swimlane, Sugiyama, Arc, Shells, Force, Spring, Spectral, Kamada–Kawai); Show Nodes; Spacing + Refresh icon rules; axis legend (EN/SR); click selection with camera fly-to; drag pins + refresh after move; Draw Reading Path panel and 3D path overlay.
+- [x] **3D blank canvas fix:** `three@0.181.0` made `three-forcegraph@1.44.6` throw on `getMatrixAt(...).setPosition` every frame; pinned `three@0.188.0`.
+- [x] **3D three-book hub:** entries in all three books are one white node at the core (`entity@allThree`); `resolveSlotId` maps old `entity@book` ids (Vlainic path) onto it.
+- [x] **3D Vlainic tree marks removed** (path list and node sprites). Step numbers in the path list stay.
+- [x] **Legend:** intro + appendices combined into one "Introduction and appendices" row (`meta`, `#8aa8c8`) on `index2Dr.html` and `index3D.html`, matching `index2Da.html`.
 - [x] Cursor memory / rules / skills (incl. **agent-approach**, dark Altair in `viewer-ui`).
 
 ## Not done
@@ -41,6 +46,8 @@
 - `map.json` legacy only.
 - Non-circular Altair layouts can be dense; use Razmak / zoom.
 - Circular layout shows **more nodes** than merged count (~slots along book index).
-- Vlainic path and Custom are on Altair and ReGraph only; 3D does not show the path.
+- Vlainic path and Custom are on Altair, ReGraph, and 3D. 3D has no Vlainic tree marks (removed on request).
+- 3D link thickness is always hairline; emphasis comes from color and traveling sphere size.
+- 3D visual checks were headless smoke tests plus `node --check`; the user does the visual review.
 - Horizontal indent is a short sideways drag; it can feel tight on touch screens.
 - `python` may be missing; use `python3`. A server whose cwd is `docs/` will 404 the root HTML pages.
