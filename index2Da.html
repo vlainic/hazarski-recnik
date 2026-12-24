@@ -843,8 +843,7 @@ function layoutSwimlane(scale) {
     const row = groups[lane];
     const y = (li - (SHELL_RING_ORDER.length - 1) / 2) * laneGap;
     row.forEach((slot, i) => {
-      const x = (i - (row.length - 1) / 2) * hGap;
-      pos[slot.id] = { x, y };
+      pos[slot.id] = { x: i * hGap, y };
     });
   });
   return pos;
@@ -859,8 +858,7 @@ function layoutSugiyama(scale) {
     const col = groups[lane];
     const x = (li - (SHELL_RING_ORDER.length - 1) / 2) * colGap;
     col.forEach((slot, i) => {
-      const y = (i - (col.length - 1) / 2) * vGap;
-      pos[slot.id] = { x, y };
+      pos[slot.id] = { x, y: i * vGap };
     });
   });
   return pos;
