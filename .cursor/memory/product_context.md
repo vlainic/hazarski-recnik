@@ -22,7 +22,7 @@ Full-book chart is about **38** merged nodes; mention edges ~**184**, plus readi
 | `index2Dr.html` | Dark 2D ReGraph web, thin gray links (no arrows); same layouts as Altair; **draggable** nodes; Draw Reading Path panel | Click **ghosts** non-neighbors | Split disc (zelena / žuta); **2× / 3× on Circle** slot layouts |
 | `index2Da.html` | Dark 2D Altair network; gray thin arrows; hover **tooltips**; Draw Reading Path panel; nodes fixed | Click **rings** the node; graph stays fully visible | Split disc (two books); **2× on Krug**; tri-knige **3× on Krug** (white \| book) |
 
-Do **not** copy ghost fade from ReGraph onto Altair. Do **not** restyle `index2Dr.html` when changing the Altair page.
+Do **not** copy ghost fade from ReGraph onto Altair. Altair and ReGraph share layout and path-panel logic, so a change to one usually needs checking on the other; keep ReGraph's ghost and no-arrow drawing intact.
 
 ## Special entities
 

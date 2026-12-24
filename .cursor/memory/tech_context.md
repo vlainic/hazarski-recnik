@@ -15,6 +15,13 @@
 
 There is **no** root `index.html`. Open a named page.
 
+### force-graph 2D API gotchas
+
+- **No** `.nodeOpacity()` / `.linkOpacity()` on 2D `force-graph`. Those exist only on `3d-force-graph`. Calling them throws mid-chain and leaves the canvas blank with no visible error (`loadEl.remove()` hides the message). Ghost with `ctx.globalAlpha` in `nodeCanvasObject` and a faded color in `linkColor`.
+- `onNodeDrag(node, translate)`: `translate` is the change since the **last frame**. Use `graph2ScreenCoords` against the drag start to measure total movement.
+- `onNodeDragEnd(node, translate)`: `translate` is the **total** change from the start position.
+- Check edits without a browser: extract the `<script type="module">` body and run `node --check` on it.
+
 ## Local development
 
 This machine has **`python3`**, not `python`. Serve from **repo root**:

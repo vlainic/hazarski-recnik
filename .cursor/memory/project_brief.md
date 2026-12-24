@@ -23,8 +23,8 @@ GitHub Pages was originally planned from `docs/`; the full-book HTML is currentl
 ## Three layers of meaning
 
 1. **Full book** — every entry and how entries name each other (from `links.json` + `structure.json`). This layer is what the three viewers show.
-2. **Author path** — one reading order through the graph. Sources: `my-path-mermaid.md` → `vlainic-path.json` (Vlainic preset on `index2Da.html`); `my-path.md` → `graph.json` (notes proto only). Not overlaid on the 3D or ReGraph viewers yet.
-3. **Visitor path** — pick entries in order in the browser; draw the path client-side; **no accounts, no server storage**. Partly built: **Draw Reading Path** on `index2Da.html` (order presets, Path/Unused lists, reorder, custom indent). No JSON save/load or PNG yet.
+2. **Author path** — one reading order through the graph. Sources: `my-path-mermaid.md` → `vlainic-path.json` (Vlainic preset on `index2Da.html` and `index2Dr.html`); `my-path.md` → `graph.json` (notes proto only). Not overlaid on the 3D viewer yet.
+3. **Visitor path** — pick entries in order in the browser; draw the path client-side; **no accounts, no server storage**. Partly built: **Draw Reading Path** on `index2Da.html` and `index2Dr.html` (order presets, Path/Unused lists, reorder, custom indent). No JSON save/load or PNG yet.
 
 ## Session model
 

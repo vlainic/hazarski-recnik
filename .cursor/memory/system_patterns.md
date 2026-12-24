@@ -6,7 +6,7 @@
 structure.json       →  metadata (pages, titles, sections)
 links.json           →  full-book directed edges (by section + slug)
 my-path.md           →  parse_hazrec.py            →  graph.json          →  notes proto (docs/index.html)
-my-path-mermaid.md   →  parse_vlainic_path.py      →  vlainic-path.json   →  Altair "Vlainic path" preset
+my-path-mermaid.md   →  parse_vlainic_path.py      →  vlainic-path.json   →  Altair + ReGraph "Vlainic path" preset
 ```
 
 `map.json` is an intermediate full export; prefer `links.json` for the whole book.
@@ -53,7 +53,7 @@ Edge types in `graph.json`: `tree`, reference types, `cross` flag for cross-book
 - **`depth`** (padding): roots start at 0; a child steps in (+1) when its parent forks (`>1` children) or has siblings; unbranched chains stay flat.
 - `vlainic-path.json` shape: `{ "steps": [{ id, depth, parent, mark? }], "slotIds": [...] }`. The viewer reads `steps` first, then falls back to `slotIds` at depth 0.
 
-## Draw Reading Path rules (`index2Da.html`, formerly "Tvoj put")
+## Draw Reading Path rules (`index2Da.html` and `index2Dr.html`, formerly "Tvoj put")
 
 UI: heading/toggle `drawReadingPath*` IDs, `initDrawReadingPathPanel()`, i18n `T.drawReadingPath` / `T.modeDrawReadingPath` (SR "Nacrtaj put čitanja"). Graph/path state still uses `pathIds`, `pathMode`, etc.
 

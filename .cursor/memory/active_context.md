@@ -1,6 +1,6 @@
 # Active context
 
-**Last focus:** `index2Dr.html` ported to match Altair layouts + **Draw Reading Path**, while keeping ReGraph neighbor ghost, no arrows, and **2D flexible** identity. **Node drag** enabled (pin on drop); refresh icon appears after ~4px drag on layouts that normally hide it (Circle, Shells, Swimlane, Sugiyama, Arc, Spectral, Kamada–Kawai). Altair unchanged. English default, `?lang=sr`.
+**Last focus:** `index2Dr.html` (2D flexible) ported to match Altair layouts + **Draw Reading Path**, keeping ReGraph neighbor ghost, no arrows, and **2D flexible** identity. Fixes landed on it: ghosting via `ctx.globalAlpha` (2D `force-graph` has no `.nodeOpacity()` / `.linkOpacity()`); refresh icon now uses **total** drag in screen px (`onNodeDrag` `translate` is per-frame); Swimlane/Sugiyama book-rects cached from layout positions so they stay static while nodes are dragged. Altair unchanged. English default, `?lang=sr`.
 
 ## Current state
 
