@@ -722,9 +722,10 @@ function linkColor(l) {
 }
 
 function linkWidth(l) {
-  if (linkIsPathGhost(l)) return 0.7;
-  if (linkOnPath(l)) return LINK_BASE * 3;
-  return linkTouchesSelected(l) ? 0.7 : LINK_BASE;
+  const k = spacingRatio();
+  if (linkIsPathGhost(l)) return 0.7 * k;
+  if (linkOnPath(l)) return LINK_BASE * 3 * k;
+  return (linkTouchesSelected(l) ? 0.7 : LINK_BASE) * k;
 }
 
 function linkNodeEnds(l) {
@@ -743,8 +744,9 @@ function linkDrawLength(l) {
 
 function baseLinkDirectionalArrowLength(l) {
   const chord = linkDrawLength(l);
-  if (chord < 8) return 0;
-  return Math.min(2.5, chord * 0.42);
+  const k = spacingRatio();
+  if (chord < 8 * k) return 0;
+  return Math.min(2.5 * k, chord * 0.42);
 }
 
 function linkDirectionalArrowLengthFor(l) {
