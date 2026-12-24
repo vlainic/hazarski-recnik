@@ -11,6 +11,7 @@
 - [x] **2D Altair-style viewer** → `index2Da.html`: dark UI; nine layouts (incl. **Swimlane**, **Sugiyama**, **Arc** book-order slot layouts); tooltips; gray thin arrows; mutual-link curvature; degree-sized nodes; reading-order chain edges; **circular multi-slot** tri/dual nodes; short uvod/prilog titles; ReGraph page untouched.
 - [x] **English default + Serbian Latin** (`?lang=sr`) on `index2Da.html`, `index2Dr.html`, `index3D.html`; language kept on cross-links.
 - [x] Altair: Ljuske min-angle slider (5–20°); refresh icon only where useful; selected-node links white at 2× width.
+- [x] Altair: **Show Nodes** checkbox (default on) on the Layout row; unchecked shrinks every node to half the smallest radius and hides disc marks.
 - [x] **Tvoj put** on `index2Da.html`: right panel, Order = Empty / Book order / Vlainic path / Custom, Path + Unused lists with SortableJS whole-row drag, count+1 height split with 96px minimum.
 - [x] **Vlainic path preset**: `parse_vlainic_path.py` reads `my-path-mermaid.md` → `vlainic-path.json` (DFS order, fork-only indent, parent hops, start/end marks). Viewer shows indent, parent→child hops, and black marks inside discs.
 - [x] **Path overlay**: existing hops 3×; missing hops as dashed 0.7 / 2× ghost arrows.

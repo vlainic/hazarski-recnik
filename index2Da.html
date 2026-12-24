@@ -29,6 +29,17 @@
   .legend div { margin: 4px 0; display: flex; align-items: center; gap: 8px; }
   .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
   label.row { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+  .layout-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 10px 0 4px; gap: 8px;
+  }
+  .layout-header label.row { margin: 0; }
+  .show-nodes {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    white-space: nowrap;
+  }
+  .show-nodes input { margin: 0; accent-color: #c45c4a; cursor: pointer; }
   select, button {
     width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px;
     border: 1px solid var(--border); background: #252830; color: var(--text); font-size: 14px;
@@ -144,7 +155,13 @@
   <p id="mode">Whole book · 2D fixed</p>
   <p id="load">Loading…</p>
   <div class="legend" id="legend" hidden></div>
-  <label class="row" for="layout" id="layoutLabel">Layout</label>
+  <div class="layout-header">
+    <label class="row" for="layout" id="layoutLabel">Layout</label>
+    <label class="show-nodes" for="showNodes">
+      <input type="checkbox" id="showNodes" checked disabled>
+      <span id="showNodesLabel">Show Nodes</span>
+    </label>
+  </div>
   <select id="layout" disabled>
     <option value="circular" selected>Circle</option>
     <option value="shell">Shells</option>
@@ -265,6 +282,7 @@ const I18N = {
       kamada: 'Kamada–Kawai',
     },
     spacing: 'Spacing',
+    showNodes: 'Show Nodes',
     refresh: 'Refresh',
     minAngle: 'Min. angle',
     hint: 'Arrow = from → to. Two arcs if the link goes both ways. Node names on hover only.',
@@ -336,6 +354,7 @@ const I18N = {
       kamada: 'Kamada–Kawai',
     },
     spacing: 'Razmak',
+    showNodes: 'Prikaži čvorove',
     refresh: 'Ponovo',
     minAngle: 'Min. ugao',
     hint: 'Strelica = od → do. Dva luka ako veza ide u oba smera. Naziv čvorova samo pri prelasku mišem.',
@@ -407,6 +426,7 @@ let circularSlots = [];
 let circularSlotIds = new Set();
 let canonicalNode = new Map();
 let spacing = 90;
+let showNodes = true;
 let shellMinAngleDeg = 15;
 let selectedId = null;
 let hoverId = null;
@@ -622,10 +642,15 @@ function nodePaint(n) {
   return COL[n.kind] || COL.meta;
 }
 
-function nodeRadius(n) {
+function degreeRadius(n) {
   const d = n.degree || 0;
   const t = Math.min(d, 24) / 24;
   return 5 + t * 11;
+}
+
+function nodeRadius(n) {
+  if (!showNodes) return degreeRadius({ degree: 0 }) / 2;
+  return degreeRadius(n);
 }
 
 function bookListLabel(books) {
@@ -2051,7 +2076,7 @@ function drawNode(n, ctx, globalScale) {
     ctx.lineWidth = 2 / globalScale;
     ctx.stroke();
   }
-  const mark = pathMarkForNode(n);
+  const mark = showNodes ? pathMarkForNode(n) : '';
   if (mark) {
     ctx.font = `700 ${Math.max(r * 0.95, 6 / (globalScale || 1))}px "Segoe UI", system-ui, sans-serif`;
     ctx.textAlign = 'center';
@@ -2198,6 +2223,7 @@ function applyChrome() {
   document.getElementById('mode').textContent = T.mode;
   document.getElementById('load').textContent = T.loading;
   document.getElementById('layoutLabel').textContent = T.layout;
+  document.getElementById('showNodesLabel').textContent = T.showNodes;
   for (const opt of document.getElementById('layout').options) {
     opt.textContent = T.layouts[opt.value] || opt.value;
   }
@@ -2247,7 +2273,7 @@ async function main() {
     setupLegend();
     document.getElementById('stat').textContent =
       `${graphData.nodes.length} ${T.entries} · ${graphData.links.length} ${T.links} (${T.directed})`;
-    ['layout', 'space', 'shellMinAngle', 'reheat'].forEach(id =>
+    ['layout', 'space', 'shellMinAngle', 'reheat', 'showNodes'].forEach(id =>
       document.getElementById(id).disabled = false
     );
     initGraph();
@@ -2269,6 +2295,10 @@ async function main() {
       applyCurrentLayout();
     });
     document.getElementById('reheat').addEventListener('click', () => applyCurrentLayout());
+    document.getElementById('showNodes').addEventListener('change', e => {
+      showNodes = e.target.checked;
+      refreshDraw();
+    });
   } catch (err) {
     loadEl.className = 'err';
     loadEl.textContent = T.loadError;
