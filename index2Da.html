@@ -446,6 +446,8 @@ let indentDrag = null;
 let suppressPathListClick = false;
 let shellAnglesById = null;
 let shellOptimizeKey = '';
+let sugiyamaLayerOrder = null;
+let sugiyamaLayoutKey = '';
 
 const PATH_INDENT_BASE = 8;
 const PATH_INDENT_STEP = 14;
@@ -625,6 +627,8 @@ function buildGraph(links, structure) {
   canonicalNode = new Map(nodes.map(n => [n.id, n]));
   shellAnglesById = null;
   shellOptimizeKey = '';
+  sugiyamaLayerOrder = null;
+  sugiyamaLayoutKey = '';
   return { nodes, links: rawLinks };
 }
 
@@ -849,17 +853,138 @@ function layoutSwimlane(scale) {
   return pos;
 }
 
+function isSugiyamaDummy(id) {
+  return String(id).startsWith('__sgy_dummy_');
+}
+
+function sugiyamaLayoutCacheKey() {
+  const links = makeCircularLinks();
+  const parts = links.map(l => `${endId(l.source)}\t${endId(l.target)}`).sort();
+  return `${circularSlots.map(s => s.id).join('\0')}\0${parts.join('\n')}`;
+}
+
+function sugiyamaBookRank(slotId) {
+  const slot = slotById(slotId);
+  const lane = laneKeyForBook(slot?.book);
+  const i = SHELL_RING_ORDER.indexOf(lane);
+  return i >= 0 ? i : SHELL_RING_ORDER.length - 1;
+}
+
+function sugiyamaRankEdges(nodeIds, links) {
+  const idSet = new Set(nodeIds);
+  const out = [];
+  for (const l of links) {
+    const s = endId(l.source);
+    const t = endId(l.target);
+    if (s === t || !idSet.has(s) || !idSet.has(t)) continue;
+    const ls = sugiyamaBookRank(s);
+    const lt = sugiyamaBookRank(t);
+    if (ls === lt) continue;
+    out.push(ls < lt ? [s, t] : [t, s]);
+  }
+  return out;
+}
+
+function sugiyamaTieIndex(id) {
+  return isSugiyamaDummy(id) ? 99999 : slotIndex(id);
+}
+
+function sugiyamaBarycenterSweeps(layerArrays, chainEdges, layerOf) {
+  const preds = new Map();
+  const succs = new Map();
+  for (const ids of layerArrays) {
+    for (const id of ids) {
+      preds.set(id, []);
+      succs.set(id, []);
+    }
+  }
+  for (const [s, t] of chainEdges) {
+    if (!preds.has(s) || !succs.has(t)) continue;
+    succs.get(s).push(t);
+    preds.get(t).push(s);
+  }
+  const indexInLayers = () => {
+    const idx = new Map();
+    layerArrays.forEach((ids, L) => ids.forEach((id, i) => idx.set(id, i)));
+    return idx;
+  };
+
+  for (let pass = 0; pass < 10; pass++) {
+    const down = pass % 2 === 0;
+    const layerIndices = down
+      ? layerArrays.map((_, i) => i)
+      : [...layerArrays.keys()].reverse();
+    const idx = indexInLayers();
+    for (const L of layerIndices) {
+      const ids = [...layerArrays[L]];
+      const scored = ids.map((id, i) => {
+        const neighbors = down ? preds.get(id) : succs.get(id);
+        const adj = neighbors.filter(n => layerOf.get(n) === (down ? L - 1 : L + 1));
+        if (!adj.length) return { id, score: i };
+        const score = adj.reduce((sum, n) => sum + idx.get(n), 0) / adj.length;
+        return { id, score };
+      });
+      scored.sort((a, b) =>
+        a.score - b.score || sugiyamaTieIndex(a.id) - sugiyamaTieIndex(b.id));
+      layerArrays[L] = scored.map(s => s.id);
+    }
+  }
+}
+
+function getSugiyamaLayerArrays() {
+  const key = sugiyamaLayoutCacheKey();
+  if (sugiyamaLayerOrder && sugiyamaLayoutKey === key) return sugiyamaLayerOrder;
+
+  const nodeIds = circularSlots.map(s => s.id);
+  const links = makeCircularLinks();
+  const rankEdges = sugiyamaRankEdges(nodeIds, links);
+
+  const layer = new Map(nodeIds.map(id => [id, sugiyamaBookRank(id)]));
+  const layerArrays = SHELL_RING_ORDER.map(() => []);
+  for (const id of nodeIds) layerArrays[layer.get(id)].push(id);
+  for (const ids of layerArrays) {
+    ids.sort((a, b) => slotIndex(a) - slotIndex(b));
+  }
+
+  const chainEdges = [];
+  let dummySeq = 0;
+  for (const [s, t] of rankEdges) {
+    const ls = layer.get(s);
+    const lt = layer.get(t);
+    if (lt <= ls + 1) {
+      chainEdges.push([s, t]);
+      continue;
+    }
+    let prev = s;
+    for (let L = ls + 1; L < lt; L++) {
+      const dummy = `__sgy_dummy_${dummySeq++}`;
+      layer.set(dummy, L);
+      layerArrays[L].push(dummy);
+      chainEdges.push([prev, dummy]);
+      prev = dummy;
+    }
+    chainEdges.push([prev, t]);
+  }
+
+  sugiyamaBarycenterSweeps(layerArrays, chainEdges, layer);
+
+  sugiyamaLayerOrder = layerArrays;
+  sugiyamaLayoutKey = key;
+  return layerArrays;
+}
+
 function layoutSugiyama(scale) {
   const vGap = scale * 1.15;
   const colGap = scale * 1.4;
-  const groups = slotsGroupedByLane();
+  const layerArrays = getSugiyamaLayerArrays();
   const pos = {};
-  SHELL_RING_ORDER.forEach((lane, li) => {
-    const col = groups[lane];
-    const x = (li - (SHELL_RING_ORDER.length - 1) / 2) * colGap;
-    col.forEach((slot, i) => {
-      pos[slot.id] = { x, y: i * vGap };
-    });
+  layerArrays.forEach((ids, L) => {
+    let yi = 0;
+    for (const id of ids) {
+      if (isSugiyamaDummy(id)) continue;
+      pos[id] = { x: L * colGap, y: yi * vGap };
+      yi += 1;
+    }
   });
   return pos;
 }
