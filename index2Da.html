@@ -765,6 +765,15 @@ function currentLayoutKind() {
   return document.getElementById('layout')?.value || 'circular';
 }
 
+function sameBookNeighborLink(l) {
+  const s = endId(l.source);
+  const t = endId(l.target);
+  const ss = slotById(s);
+  const st = slotById(t);
+  if (!ss || !st || ss.book !== st.book) return false;
+  return Math.abs(slotIndex(s) - slotIndex(t)) === 1;
+}
+
 function arcLinkCurvature(l) {
   const s = endId(l.source);
   const t = endId(l.target);
@@ -778,7 +787,11 @@ function arcLinkCurvature(l) {
 }
 
 function linkCurvature(l) {
-  if (currentLayoutKind() === 'arc') return arcLinkCurvature(l);
+  const kind = currentLayoutKind();
+  if (kind === 'arc' || kind === 'swimlane' || kind === 'sugiyama') {
+    if (sameBookNeighborLink(l)) return 0;
+    return arcLinkCurvature(l);
+  }
   const s = endId(l.source);
   const t = endId(l.target);
   if (!reversePairs.has(s + '\0' + t)) return 0;
