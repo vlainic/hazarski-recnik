@@ -2371,20 +2371,39 @@ function initGraph() {
     .onBackgroundClick(() => setFocus(null))
     .onNodeDrag((n, translate) => {
       if (!nodeDragState || nodeDragState.id !== n.id) {
-        nodeDragState = { id: n.id, moved: false };
+        nodeDragState = {
+          id: n.id,
+          startX: n.x - (translate?.x || 0),
+          startY: n.y - (translate?.y || 0),
+          moved: false,
+        };
       }
-      if (!nodeDragState.moved
-          && Math.hypot(translate.x, translate.y) >= NODE_DRAG_REFRESH_PX) {
-        nodeDragState.moved = true;
-        if (layoutHidesRefresh()) {
-          userMovedLayout = true;
-          syncUserMovedClass();
+      if (!nodeDragState.moved) {
+        const a = Graph.graph2ScreenCoords(nodeDragState.startX, nodeDragState.startY);
+        const b = Graph.graph2ScreenCoords(n.x, n.y);
+        if (Math.hypot(b.x - a.x, b.y - a.y) >= NODE_DRAG_REFRESH_PX) {
+          nodeDragState.moved = true;
+          if (layoutHidesRefresh()) {
+            userMovedLayout = true;
+            syncUserMovedClass();
+          }
         }
       }
     })
-    .onNodeDragEnd(n => {
+    .onNodeDragEnd((n, translate) => {
       n.fx = n.x;
       n.fy = n.y;
+      if (!nodeDragState?.moved && translate && Graph) {
+        const a = Graph.graph2ScreenCoords(n.x - translate.x, n.y - translate.y);
+        const b = Graph.graph2ScreenCoords(n.x, n.y);
+        if (Math.hypot(b.x - a.x, b.y - a.y) >= NODE_DRAG_REFRESH_PX) {
+          if (nodeDragState) nodeDragState.moved = true;
+          if (layoutHidesRefresh()) {
+            userMovedLayout = true;
+            syncUserMovedClass();
+          }
+        }
+      }
       if (nodeDragState?.moved) suppressNodeClick = true;
       nodeDragState = null;
     })
