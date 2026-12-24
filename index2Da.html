@@ -648,9 +648,13 @@ function degreeRadius(n) {
   return 5 + t * 11;
 }
 
+function spacingRatio() {
+  return 90 / spacing;
+}
+
 function nodeRadius(n) {
-  if (!showNodes) return degreeRadius({ degree: 0 }) / 2;
-  return degreeRadius(n);
+  const base = !showNodes ? degreeRadius({ degree: 0 }) / 2 : degreeRadius(n);
+  return base * spacingRatio();
 }
 
 function bookListLabel(books) {
