@@ -7,13 +7,13 @@
 - [x] `veridbeni-ugovor-koena` split out of Ateh (structure + links).
 - [x] Author notes → `parse_hazrec.py` → `graph.json` (wired only in `docs/index.html`, not on full-book pages).
 - [x] **Full-book 3D viewer** → `index3D.html`.
-- [x] **2D ReGraph-style viewer** → `index2Dr.html` (dark force-graph, neighbor ghost).
+- [x] **2D ReGraph-style viewer** → `index2Dr.html` (dark force-graph, neighbor ghost; Altair-matched layouts + Draw Reading Path; node drag + refresh-after-move).
 - [x] **2D Altair-style viewer** → `index2Da.html`: dark UI; nine layouts (incl. **Swimlane** left-aligned lanes, **Sugiyama** book-rank vertical columns with within-book crossing reorder, **Arc** book-order slot layouts); tooltips; gray thin arrows; mutual-link curvature; degree-sized nodes; reading-order chain edges; **circular multi-slot** tri/dual nodes; short uvod/prilog titles; ReGraph page untouched.
 - [x] **English default + Serbian Latin** (`?lang=sr`) on `index2Da.html`, `index2Dr.html`, `index3D.html`; language kept on cross-links.
 - [x] Altair: Ljuske min-angle slider (5–20°); refresh icon only where useful; selected-node links white at 2× width.
 - [x] Altair: **Show Nodes** checkbox (default on) on the Layout row; unchecked shrinks every node to half the smallest radius and hides disc marks.
 - [x] Altair: node radius scales inversely with **Razmak** (`90 / spacing`; default 90 keeps ratio 1; larger spacing → smaller circles).
-- [x] **Draw Reading Path** (formerly "Tvoj put") on `index2Da.html`: right panel, Order = Empty / Book order / Vlainic path / Custom, Path + Unused lists with SortableJS whole-row drag, count+1 height split with 96px minimum.
+- [x] **Draw Reading Path** (formerly "Tvoj put") on `index2Da.html` and `index2Dr.html`: right panel, Order = Empty / Book order / Vlainic path / Custom, Path + Unused lists with SortableJS whole-row drag, count+1 height split with 96px minimum.
 - [x] Altair: Arc / Swimlane / Sugiyama links straight only between same-book adjacent slots; everything else uses arc bow (`sameBookNeighborLink` in `linkCurvature`).
 - [x] Altair: link width and arrow size scale with Razmak (`spacingRatio()`), same as node discs.
 - [x] Altair: layout menu order Circle → Swimlane → Sugiyama → Arc → Shells → Force → …
@@ -40,6 +40,6 @@
 - `map.json` legacy only.
 - Non-circular Altair layouts can be dense; use Razmak / zoom.
 - Circular layout shows **more nodes** than merged count (~slots along book index).
-- Vlainic path and Custom are Altair-only; 3D and ReGraph do not show the path.
+- Vlainic path and Custom are on Altair and ReGraph only; 3D does not show the path.
 - Horizontal indent is a short sideways drag; it can feel tight on touch screens.
 - `python` may be missing; use `python3`. A server whose cwd is `docs/` will 404 the root HTML pages.

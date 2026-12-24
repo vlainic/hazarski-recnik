@@ -12,23 +12,34 @@
     --muted: #9aa3b5;
     --border: rgba(255, 255, 255, 0.08);
   }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
     font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
   #g { position: absolute; inset: 0; }
+  #g canvas { display: block; }
   #ui {
     position: absolute; top: 14px; left: 14px; z-index: 2;
     background: var(--panel); backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
-    max-width: min(300px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow-y: auto;
+    max-width: min(310px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow-y: auto;
   }
   #ui h1 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
   #mode { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
   .legend { margin: 10px 0; font-size: 13px; }
   .legend div { margin: 4px 0; display: flex; align-items: center; gap: 8px; }
   .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
-  .dots-pair { display: flex; gap: 2px; }
-  .dots-pair span { width: 9px; height: 9px; border-radius: 50%; }
   label.row { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+  .layout-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 10px 0 4px; gap: 8px;
+  }
+  .layout-header label.row { margin: 0; }
+  .show-nodes {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    white-space: nowrap;
+  }
+  .show-nodes input { margin: 0; accent-color: #c45c4a; cursor: pointer; }
   select, button {
     width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px;
     border: 1px solid var(--border); background: #252830; color: var(--text); font-size: 14px;
@@ -40,12 +51,105 @@
   #sel { color: var(--text); min-height: 2.5em; }
   #load { color: var(--muted); }
   .err { color: #f08080; }
-  .btn-row { display: flex; gap: 6px; margin-top: 6px; }
-  .btn-row button { flex: 1; margin-top: 0; }
-  a.switch { color: #9ab4ff; font-size: 13px; }
+  .space-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 10px 0 4px; gap: 8px;
+  }
+  .space-header label.row { margin: 0; }
+  #reheat {
+    width: auto; flex-shrink: 0; margin-top: 0; padding: 4px;
+    background: transparent; border: none; color: var(--muted); line-height: 0;
+  }
+  #reheat:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+  #reheat svg { width: 18px; height: 18px; display: block; }
+  #ui.circular-layout #reheat,
+  #ui.shell-layout #reheat,
+  #ui.swimlane-layout #reheat,
+  #ui.sugiyama-layout #reheat,
+  #ui.arc-layout #reheat,
+  #ui.spectral-layout #reheat,
+  #ui.kamada-layout #reheat { display: none; }
+  #ui.user-moved.circular-layout #reheat,
+  #ui.user-moved.shell-layout #reheat,
+  #ui.user-moved.swimlane-layout #reheat,
+  #ui.user-moved.sugiyama-layout #reheat,
+  #ui.user-moved.arc-layout #reheat,
+  #ui.user-moved.spectral-layout #reheat,
+  #ui.user-moved.kamada-layout #reheat { display: block; }
+  #shell-angle-controls { display: none; }
+  #ui.shell-layout #shell-angle-controls { display: block; }
   .lang { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
   .lang a { color: #9ab4ff; text-decoration: none; margin-right: 8px; }
   .lang a[aria-current="page"] { color: var(--text); pointer-events: none; }
+  .nav { margin-top: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+  .nav a { color: #9ab4ff; text-decoration: none; }
+  .nav a:hover { text-decoration: underline; }
+  .force-graph-container .float-tooltip-kap {
+    padding: 6px 10px !important; max-width: 280px !important;
+    font: 13px/1.35 "Segoe UI", system-ui, sans-serif !important;
+    color: var(--text) !important;
+    background: rgba(28, 30, 38, 0.96) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+    z-index: 10;
+  }
+  #drawReadingPathToggle {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    width: auto; margin: 0; padding: 8px 14px;
+  }
+  #drawReadingPathPanel {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 3;
+    background: var(--panel); backdrop-filter: blur(8px);
+    box-shadow: -2px 0 16px rgba(0, 0, 0, 0.35);
+    padding: 14px 16px; border-radius: 0; border-left: 1px solid var(--border);
+    width: min(320px, 100vw);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  #drawReadingPathPanel[hidden] { display: none; }
+  #drawReadingPathPanel h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .path-panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-shrink: 0; margin-bottom: 8px;
+  }
+  #drawReadingPathClose {
+    width: auto; flex-shrink: 0; margin: 0; padding: 4px 8px; font-size: 18px; line-height: 1;
+  }
+  #drawReadingPathBody { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #pathMode { margin-top: 4px; }
+  .path-list-block {
+    flex: 1 1 0; display: flex; flex-direction: column;
+    min-height: 96px; margin-top: 6px; overflow: hidden;
+  }
+  .path-list-block label.row { margin: 0 0 4px; flex-shrink: 0; }
+  .path-items {
+    list-style: none; margin: 0; padding: 0; flex: 1 1 0; min-height: 0;
+    overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;
+    background: rgba(0, 0, 0, 0.12);
+  }
+  .path-item {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 8px; border-radius: 4px; font-size: 13px;
+    border: 1px solid transparent;
+  }
+  .path-item:hover { background: rgba(255, 255, 255, 0.04); }
+  .path-item.sortable-ghost { opacity: 0.45; border-color: var(--border); }
+  .path-handle {
+    flex-shrink: 0; width: 1.1em; cursor: grab; color: var(--muted); font-size: 11px;
+    letter-spacing: -2px; padding: 2px 0; user-select: none; text-align: center;
+  }
+  .path-handle:active { cursor: grabbing; }
+  .path-handle--off { cursor: default; visibility: hidden; }
+  #drawReadingPathPanel.path-locked .path-handle { visibility: hidden; }
+  #drawReadingPathPanel:not(.path-locked) .path-item { cursor: grab; touch-action: none; }
+  #drawReadingPathPanel:not(.path-locked) .path-item:active { cursor: grabbing; }
+  .path-step {
+    flex-shrink: 0; width: 1.6em; text-align: right; color: #e87d5c; font-weight: 600; font-size: 12px;
+  }
+  .path-mark {
+    flex-shrink: 0; color: #eef1f8; font-weight: 600; font-size: 12px; opacity: 0.85;
+  }
+  .path-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -58,28 +162,85 @@
   <p id="mode">Whole book · 2D flexible</p>
   <p id="load">Loading…</p>
   <div class="legend" id="legend" hidden></div>
-  <label class="row" for="layout" id="layoutLabel">Layout</label>
+  <div class="layout-header">
+    <label class="row" for="layout" id="layoutLabel">Layout</label>
+    <label class="show-nodes" for="showNodes">
+      <input type="checkbox" id="showNodes" checked disabled>
+      <span id="showNodesLabel">Show Nodes</span>
+    </label>
+  </div>
   <select id="layout" disabled>
-    <option value="organic" selected>Organic</option>
-    <option value="books">By books</option>
-    <option value="radial">Radial</option>
+    <option value="circular" selected>Circle</option>
+    <option value="swimlane">Swimlane</option>
+    <option value="sugiyama">Sugiyama</option>
+    <option value="arc">Arc</option>
+    <option value="shell">Shells</option>
+    <option value="force">Force</option>
+    <option value="spring">Spring</option>
+    <option value="spectral">Spectral</option>
+    <option value="kamada">Kamada–Kawai</option>
   </select>
-  <label class="row" for="space" id="spaceLabel">Spacing</label>
-  <input type="range" id="space" min="40" max="140" value="80" disabled>
-  <div class="btn-row">
-    <button type="button" id="reheat" disabled>Again</button>
-    <button type="button" id="clear" disabled>Clear selection</button>
+  <div class="space-header">
+    <label class="row" for="space" id="spaceLabel">Spacing</label>
+    <button type="button" id="reheat" disabled aria-label="Refresh" title="Refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+        <polyline points="21 3 21 9 15 9"/>
+      </svg>
+    </button>
+  </div>
+  <input type="range" id="space" min="50" max="160" value="90" disabled>
+  <div id="shell-angle-controls">
+    <label class="row" for="shellMinAngle" id="minAngleLabel">Min. angle</label>
+    <input type="range" id="shellMinAngle" min="5" max="20" value="15" disabled>
   </div>
   <div id="stat"></div>
   <div id="sel"></div>
   <p id="hint" hidden>Click a node to highlight neighbors. Empty space clears.</p>
-  <p><a class="switch" id="navAltair" href="index2Da.html">2D fixed →</a> · <a class="switch" id="nav3d" href="index3D.html">3D flexible →</a></p>
+  <nav class="nav">
+    <a href="index2Da.html" id="navAltair">2D fixed →</a>
+    <a href="index3D.html" id="nav3d">3D flexible →</a>
+  </nav>
 </div>
+<button type="button" id="drawReadingPathToggle" hidden>Draw Reading Path</button>
+<aside id="drawReadingPathPanel" hidden>
+  <div class="path-panel-head">
+    <h2 id="drawReadingPathHeading">Draw Reading Path</h2>
+    <button type="button" id="drawReadingPathClose" aria-label="Close">×</button>
+  </div>
+  <div id="drawReadingPathBody">
+    <label class="row" for="pathMode" id="pathModeLabel">Order</label>
+    <select id="pathMode">
+      <option value="empty" selected>Empty</option>
+      <option value="book">Book order</option>
+      <option value="vlainic">Vlainic path</option>
+      <option value="custom">Custom</option>
+    </select>
+    <div class="path-list-block" id="pathListBlock">
+      <label class="row" id="pathSectionLabel">Path</label>
+      <ul id="pathList" class="path-items"></ul>
+    </div>
+    <div class="path-list-block" id="unusedListBlock">
+      <label class="row" id="unusedSectionLabel">Unused</label>
+      <ul id="unusedList" class="path-items"></ul>
+    </div>
+  </div>
+</aside>
 <div id="g"></div>
 
 <script type="module">
 import ForceGraph from 'https://esm.sh/force-graph@1.49.0';
-import { forceCollide } from 'https://esm.sh/d3-force@3';
+import Sortable from 'https://esm.sh/sortablejs@1.15.6';
+import {
+  forceCollide,
+  forceSimulation,
+  forceLink,
+  forceManyBody,
+  forceCenter,
+  forceX,
+  forceY,
+} from 'https://esm.sh/d3-force@3';
 
 const COL = {
   crvena: '#e07058',
@@ -92,33 +253,84 @@ const COL = {
   appendix: '#8b93a0',
 };
 
+const GHOST = 0.07;
+const LINK = 'rgba(170, 170, 180, 0.42)';
+const LINK_HI = 'rgba(200, 205, 220, 0.75)';
+const LINK_GHOST = 'rgba(170, 170, 180, 0.07)';
+const LINK_BASE = 0.5;
+const NODE_DRAG_REFRESH_PX = 4;
+
 const I18N = {
   en: {
     htmlLang: 'en',
     docTitle: 'Dictionary of the Khazars — 2D flexible',
     heading: 'Dictionary of the Khazars',
     mode: 'Whole book · 2D flexible',
+    modeDrawReadingPath: 'Draw Reading Path · 2D flexible',
+    drawReadingPath: 'Draw Reading Path',
+    pathModeLabel: 'Order',
+    pathModes: {
+      empty: 'Empty',
+      book: 'Book order',
+      vlainic: 'Vlainic path',
+      custom: 'Custom',
+    },
+    pathSection: 'Path',
+    unusedSection: 'Unused',
+    pathClose: 'Close',
     loading: 'Loading…',
     layout: 'Layout',
-    layouts: { organic: 'Organic', books: 'By books', radial: 'Radial' },
+    layouts: {
+      circular: 'Circle',
+      shell: 'Shells',
+      swimlane: 'Swimlane',
+      sugiyama: 'Sugiyama',
+      arc: 'Arc',
+      force: 'Force',
+      spring: 'Spring',
+      spectral: 'Spectral',
+      kamada: 'Kamada–Kawai',
+    },
     spacing: 'Spacing',
-    again: 'Again',
-    clear: 'Clear selection',
+    showNodes: 'Show Nodes',
+    refresh: 'Refresh',
+    minAngle: 'Min. angle',
     hint: 'Click a node to highlight neighbors. Empty space clears.',
     navAltair: '2D fixed →',
     nav3d: '3D flexible →',
     legend: {
-      crvena: 'Red book', zelena: 'Green book', zuta: 'Yellow book',
-      allThree: 'In all three books', dual: 'In two books',
-      intro: 'Introduction', appendix: 'Appendices',
+      crvena: 'Red book',
+      zelena: 'Green book',
+      zuta: 'Yellow book',
+      allThree: 'In all three books',
+      dual: 'In two books',
+      intro: 'Introduction',
+      appendix: 'Appendices',
     },
     kind: {
-      crvena: 'Red', zelena: 'Green', zuta: 'Yellow',
-      allThree: 'Three books', dual: 'Two books', intro: 'Introduction', appendix: 'Appendix',
+      crvena: 'Red',
+      zelena: 'Green',
+      zuta: 'Yellow',
+      allThree: 'Three books',
+      dual: 'Two books',
+      intro: 'Introduction',
+      appendix: 'Appendix',
     },
-    book: { crvena: 'Red book', zelena: 'Green book', zuta: 'Yellow book', intro: 'Introduction' },
-    entries: 'entries',
+    book: {
+      crvena: 'Red book',
+      zelena: 'Green book',
+      zuta: 'Yellow book',
+      intro: 'Introduction',
+    },
+    short: {
+      prethodne_napomene: 'Intro',
+      appendix_I: 'Appendix 1',
+      appendix_II: 'Appendix 2',
+      zavrsna_napomena: 'Note',
+    },
     links: 'links',
+    entries: 'entries',
+    directed: 'from → to',
     loadError: 'Error (run python3 -m http.server from the repo root).',
   },
   sr: {
@@ -126,27 +338,71 @@ const I18N = {
     docTitle: 'Hazarski rečnik — 2D fleksibilno',
     heading: 'Hazarski rečnik',
     mode: 'Cela knjiga · 2D fleksibilno',
+    modeDrawReadingPath: 'Nacrtaj put čitanja · 2D fleksibilno',
+    drawReadingPath: 'Nacrtaj put čitanja',
+    pathModeLabel: 'Redosled',
+    pathModes: {
+      empty: 'Prazno',
+      book: 'Redosled knjige',
+      vlainic: 'Vlainićev put',
+      custom: 'Prilagođeno',
+    },
+    pathSection: 'Put',
+    unusedSection: 'Neiskorišćeno',
+    pathClose: 'Zatvori',
     loading: 'Učitavanje…',
     layout: 'Raspored',
-    layouts: { organic: 'Organski', books: 'Po knjigama', radial: 'Radijalno' },
+    layouts: {
+      circular: 'Krug',
+      shell: 'Ljuske',
+      swimlane: 'Swimlane',
+      sugiyama: 'Sugiyama',
+      arc: 'Luk',
+      force: 'Sila',
+      spring: 'Opruga',
+      spectral: 'Spektralni',
+      kamada: 'Kamada–Kawai',
+    },
     spacing: 'Razmak',
-    again: 'Ponovo',
-    clear: 'Poništi izbor',
+    showNodes: 'Prikaži čvorove',
+    refresh: 'Ponovo',
+    minAngle: 'Min. ugao',
     hint: 'Klik na čvor: istakni susede. Prazno polje: poništi.',
     navAltair: '2D fiksno →',
     nav3d: '3D fleksibilno →',
     legend: {
-      crvena: 'Crvena knjiga', zelena: 'Zelena knjiga', zuta: 'Žuta knjiga',
-      allThree: 'U sve tri knjige', dual: 'U dve knjige',
-      intro: 'Uvod', appendix: 'Prilozi',
+      crvena: 'Crvena knjiga',
+      zelena: 'Zelena knjiga',
+      zuta: 'Žuta knjiga',
+      allThree: 'U sve tri knjige',
+      dual: 'U dve knjige',
+      intro: 'Uvod',
+      appendix: 'Prilozi',
     },
     kind: {
-      crvena: 'Crvena', zelena: 'Zelena', zuta: 'Žuta',
-      allThree: 'Tri knjige', dual: 'Dve knjige', intro: 'Uvod', appendix: 'Prilog',
+      crvena: 'Crvena',
+      zelena: 'Zelena',
+      zuta: 'Žuta',
+      allThree: 'Tri knjige',
+      dual: 'Dve knjige',
+      intro: 'Uvod',
+      appendix: 'Prilog',
     },
-    book: { crvena: 'Crvena knjiga', zelena: 'Zelena knjiga', zuta: 'Žuta knjiga', intro: 'Uvod' },
-    entries: 'odrednica',
+    book: {
+      crvena: 'Crvena knjiga',
+      zelena: 'Zelena knjiga',
+      zuta: 'Žuta knjiga',
+      intro: 'Uvod',
+    },
+    short: {
+      prethodne_napomene: 'Uvod',
+      appendix_I: 'Prilog 1',
+      appendix_II: 'Prilog 2',
+      zavrsna_napomena: 'Napomena',
+    },
     links: 'veza',
+    entries: 'odrednica',
+    directed: 'od → do',
     loadError: 'Greška (python3 -m http.server iz korena repoa).',
   },
 };
@@ -155,22 +411,65 @@ const LANG = new URLSearchParams(location.search).get('lang') === 'sr' ? 'sr' : 
 const T = I18N[LANG];
 const KIND_LABEL = T.kind;
 const BOOK_LABEL = T.book;
-
-function pageHref(file) {
-  return LANG === 'sr' ? `${file}?lang=sr` : file;
-}
+const SHORT_TITLES = T.short;
 
 const APPENDIX_KEYS = new Set(['appendix_I', 'appendix_II', 'zavrsna_napomena']);
 const DUAL_ENTITY = 'mokadasa-al-safer';
-const GHOST = 0.07;
-const LINK = 'rgba(170, 170, 180, 0.42)';
-const LINK_HI = 'rgba(200, 205, 220, 0.75)';
+
+function displayTitle(id, fallback) {
+  return SHORT_TITLES[id] || fallback;
+}
+
+const SHELL_RING = {
+  intro: 0.32,
+  crvena: 0.52,
+  zelena: 0.72,
+  zuta: 0.92,
+  appendix: 1.12,
+};
 
 let Graph = null;
 let graphData = { nodes: [], links: [] };
-let spacing = 80;
+let linkRecords = [];
+let reversePairs = new Set();
+let bookOrder = [];
+let circularSlots = [];
+let circularSlotIds = new Set();
+let canonicalNode = new Map();
+let spacing = 90;
+let showNodes = true;
+let shellMinAngleDeg = 15;
 let focusIds = null;
 let selectedNode = null;
+let userMovedLayout = false;
+let nodeDragState = null;
+let pathIds = [];
+let unusedIds = [];
+let pathMode = 'empty';
+let pathSteps = [];
+let pathHopKeys = new Set();
+let pathGhostHopKeys = new Set();
+let pathSortablePath = null;
+let pathSortableUnused = null;
+let entitySlotCounts = new Map();
+let vlainicPathSlots = [];
+let vlainicPathMeta = new Map();
+let customPathMeta = new Map();
+let indentDrag = null;
+let suppressPathListClick = false;
+let suppressNodeClick = false;
+let shellAnglesById = null;
+let shellOptimizeKey = '';
+let sugiyamaLayerOrder = null;
+let sugiyamaLayoutKey = '';
+
+const PATH_INDENT_BASE = 8;
+const PATH_INDENT_STEP = 14;
+const PATH_INDENT_DRAG_THRESHOLD = 4;
+const PATH_INDENT_PX_PER_LEVEL = 8;
+
+const SHELL_RING_ORDER = ['intro', 'crvena', 'zelena', 'zuta', 'appendix'];
+const SHELL_RESHUFFLE_RINGS = ['crvena', 'zelena', 'zuta', 'appendix'];
 
 function buildMeta(structure) {
   const books = {};
@@ -198,6 +497,64 @@ function buildMeta(structure) {
     if (!books[k]) books[k] = new Set(['appendix']);
   }
   return { books, titles, inAllThree: new Set(structure.in_all_three_books || []) };
+}
+
+function buildBookOrder(structure, slugSet) {
+  const order = [];
+  const seen = new Set();
+  const add = entity => {
+    if (!slugSet.has(entity) || seen.has(entity)) return;
+    seen.add(entity);
+    order.push(entity);
+  };
+  if (slugSet.has('prethodne_napomene')) add('prethodne_napomene');
+  for (const book of structure.books) {
+    for (const e of book.entries) {
+      add(e.redirect_to_entity || e.entity);
+    }
+  }
+  for (const k of ['appendix_I', 'appendix_II', 'zavrsna_napomena']) add(k);
+  for (const id of slugSet) {
+    if (!seen.has(id)) order.push(id);
+  }
+  return order;
+}
+
+function buildCircularSlots(structure, slugSet) {
+  circularSlotIds.clear();
+  const slots = [];
+  const push = (entity, book) => {
+    if (!slugSet.has(entity)) return;
+    const id = `${entity}@${book}`;
+    if (circularSlotIds.has(id)) return;
+    circularSlotIds.add(id);
+    slots.push({ id, entity, book });
+  };
+  if (slugSet.has('prethodne_napomene')) push('prethodne_napomene', 'intro');
+  for (const book of structure.books) {
+    for (const e of book.entries) {
+      push(e.redirect_to_entity || e.entity, book.key);
+    }
+  }
+  for (const k of ['appendix_I', 'appendix_II', 'zavrsna_napomena']) push(k, 'appendix');
+  for (const id of slugSet) {
+    if (!slots.some(s => s.entity === id)) push(id, 'extra');
+  }
+  return slots;
+}
+
+function sectionBookKey(section) {
+  if (section === 'intro') return 'intro';
+  if (section === 'crvena' || section === 'zelena' || section === 'zuta') return section;
+  return 'appendix';
+}
+
+function circularNodeId(entity, section) {
+  const book = sectionBookKey(section);
+  const id = `${entity}@${book}`;
+  if (circularSlotIds.has(id)) return id;
+  const slot = circularSlots.find(s => s.entity === entity);
+  return slot ? slot.id : entity;
 }
 
 function nodeKind(slug, booksSet, inAllThree) {
@@ -230,17 +587,38 @@ function buildGraph(links, structure) {
       tgts.forEach(t => slugSet.add(t));
     }
   }
+  bookOrder = buildBookOrder(structure, slugSet);
+  circularSlotIds = new Set();
+  circularSlots = buildCircularSlots(structure, slugSet);
   const edgeKeys = new Set();
   const rawLinks = [];
-  for (const [, entries] of Object.entries(links)) {
+  linkRecords = [];
+  for (const [section, entries] of Object.entries(links)) {
     for (const [src, tgts] of Object.entries(entries)) {
       for (const tgt of tgts) {
         if (src === tgt) continue;
         const key = src + '\0' + tgt;
         if (edgeKeys.has(key)) continue;
         edgeKeys.add(key);
-        rawLinks.push({ source: src, target: tgt });
+        const rec = { source: src, target: tgt, section };
+        rawLinks.push(rec);
+        linkRecords.push(rec);
       }
+    }
+  }
+  for (let i = 0; i < bookOrder.length - 1; i++) {
+    const src = bookOrder[i];
+    const tgt = bookOrder[i + 1];
+    if (!slugSet.has(src) || !slugSet.has(tgt)) continue;
+    const key = src + '\0' + tgt;
+    if (edgeKeys.has(key)) continue;
+    edgeKeys.add(key);
+    rawLinks.push({ source: src, target: tgt });
+  }
+  reversePairs = new Set();
+  for (const l of rawLinks) {
+    if (edgeKeys.has(l.target + '\0' + l.source)) {
+      reversePairs.add(l.source + '\0' + l.target);
     }
   }
   const degree = {};
@@ -249,15 +627,27 @@ function buildGraph(links, structure) {
   const nodes = [...slugSet].map(id => {
     const booksSet = meta.books[id] || new Set(['appendix']);
     const kind = nodeKind(id, booksSet, meta.inAllThree);
+    const rawTitle = meta.titles[id] || id.replace(/-/g, ' ');
+    const title = displayTitle(id, rawTitle);
     return {
       id,
-      title: meta.titles[id] || id.replace(/-/g, ' '),
+      title,
+      label: shortLabel(title),
       books: [...booksSet].sort(),
       kind,
       degree: degree[id] || 0,
     };
   });
+  canonicalNode = new Map(nodes.map(n => [n.id, n]));
+  shellAnglesById = null;
+  shellOptimizeKey = '';
+  sugiyamaLayerOrder = null;
+  sugiyamaLayoutKey = '';
   return { nodes, links: rawLinks };
+}
+
+function shortLabel(title) {
+  return title.length > 22 ? title.slice(0, 20) + '…' : title;
 }
 
 function endId(end) {
@@ -277,17 +667,32 @@ function nodePaint(n) {
   }
 }
 
-function nodeRadius(n) {
+function spacingRatio() {
+  return 90 / spacing;
+}
+
+function baseNodeRadius(n) {
   return 4 + Math.sqrt(n.degree || 0) * 1.35;
+}
+
+function nodeRadius(n) {
+  const smallest = baseNodeRadius({ degree: 0 });
+  const base = !showNodes ? smallest / 2 : baseNodeRadius(n);
+  return base * spacingRatio();
 }
 
 function bookListLabel(books) {
   return books.map(b => BOOK_LABEL[b] || b).join(', ');
 }
 
+function displayedLinks() {
+  if (!Graph) return graphData.links;
+  return Graph.graphData().links || [];
+}
+
 function neighborSet(centerId) {
   const ids = new Set([centerId]);
-  for (const l of graphData.links) {
+  for (const l of displayedLinks()) {
     const s = endId(l.source);
     const t = endId(l.target);
     if (s === centerId) ids.add(t);
@@ -296,16 +701,67 @@ function neighborSet(centerId) {
   return ids;
 }
 
-function setFocus(node) {
-  selectedNode = node;
-  focusIds = node ? neighborSet(node.id) : null;
-  if (node) {
-    document.getElementById('sel').innerHTML =
-      `<strong>${node.title}</strong><br>${bookListLabel(node.books)}`;
-  } else {
-    document.getElementById('sel').textContent = '';
+function hopKey(a, b) {
+  return a + '\0' + b;
+}
+
+function linkOnPath(l) {
+  return pathHopKeys.has(hopKey(endId(l.source), endId(l.target)));
+}
+
+function linkIsPathGhost(l) {
+  return !!l.pathGhost || pathGhostHopKeys.has(hopKey(endId(l.source), endId(l.target)));
+}
+
+function parseHexColor(hex) {
+  const raw = String(hex || '').replace('#', '');
+  const expanded = raw.length === 3
+    ? raw.split('').map(c => c + c).join('')
+    : raw;
+  const n = parseInt(expanded, 16);
+  if (Number.isNaN(n)) return { r: 128, g: 128, b: 128 };
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function mixHexColors(a, b, t = 0.5) {
+  const ca = parseHexColor(a);
+  const cb = parseHexColor(b);
+  const ch = x => Math.round(x).toString(16).padStart(2, '0');
+  const r = ca.r + (cb.r - ca.r) * t;
+  const g = ca.g + (cb.g - ca.g) * t;
+  const bl = ca.b + (cb.b - ca.b) * t;
+  return `#${ch(r)}${ch(g)}${ch(bl)}`;
+}
+
+function nodeLinkColor(n) {
+  if (!n) return LINK;
+  if (n.circularSplit) return mixHexColors(n.splitLeft, n.splitRight);
+  if (n.kind === 'dual') {
+    const [a, b] = bookColorsForDual(n.books);
+    return mixHexColors(a, b);
   }
-  if (Graph) Graph.nodeOpacity(nodeOpacity).linkOpacity(linkOpacity).linkColor(linkColor);
+  return nodePaint(n);
+}
+
+function linkTargetNode(l) {
+  const { t } = linkNodeEnds(l);
+  if (t) return t;
+  return Graph ? graphNodeById(endId(l.target)) : null;
+}
+
+function linkColor(l) {
+  if (linkIsPathGhost(l) || linkOnPath(l)) return nodeLinkColor(linkTargetNode(l));
+  if (!focusIds) return LINK;
+  const s = endId(l.source);
+  const t = endId(l.target);
+  return focusIds.has(s) && focusIds.has(t) ? LINK_HI : LINK_GHOST;
+}
+
+function linkWidth(l) {
+  const k = spacingRatio();
+  if (linkIsPathGhost(l)) return 1.2 * k;
+  if (linkOnPath(l)) return LINK_BASE * 3 * k;
+  return LINK_BASE * k;
 }
 
 function nodeOpacity(n) {
@@ -313,123 +769,1455 @@ function nodeOpacity(n) {
   return focusIds.has(n.id) ? 1 : GHOST;
 }
 
-function linkOpacity(l) {
-  if (!focusIds) return 1;
+function linkNodeEnds(l) {
+  const s = typeof l.source === 'object' ? l.source : null;
+  const t = typeof l.target === 'object' ? l.target : null;
+  return { s, t };
+}
+
+function linkDrawLength(l) {
+  const { s, t } = linkNodeEnds(l);
+  if (!s || !t || s.x == null || t.x == null) return 0;
+  const d = Math.hypot(t.x - s.x, t.y - s.y);
+  const pad = nodeRadius(s) + nodeRadius(t) + 4;
+  return Math.max(0, d - pad);
+}
+
+function baseLinkDirectionalArrowLength(l) {
+  const chord = linkDrawLength(l);
+  const k = spacingRatio();
+  if (chord < 8 * k) return 0;
+  return Math.min(2.5 * k, chord * 0.42);
+}
+
+function linkDirectionalArrowLengthFor(l) {
+  const base = baseLinkDirectionalArrowLength(l);
+  if (linkIsPathGhost(l)) return base * 2;
+  return linkOnPath(l) ? base * 3 : base;
+}
+
+function linkDirectionalArrowColor(l) {
+  return linkColor(l);
+}
+
+function linkLineDashFor(l) {
+  return linkIsPathGhost(l) ? [4, 4] : null;
+}
+
+function currentLayoutKind() {
+  return document.getElementById('layout')?.value || 'circular';
+}
+
+function sameBookNeighborLink(l) {
   const s = endId(l.source);
   const t = endId(l.target);
-  return focusIds.has(s) && focusIds.has(t) ? 1 : GHOST;
+  const ss = slotById(s);
+  const st = slotById(t);
+  if (!ss || !st || ss.book !== st.book) return false;
+  return Math.abs(slotIndex(s) - slotIndex(t)) === 1;
 }
 
-function linkColor(l) {
-  if (!focusIds) return LINK;
+function arcLinkCurvature(l) {
   const s = endId(l.source);
   const t = endId(l.target);
-  return focusIds.has(s) && focusIds.has(t) ? LINK_HI : LINK;
+  const dist = Math.abs(slotIndex(s) - slotIndex(t));
+  let curve = Math.min(0.12 + dist * 0.014, 0.88);
+  if (reversePairs.has(s + '\0' + t)) {
+    curve *= s < t ? 1 : 0.88;
+    return s < t ? curve : -curve;
+  }
+  return curve;
 }
 
-const COLUMN = {
-  crvena: -280,
-  zelena: 0,
-  zuta: 280,
-  allThree: 0,
-  dual: 140,
-  intro: -280,
-  appendix: 280,
-};
-
-function clearPins() {
-  graphData.nodes.forEach(n => {
-    n.fx = n.fy = undefined;
-  });
+function linkCurvature(l) {
+  const kind = currentLayoutKind();
+  if (kind === 'arc' || kind === 'swimlane' || kind === 'sugiyama') {
+    if (sameBookNeighborLink(l)) return 0;
+    return arcLinkCurvature(l);
+  }
+  const s = endId(l.source);
+  const t = endId(l.target);
+  if (!reversePairs.has(s + '\0' + t)) return 0;
+  const { s: sn, t: tn } = linkNodeEnds(l);
+  if (sn && tn && sn.x != null) {
+    const d = Math.hypot(tn.x - sn.x, tn.y - sn.y);
+    if (d < 32) return 0;
+  }
+  return s < t ? 0.28 : -0.28;
 }
 
-function applyBookSeeds() {
-  graphData.nodes.forEach((n, i) => {
-    let x = COLUMN[n.kind] ?? (i % 5) * 40 - 80;
-    let y = (n.kind === 'intro' || n.kind === 'appendix') ? 200 : (i % 7) * 25 - 60;
-    n.x = x + (Math.random() - 0.5) * 50;
-    n.y = y + (Math.random() - 0.5) * 50;
-    n.fx = n.fy = undefined;
-  });
+function shellRingForSlot(n) {
+  const book = n.circularBook;
+  if (book === 'intro') return 'intro';
+  if (book === 'crvena' || book === 'zelena' || book === 'zuta') return book;
+  return 'appendix';
 }
 
-function applyRadial(centerId) {
-  if (!centerId) return false;
-  const neighbors = [...neighborSet(centerId)].filter(id => id !== centerId);
-  const center = graphData.nodes.find(n => n.id === centerId);
-  if (!center) return false;
-  center.fx = 0;
-  center.fy = 0;
-  const r = 110 + neighbors.length * 4;
-  neighbors.forEach((id, i) => {
-    const n = graphData.nodes.find(x => x.id === id);
-    if (!n) return;
-    const a = (2 * Math.PI * i) / neighbors.length;
-    n.fx = Math.cos(a) * r;
-    n.fy = Math.sin(a) * r;
+function orderIndex(id) {
+  const i = bookOrder.indexOf(id);
+  return i >= 0 ? i : bookOrder.length;
+}
+
+function layoutCircular(scale) {
+  const slots = circularSlots.length
+    ? circularSlots
+    : graphData.nodes.map(n => ({ id: n.id, entity: n.id, book: 'extra' }));
+  const r = scale * 1.25;
+  const pos = {};
+  slots.forEach((slot, i) => {
+    const a = (2 * Math.PI * i) / slots.length - Math.PI / 2;
+    pos[slot.id] = { x: r * Math.cos(a), y: r * Math.sin(a) };
   });
-  graphData.nodes.forEach(n => {
-    if (n.id !== centerId && !neighbors.includes(n.id)) {
-      n.fx = n.x;
-      n.fy = n.y;
+  return pos;
+}
+
+function laneKeyForBook(book) {
+  if (book === 'intro') return 'intro';
+  if (book === 'crvena' || book === 'zelena' || book === 'zuta') return book;
+  return 'appendix';
+}
+
+function slotsGroupedByLane() {
+  const groups = Object.fromEntries(SHELL_RING_ORDER.map(k => [k, []]));
+  for (const slot of circularSlots) {
+    const lane = laneKeyForBook(slot.book);
+    groups[lane].push(slot);
+  }
+  return groups;
+}
+
+function laneSectionLabel(lane) {
+  if (lane === 'intro') return BOOK_LABEL.intro;
+  if (lane === 'appendix') return LANG === 'sr' ? 'Prilozi' : 'Appendices';
+  return BOOK_LABEL[lane] || lane;
+}
+
+function layoutSwimlane(scale) {
+  const hGap = scale * 1.15;
+  const laneGap = scale * 1.4;
+  const groups = slotsGroupedByLane();
+  const pos = {};
+  SHELL_RING_ORDER.forEach((lane, li) => {
+    const row = groups[lane];
+    const y = (li - (SHELL_RING_ORDER.length - 1) / 2) * laneGap;
+    row.forEach((slot, i) => {
+      pos[slot.id] = { x: i * hGap, y };
+    });
+  });
+  return pos;
+}
+
+function isSugiyamaDummy(id) {
+  return String(id).startsWith('__sgy_dummy_');
+}
+
+function sugiyamaLayoutCacheKey() {
+  const links = makeCircularLinks();
+  const parts = links.map(l => `${endId(l.source)}\t${endId(l.target)}`).sort();
+  return `${circularSlots.map(s => s.id).join('\0')}\0${parts.join('\n')}`;
+}
+
+function sugiyamaBookRank(slotId) {
+  const slot = slotById(slotId);
+  const lane = laneKeyForBook(slot?.book);
+  const i = SHELL_RING_ORDER.indexOf(lane);
+  return i >= 0 ? i : SHELL_RING_ORDER.length - 1;
+}
+
+function sugiyamaRankEdges(nodeIds, links) {
+  const idSet = new Set(nodeIds);
+  const out = [];
+  for (const l of links) {
+    const s = endId(l.source);
+    const t = endId(l.target);
+    if (s === t || !idSet.has(s) || !idSet.has(t)) continue;
+    const ls = sugiyamaBookRank(s);
+    const lt = sugiyamaBookRank(t);
+    if (ls === lt) continue;
+    out.push(ls < lt ? [s, t] : [t, s]);
+  }
+  return out;
+}
+
+function sugiyamaTieIndex(id) {
+  return isSugiyamaDummy(id) ? 99999 : slotIndex(id);
+}
+
+function sugiyamaBarycenterSweeps(layerArrays, chainEdges, layerOf) {
+  const preds = new Map();
+  const succs = new Map();
+  for (const ids of layerArrays) {
+    for (const id of ids) {
+      preds.set(id, []);
+      succs.set(id, []);
+    }
+  }
+  for (const [s, t] of chainEdges) {
+    if (!preds.has(s) || !succs.has(t)) continue;
+    succs.get(s).push(t);
+    preds.get(t).push(s);
+  }
+  const indexInLayers = () => {
+    const idx = new Map();
+    layerArrays.forEach((ids, L) => ids.forEach((id, i) => idx.set(id, i)));
+    return idx;
+  };
+
+  for (let pass = 0; pass < 10; pass++) {
+    const down = pass % 2 === 0;
+    const layerIndices = down
+      ? layerArrays.map((_, i) => i)
+      : [...layerArrays.keys()].reverse();
+    const idx = indexInLayers();
+    for (const L of layerIndices) {
+      const ids = [...layerArrays[L]];
+      const scored = ids.map((id, i) => {
+        const neighbors = down ? preds.get(id) : succs.get(id);
+        const adj = neighbors.filter(n => layerOf.get(n) === (down ? L - 1 : L + 1));
+        if (!adj.length) return { id, score: i };
+        const score = adj.reduce((sum, n) => sum + idx.get(n), 0) / adj.length;
+        return { id, score };
+      });
+      scored.sort((a, b) =>
+        a.score - b.score || sugiyamaTieIndex(a.id) - sugiyamaTieIndex(b.id));
+      layerArrays[L] = scored.map(s => s.id);
+    }
+  }
+}
+
+function getSugiyamaLayerArrays() {
+  const key = sugiyamaLayoutCacheKey();
+  if (sugiyamaLayerOrder && sugiyamaLayoutKey === key) return sugiyamaLayerOrder;
+
+  const nodeIds = circularSlots.map(s => s.id);
+  const links = makeCircularLinks();
+  const rankEdges = sugiyamaRankEdges(nodeIds, links);
+
+  const layer = new Map(nodeIds.map(id => [id, sugiyamaBookRank(id)]));
+  const layerArrays = SHELL_RING_ORDER.map(() => []);
+  for (const id of nodeIds) layerArrays[layer.get(id)].push(id);
+  for (const ids of layerArrays) {
+    ids.sort((a, b) => slotIndex(a) - slotIndex(b));
+  }
+
+  const chainEdges = [];
+  let dummySeq = 0;
+  for (const [s, t] of rankEdges) {
+    const ls = layer.get(s);
+    const lt = layer.get(t);
+    if (lt <= ls + 1) {
+      chainEdges.push([s, t]);
+      continue;
+    }
+    let prev = s;
+    for (let L = ls + 1; L < lt; L++) {
+      const dummy = `__sgy_dummy_${dummySeq++}`;
+      layer.set(dummy, L);
+      layerArrays[L].push(dummy);
+      chainEdges.push([prev, dummy]);
+      prev = dummy;
+    }
+    chainEdges.push([prev, t]);
+  }
+
+  sugiyamaBarycenterSweeps(layerArrays, chainEdges, layer);
+
+  sugiyamaLayerOrder = layerArrays;
+  sugiyamaLayoutKey = key;
+  return layerArrays;
+}
+
+function layoutSugiyama(scale) {
+  const vGap = scale * 1.15;
+  const colGap = scale * 1.4;
+  const layerArrays = getSugiyamaLayerArrays();
+  const pos = {};
+  layerArrays.forEach((ids, L) => {
+    let yi = 0;
+    for (const id of ids) {
+      if (isSugiyamaDummy(id)) continue;
+      pos[id] = { x: L * colGap, y: yi * vGap };
+      yi += 1;
     }
   });
+  return pos;
+}
+
+function layoutArc(scale) {
+  const vGap = scale * 0.9;
+  const slots = circularSlots.length
+    ? circularSlots
+    : graphData.nodes.map(n => ({ id: n.id }));
+  const pos = {};
+  const n = slots.length;
+  slots.forEach((slot, i) => {
+    const y = (i - (n - 1) / 2) * vGap;
+    pos[slot.id] = { x: 0, y };
+  });
+  return pos;
+}
+
+function bookColorsForDual(books) {
+  const main = books.filter(b => b === 'crvena' || b === 'zelena' || b === 'zuta');
+  const order = ['crvena', 'zelena', 'zuta'];
+  main.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  if (main.length >= 2) return [COL[main[0]], COL[main[1]]];
+  return [COL.dualL, COL.dualR];
+}
+
+function makeCircularNodes() {
+  return circularSlots.map(slot => {
+    const base = canonicalNode.get(slot.entity);
+    if (!base) return null;
+    const node = {
+      ...base,
+      id: slot.id,
+      entityId: slot.entity,
+      circularBook: slot.book,
+    };
+    if (base.kind === 'allThree') {
+      node.circularSplit = true;
+      node.splitLeft = COL.allThree;
+      node.splitRight = COL[slot.book] || COL.allThree;
+    } else if (base.kind === 'dual') {
+      node.circularSplit = true;
+      const [a, b] = bookColorsForDual(base.books);
+      node.splitLeft = a;
+      node.splitRight = b;
+    }
+    return node;
+  }).filter(Boolean);
+}
+
+function rebuildReversePairs(links) {
+  const keys = new Set();
+  for (const l of links) {
+    keys.add(endId(l.source) + '\0' + endId(l.target));
+  }
+  reversePairs = new Set();
+  for (const l of links) {
+    const s = endId(l.source);
+    const t = endId(l.target);
+    if (keys.has(t + '\0' + s)) reversePairs.add(s + '\0' + t);
+  }
+}
+
+function makeCircularLinks() {
+  const edgeKeys = new Set();
+  const out = [];
+  const add = (source, target) => {
+    if (source === target) return;
+    const key = source + '\0' + target;
+    if (edgeKeys.has(key)) return;
+    edgeKeys.add(key);
+    out.push({ source, target });
+  };
+  for (let i = 0; i < circularSlots.length - 1; i++) {
+    add(circularSlots[i].id, circularSlots[i + 1].id);
+  }
+  for (const rec of linkRecords) {
+    add(
+      circularNodeId(rec.source, rec.section),
+      circularNodeId(rec.target, rec.section),
+    );
+  }
+  rebuildReversePairs(out);
+  return out;
+}
+
+function usesCircularSlots() {
+  const v = currentLayoutKind();
+  return v === 'circular' || v === 'shell' || v === 'swimlane' || v === 'sugiyama' || v === 'arc';
+}
+
+function refreshEntitySlotCounts() {
+  entitySlotCounts = new Map();
+  for (const s of circularSlots) {
+    entitySlotCounts.set(s.entity, (entitySlotCounts.get(s.entity) || 0) + 1);
+  }
+}
+
+function allSlotIds() {
+  return circularSlots.map(s => s.id);
+}
+
+function slotById(slotId) {
+  return circularSlots.find(s => s.id === slotId);
+}
+
+function slotIndex(slotId) {
+  const i = circularSlots.findIndex(s => s.id === slotId);
+  return i >= 0 ? i : 99999;
+}
+
+function sortBySlotOrder(ids) {
+  return [...ids].sort((a, b) => slotIndex(a) - slotIndex(b));
+}
+
+function slotLabel(slot) {
+  const base = canonicalNode.get(slot.entity);
+  const title = base ? base.title : slot.entity.replace(/-/g, ' ');
+  if ((entitySlotCounts.get(slot.entity) || 1) <= 1) return title;
+  if (slot.book === 'intro') return `${title} · ${BOOK_LABEL.intro}`;
+  if (slot.book === 'crvena' || slot.book === 'zelena' || slot.book === 'zuta') {
+    return `${title} · ${BOOK_LABEL[slot.book]}`;
+  }
+  return title;
+}
+
+function pathMarkForNode(n) {
+  if (pathMode !== 'vlainic' || !n) return '';
+  if (usesCircularSlots()) return vlainicPathMeta.get(n.id)?.mark || '';
+  for (const [slotId, meta] of vlainicPathMeta) {
+    if (meta.mark && pathGraphNodeId(slotId) === n.id) return meta.mark;
+  }
+  return '';
+}
+
+function pathGraphNodeId(slotId) {
+  const slot = slotById(slotId);
+  if (!slot) {
+    return slotId.includes('@') ? slotId.split('@')[0] : slotId;
+  }
+  return usesCircularSlots() ? slot.id : slot.entity;
+}
+
+function pathEditable() {
+  return pathMode === 'empty' || pathMode === 'custom';
+}
+
+function depthToPadding(depth) {
+  return depth > 0 ? PATH_INDENT_BASE + depth * PATH_INDENT_STEP : 0;
+}
+
+function paddingToDepth(px) {
+  if (!px || px < PATH_INDENT_BASE) return 0;
+  return Math.max(0, Math.round((px - PATH_INDENT_BASE) / PATH_INDENT_STEP));
+}
+
+function recomputeCustomParents() {
+  if (!pathEditable()) return;
+  const depths = [];
+  for (let i = 0; i < pathIds.length; i++) {
+    const id = pathIds[i];
+    let d = customPathMeta.get(id)?.depth ?? 0;
+    if (i === 0) {
+      d = 0;
+    } else {
+      d = Math.max(0, Math.min(d, depths[i - 1] + 1));
+    }
+    depths[i] = d;
+    let parent = null;
+    if (d > 0) {
+      for (let j = i - 1; j >= 0; j--) {
+        if (depths[j] === d - 1) {
+          parent = pathIds[j];
+          break;
+        }
+      }
+    }
+    customPathMeta.set(id, { depth: d, parent });
+  }
+  for (const key of [...customPathMeta.keys()]) {
+    if (!pathIds.includes(key)) customPathMeta.delete(key);
+  }
+}
+
+function syncCustomMetaFromPath() {
+  if (!pathEditable()) return;
+  for (const id of pathIds) {
+    if (!customPathMeta.has(id)) {
+      customPathMeta.set(id, { depth: 0, parent: null });
+    }
+  }
+  recomputeCustomParents();
+}
+
+function customPathUsesTreeHops() {
+  if (!pathEditable()) return false;
+  return pathIds.some(id => (customPathMeta.get(id)?.depth ?? 0) > 0);
+}
+
+function pathDepthForSlot(slotId) {
+  if (pathMode === 'vlainic') return vlainicPathMeta.get(slotId)?.depth ?? 0;
+  if (pathEditable()) return customPathMeta.get(slotId)?.depth ?? 0;
+  return 0;
+}
+
+function loadVlainicPathData(data) {
+  vlainicPathMeta = new Map();
+  if (data?.steps?.length) {
+    vlainicPathSlots = data.steps.map(s => s.id);
+    for (const s of data.steps) {
+      vlainicPathMeta.set(s.id, {
+        depth: s.depth || 0,
+        parent: s.parent || null,
+        mark: s.mark || '',
+      });
+    }
+    return;
+  }
+  if (data?.slotIds?.length) {
+    vlainicPathSlots = data.slotIds;
+    for (const id of data.slotIds) {
+      vlainicPathMeta.set(id, { depth: 0, parent: null, mark: '' });
+    }
+    return;
+  }
+  vlainicPathSlots = [];
+}
+
+function rebuildPathSteps() {
+  pathSteps = pathIds.map((slotId, i) => {
+    let parentSlotId = null;
+    if (pathMode === 'vlainic') {
+      parentSlotId = vlainicPathMeta.get(slotId)?.parent ?? null;
+    } else if (pathEditable()) {
+      parentSlotId = customPathMeta.get(slotId)?.parent ?? null;
+    }
+    return {
+      slotId,
+      step: i + 1,
+      nodeId: pathGraphNodeId(slotId),
+      parentSlotId,
+    };
+  });
+  pathHopKeys = new Set();
+  const useParentHops =
+    (pathMode === 'vlainic' && vlainicPathMeta.size) || customPathUsesTreeHops();
+  if (useParentHops) {
+    for (const ps of pathSteps) {
+      if (!ps.parentSlotId) continue;
+      const a = pathGraphNodeId(ps.parentSlotId);
+      const b = ps.nodeId;
+      if (a === b) continue;
+      pathHopKeys.add(hopKey(a, b));
+    }
+  } else {
+    for (let i = 0; i < pathSteps.length - 1; i++) {
+      const a = pathSteps[i].nodeId;
+      const b = pathSteps[i + 1].nodeId;
+      if (a === b) continue;
+      pathHopKeys.add(hopKey(a, b));
+    }
+  }
+}
+
+function graphEdgeKeysFrom(links) {
+  const keys = new Set();
+  for (const l of links) {
+    if (l.pathGhost) continue;
+    keys.add(hopKey(endId(l.source), endId(l.target)));
+  }
+  return keys;
+}
+
+function withPathGhostLinks(links) {
+  pathGhostHopKeys = new Set();
+  const keys = graphEdgeKeysFrom(links);
+  const extra = [];
+  for (const hop of pathHopKeys) {
+    if (keys.has(hop)) continue;
+    const [source, target] = hop.split('\0');
+    extra.push({ source, target, pathGhost: true });
+    pathGhostHopKeys.add(hop);
+  }
+  if (!extra.length) return links;
+  return links.concat(extra);
+}
+
+function updateModeLine() {
+  document.getElementById('mode').textContent =
+    pathIds.length ? T.modeDrawReadingPath : T.mode;
+}
+
+function graphNodeById(id) {
+  if (!Graph) return null;
+  return Graph.graphData().nodes.find(n => n.id === id) || null;
+}
+
+function onPathChanged() {
+  updateModeLine();
+  rebuildPathSteps();
+  if (Graph) {
+    const { nodes } = Graph.graphData();
+    const links = usesCircularSlots()
+      ? withPathGhostLinks(makeCircularLinks())
+      : linksForGraph();
+    Graph.graphData({ nodes, links });
+    if (!usesCircularSlots()) rebuildReversePairs(graphData.links);
+  }
+  refreshDraw();
+}
+
+function pathItemHtml(slotId, { showStep, stepNum, depth = 0 }) {
+  const slot = slotById(slotId);
+  if (!slot) return '';
+  const step = showStep
+    ? `<span class="path-step">${stepNum}</span>`
+    : '';
+  const indentPx = depthToPadding(depth);
+  const indentAttr = indentPx ? ` style="padding-left:${indentPx}px"` : '';
+  const mark = pathMode === 'vlainic' ? (vlainicPathMeta.get(slotId)?.mark || '') : '';
+  const markHtml = mark
+    ? `<span class="path-mark">${escapeHtml(mark)}</span>`
+    : '';
+  return `<li class="path-item" data-id="${escapeHtml(slotId)}"${indentAttr}>
+    <span class="path-handle">⋮⋮</span>${step}${markHtml}<span class="path-title">${escapeHtml(slotLabel(slot))}</span>
+  </li>`;
+}
+
+function destroyPathSortables() {
+  if (pathSortablePath) {
+    pathSortablePath.destroy();
+    pathSortablePath = null;
+  }
+  if (pathSortableUnused) {
+    pathSortableUnused.destroy();
+    pathSortableUnused = null;
+  }
+}
+
+function readPathListsFromDom() {
+  const pathList = document.getElementById('pathList');
+  const unusedList = document.getElementById('unusedList');
+  pathIds = [...pathList.querySelectorAll('.path-item')].map(li => li.dataset.id);
+  unusedIds = sortBySlotOrder(
+    [...unusedList.querySelectorAll('.path-item')].map(li => li.dataset.id),
+  );
+}
+
+function setupPathSortables() {
+  destroyPathSortables();
+  const panel = document.getElementById('drawReadingPathPanel');
+  const draggable = pathMode === 'empty' || pathMode === 'custom';
+  panel.classList.toggle('path-locked', !draggable);
+  if (!draggable) return;
+  const group = { name: 'path-items', pull: true, put: true };
+  const common = {
+    group,
+    animation: 150,
+    ghostClass: 'sortable-ghost',
+    onStart: () => {
+      if (indentDrag?.active) return;
+      indentDrag = null;
+    },
+    onEnd: () => {
+      readPathListsFromDom();
+      renderPathLists();
+    },
+  };
+  pathSortablePath = Sortable.create(document.getElementById('pathList'), common);
+  pathSortableUnused = Sortable.create(document.getElementById('unusedList'), common);
+}
+
+function applyPathMode(mode) {
+  pathMode = mode;
+  const all = allSlotIds();
+  if (mode === 'empty') {
+    pathIds = [];
+    unusedIds = [...all];
+    customPathMeta = new Map();
+  } else if (mode === 'vlainic') {
+    const pathSet = new Set(
+      vlainicPathSlots.filter(id => circularSlotIds.has(id))
+    );
+    pathIds = vlainicPathSlots.filter(id => pathSet.has(id));
+    unusedIds = sortBySlotOrder(all.filter(id => !pathSet.has(id)));
+  } else if (mode === 'book') {
+    pathIds = [...all];
+    unusedIds = [];
+  } else if (mode === 'custom') {
+    pathIds = [...all];
+    unusedIds = [];
+    customPathMeta = new Map();
+    for (const id of pathIds) {
+      customPathMeta.set(id, { depth: 0, parent: null });
+    }
+  }
+  document.getElementById('pathMode').value = mode;
+  renderPathLists();
+}
+
+function syncPathListSplit() {
+  const pathBlock = document.getElementById('pathListBlock');
+  const unusedBlock = document.getElementById('unusedListBlock');
+  if (!pathBlock || !unusedBlock) return;
+  const pathGrow = pathIds.length + 1;
+  const unusedGrow = unusedIds.length + 1;
+  pathBlock.style.flex = `${pathGrow} 1 0`;
+  unusedBlock.style.flex = `${unusedGrow} 1 0`;
+}
+
+function renderPathLists() {
+  unusedIds = sortBySlotOrder(unusedIds);
+  syncCustomMetaFromPath();
+  syncPathListSplit();
+  const pathList = document.getElementById('pathList');
+  const unusedList = document.getElementById('unusedList');
+  pathList.innerHTML = pathIds.map((id, i) => {
+    const depth = pathDepthForSlot(id);
+    return pathItemHtml(id, { showStep: true, stepNum: i + 1, depth });
+  }).join('');
+  unusedList.innerHTML = unusedIds.map(id =>
+    pathItemHtml(id, { showStep: false, stepNum: 0 })
+  ).join('');
+  setupPathSortables();
+  onPathChanged();
+}
+
+function initDrawReadingPathPanel() {
+  refreshEntitySlotCounts();
+  applyPathMode('empty');
+  document.getElementById('drawReadingPathToggle').hidden = false;
+
+  document.getElementById('drawReadingPathToggle').addEventListener('click', () => {
+    document.getElementById('drawReadingPathPanel').hidden = false;
+    document.getElementById('drawReadingPathToggle').hidden = true;
+  });
+  document.getElementById('drawReadingPathClose').addEventListener('click', () => {
+    document.getElementById('drawReadingPathPanel').hidden = true;
+    document.getElementById('drawReadingPathToggle').hidden = false;
+  });
+  document.getElementById('pathMode').addEventListener('change', e => {
+    applyPathMode(e.target.value);
+  });
+
+  const onListClick = e => {
+    if (suppressPathListClick) {
+      suppressPathListClick = false;
+      return;
+    }
+    const li = e.target.closest('.path-item');
+    if (!li || !Graph) return;
+    const node = graphNodeById(pathGraphNodeId(li.dataset.id));
+    if (node) setFocus(node);
+  };
+  const pathListEl = document.getElementById('pathList');
+  pathListEl.addEventListener('click', onListClick);
+  document.getElementById('unusedList').addEventListener('click', onListClick);
+  pathListEl.addEventListener('pointerdown', onPathIndentPointerDown);
+  pathListEl.addEventListener('pointermove', onPathIndentPointerMove, true);
+  window.addEventListener('pointermove', onPathIndentPointerMove);
+  window.addEventListener('pointerup', onPathIndentPointerUp);
+  window.addEventListener('pointercancel', onPathIndentPointerUp);
+}
+
+function maxIndentDepthForIndex(index) {
+  if (index <= 0) return 0;
+  return (customPathMeta.get(pathIds[index - 1])?.depth ?? 0) + 1;
+}
+
+function onPathIndentPointerDown(e) {
+  if (!pathEditable()) return;
+  const pathListEl = document.getElementById('pathList');
+  const li = e.target.closest('.path-item');
+  if (!li || !pathListEl.contains(li)) return;
+  const slotId = li.dataset.id;
+  const idx = pathIds.indexOf(slotId);
+  if (idx < 0) return;
+  indentDrag = {
+    slotId,
+    index: idx,
+    startX: e.clientX,
+    startY: e.clientY,
+    startDepth: customPathMeta.get(slotId)?.depth ?? 0,
+    li,
+    active: false,
+    pointerId: e.pointerId,
+  };
+}
+
+function onPathIndentPointerMove(e) {
+  if (!indentDrag || e.pointerId !== indentDrag.pointerId) return;
+  const dx = e.clientX - indentDrag.startX;
+  const dy = e.clientY - indentDrag.startY;
+  if (!indentDrag.active) {
+    if (Math.abs(dy) >= PATH_INDENT_DRAG_THRESHOLD && Math.abs(dy) > Math.abs(dx)) {
+      indentDrag = null;
+      return;
+    }
+    if (Math.abs(dx) < PATH_INDENT_DRAG_THRESHOLD) return;
+    if (Math.abs(dx) < Math.abs(dy)) return;
+    indentDrag.active = true;
+    if (pathSortablePath) pathSortablePath.option('disabled', true);
+    indentDrag.li.setPointerCapture(e.pointerId);
+  }
+  e.preventDefault();
+  e.stopPropagation();
+  const deltaSteps = Math.round(dx / PATH_INDENT_PX_PER_LEVEL);
+  let preview = Math.max(0, indentDrag.startDepth + deltaSteps);
+  preview = Math.min(preview, maxIndentDepthForIndex(indentDrag.index));
+  indentDrag.li.style.paddingLeft = `${depthToPadding(preview)}px`;
+}
+
+function onPathIndentPointerUp(e) {
+  if (!indentDrag || e.pointerId !== indentDrag.pointerId) return;
+  const drag = indentDrag;
+  indentDrag = null;
+  if (pathSortablePath) pathSortablePath.option('disabled', false);
+  if (!drag.active) return;
+  try {
+    drag.li.releasePointerCapture(e.pointerId);
+  } catch (_) { /* noop */ }
+  const px = parseInt(drag.li.style.paddingLeft, 10) || 0;
+  let depth = paddingToDepth(px);
+  depth = Math.min(depth, maxIndentDepthForIndex(drag.index));
+  if (drag.index === 0) depth = 0;
+  customPathMeta.set(drag.slotId, {
+    ...customPathMeta.get(drag.slotId),
+    depth,
+  });
+  suppressPathListClick = true;
+  renderPathLists();
+}
+
+function shellCacheKey() {
+  return `${circularSlots.map(s => s.id).join('\0')}\0${linkRecords.length}\0${shellMinAngleDeg}`;
+}
+
+function equalShellSlotAngles(count) {
+  return Array.from(
+    { length: count },
+    (_, i) => (2 * Math.PI * i) / count - Math.PI / 2,
+  );
+}
+
+function shellEdgeLengthScore(angle, ringOf, links) {
+  let sum = 0;
+  for (const l of links) {
+    const s = endId(l.source);
+    const t = endId(l.target);
+    if (angle[s] == null || angle[t] == null) continue;
+    const rs = SHELL_RING[ringOf.get(s)] ?? 1;
+    const rt = SHELL_RING[ringOf.get(t)] ?? 1;
+    const dx = rt * Math.cos(angle[t]) - rs * Math.cos(angle[s]);
+    const dy = rt * Math.sin(angle[t]) - rs * Math.sin(angle[s]);
+    sum += Math.hypot(dx, dy);
+  }
+  return sum;
+}
+
+function shellAnglesFromSeating(seating, ringPhaseRad = null) {
+  const angle = {};
+  for (const ring of SHELL_RING_ORDER) {
+    const ids = seating[ring];
+    if (!ids.length) continue;
+    const slots = equalShellSlotAngles(ids.length);
+    const phi = ringPhaseRad ? (ringPhaseRad[ring] || 0) : 0;
+    ids.forEach((id, i) => {
+      angle[id] = slots[i] + phi;
+    });
+  }
+  return angle;
+}
+
+function buildShellRingData() {
+  const nodes = makeCircularNodes();
+  const nodeById = new Map(nodes.map(n => [n.id, n]));
+  const rings = { intro: [], crvena: [], zelena: [], zuta: [], appendix: [] };
+  const ringOf = new Map();
+  for (const n of nodes) {
+    const ring = shellRingForSlot(n);
+    rings[ring].push(n.id);
+    ringOf.set(n.id, ring);
+  }
+  for (const key of SHELL_RING_ORDER) {
+    rings[key].sort((a, b) => {
+      const ea = nodeById.get(a).entityId || a;
+      const eb = nodeById.get(b).entityId || b;
+      return orderIndex(ea) - orderIndex(eb);
+    });
+  }
+  return { rings, ringOf, nodes };
+}
+
+function shellPass1Reshuffle(seating, ringOf, links) {
+  for (const ring of SHELL_RESHUFFLE_RINGS) {
+    const ids = seating[ring];
+    const n = ids.length;
+    if (n < 2) continue;
+    let bestShift = 0;
+    let bestScore = Infinity;
+    for (let shift = 0; shift < n; shift++) {
+      seating[ring] = ids.slice(shift).concat(ids.slice(0, shift));
+      const sc = shellEdgeLengthScore(shellAnglesFromSeating(seating), ringOf, links);
+      if (sc < bestScore) {
+        bestScore = sc;
+        bestShift = shift;
+      }
+    }
+    seating[ring] = ids.slice(bestShift).concat(ids.slice(0, bestShift));
+  }
+
+  const ringPhaseRad = { crvena: 0, zelena: 0, zuta: 0, appendix: 0 };
+  const PHASE_ROUNDS = 3;
+  for (let round = 0; round < PHASE_ROUNDS; round++) {
+    for (const ring of SHELL_RESHUFFLE_RINGS) {
+      if (!seating[ring].length) continue;
+      let bestDeg = 0;
+      let bestScore = Infinity;
+      for (let deg = 0; deg < 360; deg++) {
+        ringPhaseRad[ring] = (deg * Math.PI) / 180;
+        const sc = shellEdgeLengthScore(
+          shellAnglesFromSeating(seating, ringPhaseRad),
+          ringOf,
+          links,
+        );
+        if (sc < bestScore) {
+          bestScore = sc;
+          bestDeg = deg;
+        }
+      }
+      ringPhaseRad[ring] = (bestDeg * Math.PI) / 180;
+    }
+  }
+  return shellAnglesFromSeating(seating, ringPhaseRad);
+}
+
+function shellSeparationOk(trial, id, others, angle, minSep) {
+  for (const o of others) {
+    let d = Math.abs(trial - angle[o]);
+    if (d > Math.PI) d = 2 * Math.PI - d;
+    if (d < minSep) return false;
+  }
   return true;
 }
 
-function makeAnchor() {
-  let nodes = [];
-  function force(alpha) {
-    if (document.getElementById('layout').value !== 'books') return;
-    for (const n of nodes) {
-      if (n.degree && document.getElementById('layout').value === 'organic') continue;
-      const x = COLUMN[n.kind] ?? 0;
-      const y = n.kind === 'intro' || n.kind === 'appendix' ? 200 : 0;
-      n.vx += (x - n.x) * 0.35 * alpha;
-      n.vy += (y - n.y) * 0.35 * alpha;
+function shellPass2Slide(angle, rings, ringOf, links) {
+  const minSep = (shellMinAngleDeg * Math.PI) / 180;
+  for (const ring of SHELL_RESHUFFLE_RINGS) {
+    const ringIds = rings[ring];
+    for (const id of ringIds) {
+      const others = ringIds.filter(x => x !== id);
+      let bestA = angle[id];
+      let best = shellEdgeLengthScore(angle, ringOf, links);
+      for (let deg = 0; deg < 360; deg++) {
+        const trial = (deg * Math.PI) / 180 - Math.PI / 2;
+        if (!shellSeparationOk(trial, id, others, angle, minSep)) continue;
+        const prev = angle[id];
+        angle[id] = trial;
+        const sc = shellEdgeLengthScore(angle, ringOf, links);
+        if (sc < best) {
+          best = sc;
+          bestA = trial;
+        }
+        angle[id] = prev;
+      }
+      angle[id] = bestA;
     }
   }
-  force.initialize = ns => { nodes = ns; };
-  return force;
+  return angle;
 }
 
-function applyForces() {
-  if (!Graph) return;
-  const layout = document.getElementById('layout').value;
-  const link = Graph.d3Force('link');
-  link?.distance(layout === 'books' ? spacing * 0.9 : spacing);
-  link?.strength(layout === 'radial' ? 0.05 : 0.35);
-  Graph.d3Force('charge')?.strength(
-    layout === 'books' ? -spacing * 1.4 : -spacing * 1.1
+function computeShellAngles() {
+  const key = shellCacheKey();
+  if (shellAnglesById && shellOptimizeKey === key) return shellAnglesById;
+
+  const { rings, ringOf } = buildShellRingData();
+  const seating = {};
+  for (const ring of SHELL_RING_ORDER) seating[ring] = [...rings[ring]];
+
+  const links = makeCircularLinks();
+  let angle = shellPass1Reshuffle(seating, ringOf, links);
+  angle = shellPass2Slide(angle, rings, ringOf, links);
+
+  shellAnglesById = angle;
+  shellOptimizeKey = key;
+  return angle;
+}
+
+function layoutShell(scale) {
+  const angle = computeShellAngles();
+  const nodes = makeCircularNodes();
+  const pos = {};
+  for (const n of nodes) {
+    const ring = shellRingForSlot(n);
+    const rad = scale * (SHELL_RING[ring] ?? 1);
+    const a = angle[n.id] ?? -Math.PI / 2;
+    pos[n.id] = { x: rad * Math.cos(a), y: rad * Math.sin(a) };
+  }
+  return pos;
+}
+
+function nodeForceWeight(n) {
+  if (!n) return 1;
+  if (n.kind === 'intro' || n.kind === 'appendix') return 0.5;
+  if (n.kind === 'allThree') return 3;
+  if (n.kind === 'dual') return 2;
+  return 1;
+}
+
+function linkForceMultiplier(sourceId, targetId) {
+  return nodeForceWeight(canonicalNode.get(sourceId))
+    * nodeForceWeight(canonicalNode.get(targetId));
+}
+
+function layoutForce(scale) {
+  const nodes = graphData.nodes.map(n => ({
+    id: n.id,
+    degree: n.degree,
+    x: (Math.random() - 0.5) * scale * 2,
+    y: (Math.random() - 0.5) * scale * 2,
+  }));
+  const nodeById = new Map(nodes.map(n => [n.id, n]));
+  const links = graphData.links
+    .map(l => ({
+      source: nodeById.get(endId(l.source)),
+      target: nodeById.get(endId(l.target)),
+    }))
+    .filter(l => l.source && l.target);
+  const sim = forceSimulation(nodes)
+    .force('link', forceLink(links)
+      .distance(scale * 0.9)
+      .strength(l => 0.35 * linkForceMultiplier(l.source.id, l.target.id)))
+    .force('charge', forceManyBody().strength(-scale * 2.2))
+    .force('center', forceCenter(0, 0))
+    .force('x', forceX(0).strength(0.06))
+    .force('y', forceY(0).strength(0.06))
+    .force('collision', forceCollide()
+      .radius(n => nodeRadius(n) + 14)
+      .strength(0.9));
+  sim.stop();
+  for (let t = 0; t < 320; t++) sim.tick();
+  const pos = {};
+  nodes.forEach(n => { pos[n.id] = { x: n.x, y: n.y }; });
+  return pos;
+}
+
+function layoutSpring(scale) {
+  const ids = graphData.nodes.map(n => n.id);
+  const n = ids.length;
+  const k = scale * 0.65;
+  const pos = {};
+  ids.forEach((id, i) => {
+    const a = (2 * Math.PI * i) / Math.max(1, n);
+    const r = scale * (0.4 + 0.6 * Math.random());
+    pos[id] = { x: r * Math.cos(a), y: r * Math.sin(a) };
+  });
+  const disp = {};
+  const iters = 140;
+  for (let iter = 0; iter < iters; iter++) {
+    ids.forEach(id => { disp[id] = { x: 0, y: 0 }; });
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const a = ids[i];
+        const b = ids[j];
+        const dx = pos[a].x - pos[b].x;
+        const dy = pos[a].y - pos[b].y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        const f = (k * k) / d;
+        const ux = dx / d;
+        const uy = dy / d;
+        disp[a].x += ux * f;
+        disp[a].y += uy * f;
+        disp[b].x -= ux * f;
+        disp[b].y -= uy * f;
+      }
+    }
+    for (const l of graphData.links) {
+      const s = endId(l.source);
+      const t = endId(l.target);
+      if (!pos[s] || !pos[t]) continue;
+      const dx = pos[t].x - pos[s].x;
+      const dy = pos[t].y - pos[s].y;
+      const d = Math.hypot(dx, dy) || 0.01;
+      const mult = linkForceMultiplier(s, t);
+      const f = ((d * d) / k) * mult;
+      const ux = dx / d;
+      const uy = dy / d;
+      disp[s].x += ux * f;
+      disp[s].y += uy * f;
+      disp[t].x -= ux * f;
+      disp[t].y -= uy * f;
+    }
+    // Gentle gravity keeps isolated/leaf nodes from drifting away
+    for (const id of ids) {
+      disp[id].x -= pos[id].x * 0.25;
+      disp[id].y -= pos[id].y * 0.25;
+    }
+    const temp = scale * 0.6 * (1 - iter / iters);
+    for (const id of ids) {
+      const d = disp[id];
+      const len = Math.hypot(d.x, d.y) || 1;
+      const move = Math.min(len, temp);
+      pos[id].x += (d.x / len) * move;
+      pos[id].y += (d.y / len) * move;
+    }
+  }
+  return pos;
+}
+
+function buildAdjacency() {
+  const ids = graphData.nodes.map(n => n.id);
+  const idx = new Map(ids.map((id, i) => [id, i]));
+  const n = ids.length;
+  const adj = Array.from({ length: n }, () => []);
+  for (const l of graphData.links) {
+    const s = idx.get(endId(l.source));
+    const t = idx.get(endId(l.target));
+    if (s === undefined || t === undefined) continue;
+    if (!adj[s].includes(t)) adj[s].push(t);
+    if (!adj[t].includes(s)) adj[t].push(s);
+  }
+  return { ids, idx, n, adj };
+}
+
+function allPairsShortestPaths() {
+  const { ids, n, adj } = buildAdjacency();
+  const dist = Array.from({ length: n }, () => Array(n).fill(Infinity));
+  for (let i = 0; i < n; i++) dist[i][i] = 0;
+  for (let i = 0; i < n; i++) {
+    for (const j of adj[i]) dist[i][j] = 1;
+  }
+  for (let k = 0; k < n; k++) {
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        if (dist[i][k] + dist[k][j] < dist[i][j]) {
+          dist[i][j] = dist[i][k] + dist[k][j];
+        }
+      }
+    }
+  }
+  return { ids, dist, n };
+}
+
+function jacobiEigenSymmetric(A, n, maxIter = 4500) {
+  const v = Array.from({ length: n }, (_, i) => {
+    const row = new Array(n).fill(0);
+    row[i] = 1;
+    return row;
+  });
+  const a = A.map(row => row.slice());
+  for (let iter = 0; iter < maxIter; iter++) {
+    let p = 0;
+    let q = 1;
+    let max = 0;
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const val = Math.abs(a[i][j]);
+        if (val > max) {
+          max = val;
+          p = i;
+          q = j;
+        }
+      }
+    }
+    if (max < 1e-8) break;
+    const app = a[p][p];
+    const aqq = a[q][q];
+    const apq = a[p][q];
+    const phi = 0.5 * Math.atan2(2 * apq, aqq - app);
+    const c = Math.cos(phi);
+    const s = Math.sin(phi);
+    for (let k = 0; k < n; k++) {
+      const apk = a[p][k];
+      const aqk = a[q][k];
+      a[p][k] = c * apk - s * aqk;
+      a[q][k] = s * apk + c * aqk;
+    }
+    for (let k = 0; k < n; k++) {
+      const akp = a[k][p];
+      const akq = a[k][q];
+      a[k][p] = c * akp - s * akq;
+      a[k][q] = s * akp + c * akq;
+    }
+    a[p][p] = c * c * app - 2 * s * c * apq + s * s * aqq;
+    a[q][q] = s * s * app + 2 * s * c * apq + c * c * aqq;
+    a[p][q] = a[q][p] = 0;
+    for (let k = 0; k < n; k++) {
+      const vp = v[k][p];
+      const vq = v[k][q];
+      v[k][p] = c * vp - s * vq;
+      v[k][q] = s * vp + c * vq;
+    }
+  }
+  const evals = a.map((row, i) => row[i]);
+  const order = [...Array(n).keys()].sort((i, j) => evals[i] - evals[j]);
+  return { evals, order, v };
+}
+
+function layoutSpectral(scale) {
+  const { ids, n, adj } = buildAdjacency();
+  if (n < 3) return layoutCircular(scale);
+  // Symmetric normalized Laplacian L_sym = I - D^(-1/2) A D^(-1/2)
+  const deg = adj.map(row => row.length);
+  const L = Array.from({ length: n }, () => Array(n).fill(0));
+  for (let i = 0; i < n; i++) {
+    L[i][i] = deg[i] > 0 ? 1 : 0;
+    for (const j of adj[i]) {
+      L[i][j] = -1 / Math.sqrt(deg[i] * deg[j]);
+    }
+  }
+  const { evals, order, v } = jacobiEigenSymmetric(L, n);
+  const nonZero = order.filter(idx => evals[idx] > 1e-5);
+  const i1 = nonZero[0] ?? order[Math.min(1, n - 1)];
+  const i2 = nonZero[1] ?? order[Math.min(2, n - 1)];
+  const active = [];
+  const isolated = [];
+  for (let i = 0; i < n; i++) {
+    if (deg[i] > 0) active.push(i);
+    else isolated.push(i);
+  }
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const i of active) {
+    minX = Math.min(minX, v[i][i1]);
+    maxX = Math.max(maxX, v[i][i1]);
+    minY = Math.min(minY, v[i][i2]);
+    maxY = Math.max(maxY, v[i][i2]);
+  }
+  const rx = (maxX - minX) || 1;
+  const ry = (maxY - minY) || 1;
+  const span = scale * 1.4;
+  const pos = {};
+  for (const i of active) {
+    const x = ((v[i][i1] - minX) / rx - 0.5) * 2 * span;
+    const y = ((v[i][i2] - minY) / ry - 0.5) * 2 * span;
+    pos[ids[i]] = { x, y };
+  }
+  isolated.forEach((i, k) => {
+    const a = (2 * Math.PI * k) / Math.max(1, isolated.length) + Math.PI / 4;
+    pos[ids[i]] = { x: span * 1.15 * Math.cos(a), y: span * 1.15 * Math.sin(a) };
+  });
+  return pos;
+}
+
+function layoutKamada(scale) {
+  const { ids, dist, n } = allPairsShortestPaths();
+  if (n < 2) return layoutCircular(scale);
+  let dmax = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      if (Number.isFinite(dist[i][j])) dmax = Math.max(dmax, dist[i][j]);
+    }
+  }
+  if (!Number.isFinite(dmax) || dmax === 0) return layoutCircular(scale);
+
+  // Target pairwise distances and weights (SMACOF stress majorization)
+  const L = (scale * 2.2) / dmax;
+  const dMat = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      if (i === j) return 0;
+      const d = Number.isFinite(dist[i][j]) ? dist[i][j] : dmax + 1;
+      return d * L;
+    })
   );
-  if (!Graph.d3Force('anchor')) Graph.d3Force('anchor', makeAnchor());
-  Graph.d3Force('collision', forceCollide()
-    .radius(n => nodeRadius(n) + 2)
-    .strength(0.85));
+  const wMat = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      if (i === j) return 0;
+      const d = Number.isFinite(dist[i][j]) ? dist[i][j] : dmax + 1;
+      return 1 / (d * d);
+    })
+  );
+  const wSum = wMat.map(row => row.reduce((a, b) => a + b, 0) || 1);
+
+  const xs = new Array(n);
+  const ys = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = (2 * Math.PI * i) / n;
+    xs[i] = scale * Math.cos(a);
+    ys[i] = scale * Math.sin(a);
+  }
+
+  for (let iter = 0; iter < 80; iter++) {
+    const nx = new Array(n);
+    const ny = new Array(n);
+    for (let i = 0; i < n; i++) {
+      let sx = 0;
+      let sy = 0;
+      for (let j = 0; j < n; j++) {
+        if (i === j) continue;
+        const dx = xs[i] - xs[j];
+        const dy = ys[i] - ys[j];
+        const cur = Math.hypot(dx, dy);
+        const w = wMat[i][j];
+        if (cur > 1e-6) {
+          const factor = dMat[i][j] / cur;
+          sx += w * (xs[j] + dx * factor);
+          sy += w * (ys[j] + dy * factor);
+        } else {
+          sx += w * xs[j];
+          sy += w * ys[j];
+        }
+      }
+      nx[i] = sx / wSum[i];
+      ny[i] = sy / wSum[i];
+    }
+    let cx = 0, cy = 0;
+    for (let i = 0; i < n; i++) { cx += nx[i]; cy += ny[i]; }
+    cx /= n; cy /= n;
+    for (let i = 0; i < n; i++) { xs[i] = nx[i] - cx; ys[i] = ny[i] - cy; }
+  }
+
+  const pos = {};
+  for (let i = 0; i < n; i++) pos[ids[i]] = { x: xs[i], y: ys[i] };
+  return pos;
+}
+
+function separateNodePositions(nodes, pos) {
+  const ids = nodes.map(n => n.id);
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  for (let iter = 0; iter < 32; iter++) {
+    let moved = false;
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        const pa = pos[ids[i]];
+        const pb = pos[ids[j]];
+        if (!pa || !pb) continue;
+        const ra = nodeRadius(byId.get(ids[i]));
+        const rb = nodeRadius(byId.get(ids[j]));
+        const gap = (ra + rb) / 2;
+        const minD = ra + rb + gap;
+        let dx = pb.x - pa.x;
+        let dy = pb.y - pa.y;
+        let d = Math.hypot(dx, dy);
+        if (d < 1e-4) {
+          const ang = (i + j + iter) * 0.618;
+          const push = minD / 2;
+          pa.x -= Math.cos(ang) * push;
+          pa.y -= Math.sin(ang) * push;
+          pb.x += Math.cos(ang) * push;
+          pb.y += Math.sin(ang) * push;
+          moved = true;
+          continue;
+        }
+        if (d < minD) {
+          const push = (minD - d) / 2;
+          const ux = dx / d;
+          const uy = dy / d;
+          pa.x -= ux * push;
+          pa.y -= uy * push;
+          pb.x += ux * push;
+          pb.y += uy * push;
+          moved = true;
+        }
+      }
+    }
+    if (!moved) break;
+  }
+}
+
+function computeLayoutPositions() {
+  const kind = document.getElementById('layout').value;
+  const scale = spacing;
+  let pos;
+  switch (kind) {
+    case 'shell': pos = layoutShell(scale); break;
+    case 'swimlane': pos = layoutSwimlane(scale); break;
+    case 'sugiyama': pos = layoutSugiyama(scale); break;
+    case 'arc': pos = layoutArc(scale); break;
+    case 'force': pos = layoutForce(scale); break;
+    case 'spring': pos = layoutSpring(scale); break;
+    case 'spectral': pos = layoutSpectral(scale); break;
+    case 'kamada': pos = layoutKamada(scale); break;
+    case 'circular':
+    default: pos = layoutCircular(scale);
+  }
+  if (!usesCircularSlots()) separateNodePositions(graphData.nodes, pos);
+  return pos;
+}
+
+function bindPointerHitArea() {
+  if (!Graph) return;
+  Graph.nodePointerAreaPaint((n, color, ctx, globalScale) => {
+    const scale = globalScale || 1;
+    const r = (nodeRadius(n) + 6) / scale;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+    ctx.fill();
+  });
+}
+
+function requestRedraw() {
+  if (!Graph) return;
+  Graph.resumeAnimation();
+  Graph.zoom(Graph.zoom());
+}
+
+function linksForGraph() {
+  return withPathGhostLinks(graphData.links.map(l => ({
+    source: endId(l.source),
+    target: endId(l.target),
+  })));
+}
+
+function applyPositions(nodes, pos) {
+  for (const n of nodes) {
+    const p = pos[n.id] || { x: 0, y: 0 };
+    n.x = p.x;
+    n.y = p.y;
+    n.fx = p.x;
+    n.fy = p.y;
+    n.vx = 0;
+    n.vy = 0;
+  }
+}
+
+function syncGraphToLayout() {
+  if (!Graph) return;
+  rebuildPathSteps();
+  const pos = computeLayoutPositions();
+  if (usesCircularSlots()) {
+    const nodes = makeCircularNodes();
+    applyPositions(nodes, pos);
+    Graph.graphData({ nodes, links: withPathGhostLinks(makeCircularLinks()) });
+  } else {
+    applyPositions(graphData.nodes, pos);
+    Graph.graphData({ nodes: graphData.nodes, links: linksForGraph() });
+    rebuildReversePairs(graphData.links);
+  }
+  bindPointerHitArea();
+  requestRedraw();
+  frameGraph();
+}
+
+function layoutHidesRefresh() {
+  const v = currentLayoutKind();
+  return v === 'circular' || v === 'shell' || v === 'swimlane' || v === 'sugiyama'
+    || v === 'arc' || v === 'spectral' || v === 'kamada';
+}
+
+function syncUserMovedClass() {
+  document.getElementById('ui').classList.toggle('user-moved', userMovedLayout);
+}
+
+function resetLayoutMoveState() {
+  userMovedLayout = false;
+  syncUserMovedClass();
+}
+
+function applyCurrentLayout() {
+  syncGraphToLayout();
+  resetLayoutMoveState();
+}
+
+function setFocus(node) {
+  selectedNode = node;
+  focusIds = node ? neighborSet(node.id) : null;
+  if (node) {
+    const bookHint = node.circularBook && node.circularBook !== 'extra'
+      ? `${BOOK_LABEL[node.circularBook] || node.circularBook} · `
+      : '';
+    document.getElementById('sel').innerHTML =
+      `<strong>${node.title}</strong><br>${bookHint}${bookListLabel(node.books)} · ${node.degree} ${T.links}`;
+  } else {
+    document.getElementById('sel').textContent = '';
+  }
+  refreshDraw();
 }
 
 function frameGraph() {
   if (!Graph) return;
-  Graph.zoomToFit(400, 50);
+  requestAnimationFrame(() => {
+    if (!Graph) return;
+    Graph.zoomToFit(400, 56);
+    setTimeout(bindPointerHitArea, 450);
+  });
 }
 
-function reheat() {
-  if (!Graph) return;
-  Graph.d3ReheatSimulation();
-  setTimeout(frameGraph, 600);
-}
-
-function onLayoutChange() {
-  const layout = document.getElementById('layout').value;
-  clearPins();
-  if (layout === 'books') applyBookSeeds();
-  if (layout === 'radial') {
-    const id = selectedNode?.id || graphData.nodes.reduce((a, b) =>
-      (b.degree > (a?.degree || 0) ? b : a), graphData.nodes[0])?.id;
-    if (!applyRadial(id)) applyBookSeeds();
-  }
-  applyForces();
-  reheat();
+function refreshDraw() {
+  requestRedraw();
 }
 
 function setupLegend() {
@@ -438,7 +2226,7 @@ function setupLegend() {
     <div><span class="dot" style="background:${COL.zelena}"></span>${T.legend.zelena}</div>
     <div><span class="dot" style="background:${COL.zuta}"></span>${T.legend.zuta}</div>
     <div><span class="dot" style="background:${COL.allThree}"></span>${T.legend.allThree}</div>
-    <div><span class="dots-pair"><span style="background:${COL.dualL}"></span><span style="background:${COL.dualR}"></span></span>${T.legend.dual}</div>
+    <div><span class="dot" style="background:linear-gradient(to right, ${COL.dualL} 50%, ${COL.dualR} 50%)"></span>${T.legend.dual}</div>
     <div><span class="dot" style="background:${COL.intro}"></span>${T.legend.intro}</div>
     <div><span class="dot" style="background:${COL.appendix}"></span>${T.legend.appendix}</div>
   `;
@@ -446,65 +2234,192 @@ function setupLegend() {
   document.getElementById('hint').hidden = false;
 }
 
-function drawDualNode(node, ctx, globalScale) {
-  const r = nodeRadius(node) / globalScale;
-  const { x, y } = node;
+function drawSplitNode(n, ctx, globalScale, leftColor, rightColor) {
+  const r = nodeRadius(n) / globalScale;
+  const { x, y } = n;
   ctx.beginPath();
   ctx.arc(x, y, r, Math.PI / 2, (3 * Math.PI) / 2);
   ctx.lineTo(x, y);
   ctx.closePath();
-  ctx.fillStyle = COL.dualL;
+  ctx.fillStyle = leftColor;
   ctx.fill();
   ctx.beginPath();
   ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2);
   ctx.lineTo(x, y);
   ctx.closePath();
-  ctx.fillStyle = COL.dualR;
+  ctx.fillStyle = rightColor;
   ctx.fill();
+}
+
+function drawNode(n, ctx, globalScale) {
+  ctx.save();
+  ctx.globalAlpha = nodeOpacity(n);
+  const r = nodeRadius(n) / globalScale;
+  if (n.circularSplit) {
+    drawSplitNode(n, ctx, globalScale, n.splitLeft, n.splitRight);
+  } else if (n.kind === 'dual') {
+    const [a, b] = bookColorsForDual(n.books);
+    drawSplitNode(n, ctx, globalScale, a, b);
+  } else {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+    ctx.fillStyle = nodePaint(n);
+    ctx.fill();
+  }
+  const mark = showNodes ? pathMarkForNode(n) : '';
+  if (mark) {
+    ctx.font = `700 ${Math.max(r * 0.95, 6 / (globalScale || 1))}px "Segoe UI", system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#000';
+    ctx.fillText(mark, n.x, n.y);
+  }
+  ctx.restore();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+}
+
+function nodeTooltip(n) {
+  const kind = KIND_LABEL[n.kind] || n.kind;
+  const slot = n.circularBook && n.circularBook !== 'extra'
+    ? `${BOOK_LABEL[n.circularBook] || n.circularBook} · `
+    : '';
+  return `<strong>${escapeHtml(n.title)}</strong><br><span style="color:#9aa3b5">${slot}${escapeHtml(kind)} · ${n.degree} ${T.links}</span>`;
+}
+
+function drawBookLaneGuides(ctx, globalScale) {
+  const layout = currentLayoutKind();
+  if ((layout !== 'swimlane' && layout !== 'sugiyama') || !Graph) return;
+  const nodes = Graph.graphData().nodes;
+  if (!nodes.length) return;
+  const byLane = new Map();
+  for (const n of nodes) {
+    const lane = shellRingForSlot(n);
+    if (!byLane.has(lane)) byLane.set(lane, []);
+    byLane.get(lane).push(n);
+  }
+  const pad = 22 / globalScale;
+  const labelSize = Math.max(10, 12) / globalScale;
+  ctx.font = `${labelSize}px "Segoe UI", system-ui, sans-serif`;
+  ctx.fillStyle = 'rgba(154, 163, 181, 0.82)';
+
+  for (const lane of SHELL_RING_ORDER) {
+    const ns = byLane.get(lane);
+    if (!ns?.length) continue;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const n of ns) {
+      const r = nodeRadius(n);
+      minX = Math.min(minX, n.x - r);
+      maxX = Math.max(maxX, n.x + r);
+      minY = Math.min(minY, n.y - r);
+      maxY = Math.max(maxY, n.y + r);
+    }
+    minX -= pad;
+    maxX += pad;
+    minY -= pad;
+    maxY += pad;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
+    ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
+    ctx.fillStyle = 'rgba(154, 163, 181, 0.82)';
+    const label = laneSectionLabel(lane);
+    if (layout === 'swimlane') {
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, minX - 6 / globalScale, (minY + maxY) / 2);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(label, (minX + maxX) / 2, minY - 4 / globalScale);
+    }
+  }
 }
 
 function initGraph() {
   const host = document.getElementById('g');
   Graph = ForceGraph()(host)
+    .width(host.clientWidth)
+    .height(host.clientHeight)
     .backgroundColor('#1a1b22')
-    .graphData(graphData)
     .nodeId('id')
-    .nodeLabel(n => `${KIND_LABEL[n.kind] || n.kind}: ${n.title}`)
-    .nodeColor(nodePaint)
-    .nodeVal(nodeRadius)
-    .nodeCanvasObject((n, ctx, globalScale) => {
-      if (n.kind === 'dual') {
-        drawDualNode(n, ctx, globalScale);
+    .enableNodeDrag(true)
+    .autoPauseRedraw(false)
+    .warmupTicks(0)
+    .cooldownTicks(0)
+    .nodeLabel(nodeTooltip)
+    .nodeVal(n => nodeRadius(n))
+    .onRenderFramePre((ctx, globalScale) => drawBookLaneGuides(ctx, globalScale))
+    .nodeCanvasObject((n, ctx, gs) => drawNode(n, ctx, gs))
+    .nodeCanvasObjectMode(() => 'replace')
+    .linkColor(linkColor)
+    .linkWidth(linkWidth)
+    .linkLineDash(linkLineDashFor)
+    .linkCurvature(linkCurvature)
+    .onNodeClick(n => {
+      if (suppressNodeClick) {
+        suppressNodeClick = false;
         return;
       }
-      const r = nodeRadius(n) / globalScale;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
-      ctx.fillStyle = nodePaint(n);
-      ctx.fill();
-    })
-    .nodeCanvasObjectMode(() => 'replace')
-    .nodeOpacity(nodeOpacity)
-    .linkColor(() => LINK)
-    .linkWidth(0.5)
-    .linkOpacity(linkOpacity)
-    .onNodeClick((n, ev) => {
       setFocus(n);
-      if (document.getElementById('layout').value === 'radial') {
-        clearPins();
-        applyRadial(n.id);
-        reheat();
-      }
     })
     .onBackgroundClick(() => setFocus(null))
+    .onNodeDrag((n, translate) => {
+      if (!nodeDragState || nodeDragState.id !== n.id) {
+        nodeDragState = { id: n.id, moved: false };
+      }
+      if (!nodeDragState.moved
+          && Math.hypot(translate.x, translate.y) >= NODE_DRAG_REFRESH_PX) {
+        nodeDragState.moved = true;
+        if (layoutHidesRefresh()) {
+          userMovedLayout = true;
+          syncUserMovedClass();
+        }
+      }
+    })
     .onNodeDragEnd(n => {
       n.fx = n.x;
       n.fy = n.y;
+      if (nodeDragState?.moved) suppressNodeClick = true;
+      nodeDragState = null;
     })
     .onNodeHover(n => { host.style.cursor = n ? 'pointer' : null; });
 
-  applyForces();
-  reheat();
+  const linkForce = Graph.d3Force('link');
+  if (linkForce) linkForce.strength(0);
+  Graph.d3Force('charge', null);
+  Graph.d3Force('center', null);
+  const collision = Graph.d3Force('collision');
+  if (collision) Graph.d3Force('collision', null);
+  syncGraphToLayout();
+
+  window.addEventListener('resize', () => {
+    if (!Graph) return;
+    Graph.width(host.clientWidth).height(host.clientHeight);
+    frameGraph();
+  });
+}
+
+function syncLayoutControls() {
+  const layout = document.getElementById('layout').value;
+  const ui = document.getElementById('ui');
+  ui.classList.toggle('circular-layout', layout === 'circular');
+  ui.classList.toggle('shell-layout', layout === 'shell');
+  ui.classList.toggle('swimlane-layout', layout === 'swimlane');
+  ui.classList.toggle('sugiyama-layout', layout === 'sugiyama');
+  ui.classList.toggle('arc-layout', layout === 'arc');
+  ui.classList.toggle('spectral-layout', layout === 'spectral');
+  ui.classList.toggle('kamada-layout', layout === 'kamada');
+}
+
+function onLayoutChange() {
+  syncLayoutControls();
+  applyCurrentLayout();
 }
 
 function applyChrome() {
@@ -514,56 +2429,82 @@ function applyChrome() {
   document.getElementById('mode').textContent = T.mode;
   document.getElementById('load').textContent = T.loading;
   document.getElementById('layoutLabel').textContent = T.layout;
+  document.getElementById('showNodesLabel').textContent = T.showNodes;
   for (const opt of document.getElementById('layout').options) {
     opt.textContent = T.layouts[opt.value] || opt.value;
   }
   document.getElementById('spaceLabel').textContent = T.spacing;
-  document.getElementById('reheat').textContent = T.again;
-  document.getElementById('clear').textContent = T.clear;
+  const reheat = document.getElementById('reheat');
+  reheat.setAttribute('aria-label', T.refresh);
+  reheat.title = T.refresh;
+  document.getElementById('minAngleLabel').textContent = T.minAngle;
   document.getElementById('hint').textContent = T.hint;
-  const navAltair = document.getElementById('navAltair');
-  navAltair.href = pageHref('index2Da.html');
-  navAltair.textContent = T.navAltair;
-  const nav3d = document.getElementById('nav3d');
-  nav3d.href = pageHref('index3D.html');
-  nav3d.textContent = T.nav3d;
+  document.getElementById('navAltair').textContent = T.navAltair;
+  document.getElementById('nav3d').textContent = T.nav3d;
+  const q = LANG === 'sr' ? '?lang=sr' : '';
+  document.getElementById('navAltair').href = `index2Da.html${q}`;
+  document.getElementById('nav3d').href = `index3D.html${q}`;
   for (const a of document.querySelectorAll('#lang a')) {
     if (a.dataset.lang === LANG) a.setAttribute('aria-current', 'page');
   }
+  document.getElementById('drawReadingPathToggle').textContent = T.drawReadingPath;
+  document.getElementById('drawReadingPathHeading').textContent = T.drawReadingPath;
+  document.getElementById('pathModeLabel').textContent = T.pathModeLabel;
+  for (const opt of document.getElementById('pathMode').options) {
+    opt.textContent = T.pathModes[opt.value] || opt.value;
+  }
+  document.getElementById('pathSectionLabel').textContent = T.pathSection;
+  document.getElementById('unusedSectionLabel').textContent = T.unusedSection;
+  document.getElementById('drawReadingPathClose').setAttribute('aria-label', T.pathClose);
+  updateModeLine();
 }
 
 async function main() {
   applyChrome();
   const loadEl = document.getElementById('load');
   try {
-    const [structure, links] = await Promise.all([
+    const [structure, links, vlainicPath] = await Promise.all([
       fetch('docs/structure.json').then(r => { if (!r.ok) throw new Error('structure'); return r.json(); }),
       fetch('docs/links.json').then(r => { if (!r.ok) throw new Error('links'); return r.json(); }),
+      fetch('docs/vlainic-path.json')
+        .then(r => (r.ok ? r.json() : null))
+        .catch(() => null),
     ]);
+    if (vlainicPath) {
+      loadVlainicPathData(vlainicPath);
+    } else {
+      console.warn('vlainic-path.json missing or empty');
+    }
     graphData = buildGraph(links, structure);
-    loadEl.remove();
     setupLegend();
     document.getElementById('stat').textContent =
-      `${graphData.nodes.length} ${T.entries} · ${graphData.links.length} ${T.links}`;
-    ['layout', 'space', 'reheat', 'clear'].forEach(id =>
+      `${graphData.nodes.length} ${T.entries} · ${graphData.links.length} ${T.links} (${T.directed})`;
+    ['layout', 'space', 'shellMinAngle', 'reheat', 'showNodes'].forEach(id =>
       document.getElementById(id).disabled = false
     );
     initGraph();
+    initDrawReadingPathPanel();
+    syncLayoutControls();
+    loadEl.remove();
 
-    document.getElementById('layout').addEventListener('change', onLayoutChange);
+    const layoutEl = document.getElementById('layout');
+    layoutEl.addEventListener('change', onLayoutChange);
+    layoutEl.addEventListener('input', onLayoutChange);
     document.getElementById('space').addEventListener('input', e => {
       spacing = Number(e.target.value);
-      applyForces();
-      reheat();
+      applyCurrentLayout();
     });
-    document.getElementById('reheat').addEventListener('click', () => {
-      clearPins();
-      const layout = document.getElementById('layout').value;
-      if (layout === 'books') applyBookSeeds();
-      if (layout === 'radial' && selectedNode) applyRadial(selectedNode.id);
-      reheat();
+    document.getElementById('shellMinAngle').addEventListener('input', e => {
+      shellMinAngleDeg = Number(e.target.value);
+      shellAnglesById = null;
+      shellOptimizeKey = '';
+      applyCurrentLayout();
     });
-    document.getElementById('clear').addEventListener('click', () => setFocus(null));
+    document.getElementById('reheat').addEventListener('click', () => applyCurrentLayout());
+    document.getElementById('showNodes').addEventListener('change', e => {
+      showNodes = e.target.checked;
+      refreshDraw();
+    });
   } catch (err) {
     loadEl.className = 'err';
     loadEl.textContent = T.loadError;

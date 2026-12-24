@@ -73,9 +73,9 @@ UI: heading/toggle `drawReadingPath*` IDs, `initDrawReadingPathPanel()`, i18n `T
 ## UI architecture
 
 - Full-viewport canvas `#g`; left panel `#ui` (legend, raspored, razmak, Ponovo, selection).
-- Right panel `#drawReadingPathPanel` (Altair only): Draw Reading Path, order select, Path and Unused lists.
+- Right panel `#drawReadingPathPanel` (Altair + ReGraph): Draw Reading Path, order select, Path and Unused lists.
 - Serbian copy; mode line states which chart (Cela knjiga · 2D · Altair mreža, etc.).
 - Layouts pin nodes (`fx`/`fy` or 3D coords) then reheat forces; isolated nodes must stay anchored.
 - 3D: default spheres + `linkWidth(0)` + `linkDirectionalParticles`; ESM Three pinned via `?deps=three@0.181.0`.
-- 2D ReGraph: gray web, custom canvas for dual split disc, fade non-neighbors on click.
+- 2D ReGraph: same pinned layouts and path panel as Altair; gray web without arrows; custom canvas for dual/slot split discs; fade non-neighbors on click; nodes draggable with pin-on-drop; refresh icon after small drag on layouts that normally hide it.
 - 2D Altair: fixed layouts (precompute `x`/`y`, pin `fx`/`fy`, null d3 forces); `nodeLabel` tooltips; gray links; `linkCurvature` ± ~0.28 on mutual pairs on Krug/Ljuske/force; **Arc, Swimlane, Sugiyama**: straight only for same-book adjacent slots, else distance-based arc bow; link width and arrow size × `spacingRatio()` (Razmak); selection ring only; circular slot expansion + `makeCircularLinks()` for Krug, Ljuske, Swimlane, Sugiyama, Arc. **Sugiyama** uses the five book sections as ranks (vertical columns), dummy nodes on cross-rank skips, and barycenter sweeps to reorder within each book. Vlainic start/end marks are drawn as black text centered in the disc.

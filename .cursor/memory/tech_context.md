@@ -10,7 +10,7 @@
 |------|---------|
 | [`index3D.html`](../../index3D.html) | `3d-force-graph@1.80.3?deps=three@0.181.0` |
 | [`index2Dr.html`](../../index2Dr.html), [`index2Da.html`](../../index2Da.html) | `force-graph@1.49.0` + `d3-force@3` (`forceCollide`) |
-| `index2Da.html` path panel | `sortablejs@1.15.6` (esm.sh) |
+| `index2Dr.html` / `index2Da.html` path panel | `sortablejs@1.15.6` (esm.sh) |
 | [`docs/index.html`](../../docs/index.html) | UMD `3d-force-graph` CDN, `graph.json` only |
 
 There is **no** root `index.html`. Open a named page.

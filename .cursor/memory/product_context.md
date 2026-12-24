@@ -19,8 +19,8 @@ Full-book chart is about **38** merged nodes; mention edges ~**184**, plus readi
 | Page | Look | Selection | Mokadasa |
 |------|------|-----------|----------|
 | `index3D.html` | Dark 3D galaxy, particle streams, book-colored threads | Camera / panel | Dual-book kind (teal) |
-| `index2Dr.html` | Dark 2D ReGraph web, thin gray links | Click **ghosts** non-neighbors | Split disc (zelena / žuta) |
-| `index2Da.html` | Dark 2D Altair network; gray thin arrows; hover **tooltips**; Draw Reading Path panel | Click **rings** the node; graph stays fully visible | Split disc (two books); **2× on Krug**; tri-knige **3× on Krug** (white \| book) |
+| `index2Dr.html` | Dark 2D ReGraph web, thin gray links (no arrows); same layouts as Altair; **draggable** nodes; Draw Reading Path panel | Click **ghosts** non-neighbors | Split disc (zelena / žuta); **2× / 3× on Circle** slot layouts |
+| `index2Da.html` | Dark 2D Altair network; gray thin arrows; hover **tooltips**; Draw Reading Path panel; nodes fixed | Click **rings** the node; graph stays fully visible | Split disc (two books); **2× on Krug**; tri-knige **3× on Krug** (white \| book) |
 
 Do **not** copy ghost fade from ReGraph onto Altair. Do **not** restyle `index2Dr.html` when changing the Altair page.
 
@@ -34,10 +34,10 @@ Do **not** copy ghost fade from ReGraph onto Altair. Do **not** restyle `index2D
 ## Interaction goals
 
 - Click node → panel shows title, books, degree (3D also flies the camera).
-- Layouts: 3D Galaksija / Sila / Po knjigama; ReGraph Organski / Po knjigama / Radijalno; Altair Krug / Ljuske / Swimlane / Sugiyama / Luk (Arc) / Shells / Sila / Opruga / Spektralni / Kamada–Kawai.
+- Layouts: 3D Galaksija / Sila / Po knjigama; ReGraph and Altair share Circle / Shells / Swimlane / Sugiyama / Arc / Force / Spring / Spectral / Kamada–Kawai (ReGraph allows drag + conditional refresh).
 - Pages link to each other (Altair ↔ ReGraph ↔ 3D).
-- **Draw Reading Path (Altair; SR "Nacrtaj put čitanja"):** Order presets Empty / Book order / Vlainic path / Custom. Drag rows between Path and Unused. Indent a Path row by dragging sideways. Path hops thicken existing arrows; missing hops show as dashed arrows. Vlainic rows carry black start/end marks in their discs.
-- Later: full structure vs reference vs cross-book-only; reading-path overlay on 3D / ReGraph; PNG + path JSON.
+- **Draw Reading Path (Altair + ReGraph; SR "Nacrtaj put čitanja"):** Order presets Empty / Book order / Vlainic path / Custom. Drag rows between Path and Unused. Indent a Path row by dragging sideways. Path hops thicken links; missing hops show dashed (Altair: dashed arrows; ReGraph: dashed lines). Vlainic rows carry black start/end marks in their discs.
+- Later: full structure vs reference vs cross-book-only; reading-path overlay on 3D; PNG + path JSON.
 
 ## Tone
 
