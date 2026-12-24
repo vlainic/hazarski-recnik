@@ -1998,7 +1998,7 @@ function initGraph() {
     .linkDirectionalArrowColor(linkDirectionalArrowColor)
     .linkDirectionalArrowRelPos(0.88)
     .linkCurvature(linkCurvature)
-    .onNodeClick(n => selectNode(n))
+    .onNodeClick(n => selectNode(n.id === selectedId ? null : n))
     .onBackgroundClick(() => selectNode(null))
     .onNodeHover(n => {
       host.style.cursor = n ? 'pointer' : null;
