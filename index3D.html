@@ -257,9 +257,8 @@ const COL = {
   meta: '#8aa8c8',
 };
 
-const LINK = 'rgba(138, 146, 163, 0.42)';
+const LINK = 'rgba(92, 98, 112, 0.22)';
 const LINK_HI = '#ffffff';
-const LINK_PATH = 'rgba(232, 125, 92, 0.88)';
 const LINK_BASE = 0.5;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 const NODE_DRAG_REFRESH_PX = 4;
@@ -497,6 +496,7 @@ let pathGhostHopKeys = new Set();
 let pathSortablePath = null;
 let pathSortableUnused = null;
 let entitySlotCounts = new Map();
+let allThreeEntities = new Set();
 let vlainicPathSlots = [];
 let vlainicPathMeta = new Map();
 let customPathMeta = new Map();
@@ -567,9 +567,16 @@ function buildBookOrder(structure, slugSet) {
 
 function buildCircularSlots(structure, slugSet) {
   circularSlotIds.clear();
+  allThreeEntities = new Set(structure.in_all_three_books || []);
   const slots = [];
+  const pushedAllThree = new Set();
   const push = (entity, book) => {
     if (!slugSet.has(entity)) return;
+    if (allThreeEntities.has(entity)) {
+      if (pushedAllThree.has(entity)) return;
+      pushedAllThree.add(entity);
+      book = 'allThree';
+    }
     const id = `${entity}@${book}`;
     if (circularSlotIds.has(id)) return;
     circularSlotIds.add(id);
@@ -594,7 +601,23 @@ function sectionBookKey(section) {
   return 'appendix';
 }
 
+function resolveSlotId(slotId) {
+  if (!slotId) return slotId;
+  if (circularSlotIds.has(slotId)) return slotId;
+  const entity = String(slotId).includes('@') ? String(slotId).split('@')[0] : slotId;
+  if (allThreeEntities.has(entity)) {
+    const hub = circularSlots.find(s => s.entity === entity);
+    if (hub) return hub.id;
+  }
+  const slot = circularSlots.find(s => s.entity === entity);
+  return slot ? slot.id : slotId;
+}
+
 function circularNodeId(entity, section) {
+  if (allThreeEntities.has(entity)) {
+    const hub = circularSlots.find(s => s.entity === entity);
+    return hub ? hub.id : entity;
+  }
   const book = sectionBookKey(section);
   const id = `${entity}@${book}`;
   if (circularSlotIds.has(id)) return id;
@@ -802,24 +825,17 @@ function linkTouchesSelected(l) {
 }
 
 function linkColor(l) {
-  if (linkIsPathGhost(l)) return 'rgba(154, 163, 179, 0.75)';
-  if (linkOnPath(l)) return LINK_PATH;
+  if (linkIsPathGhost(l) || linkOnPath(l)) return nodeLinkColor(linkTargetNode(l));
   if (linkTouchesSelected(l)) return LINK_HI;
   return LINK;
 }
 
-function linkOpacity(l) {
-  if (linkTouchesSelected(l) || linkOnPath(l)) return 0.92;
-  if (linkIsPathGhost(l)) return 0.65;
-  return 0.45;
-}
-
 function linkWidth(l) {
   const k = spacingRatio();
-  if (linkIsPathGhost(l)) return 0.35 * k;
-  if (linkOnPath(l)) return LINK_BASE * 3 * k;
+  if (linkIsPathGhost(l)) return 0.25 * k;
+  if (linkOnPath(l)) return LINK_BASE * 2 * k;
   if (linkTouchesSelected(l)) return LINK_BASE * 1.5 * k;
-  return LINK_BASE * 0.35 * k;
+  return 0;
 }
 
 function particleColor(l) {
@@ -982,18 +998,22 @@ function projectRawToShape(pos, nodes, shape, scale) {
 
 function layoutSwimlane3D(scale, shape) {
   const pos2 = layoutSwimlane(scale);
-  const nodes = makeCircularNodes();
-  return map2DLayoutToShape(pos2, nodes, shape);
+  const nodes = makeCircularNodes().filter(n => n.circularBook !== 'allThree');
+  const pos = map2DLayoutToShape(pos2, nodes, shape);
+  placeAllThreeAtCore(pos, scale);
+  return pos;
 }
 
 function layoutSugiyama3D(scale, shape) {
   const pos2 = layoutSugiyama(scale);
-  const nodes = makeCircularNodes();
-  return map2DLayoutToShape(pos2, nodes, shape);
+  const nodes = makeCircularNodes().filter(n => n.circularBook !== 'allThree');
+  const pos = map2DLayoutToShape(pos2, nodes, shape);
+  placeAllThreeAtCore(pos, scale);
+  return pos;
 }
 
 function layoutArc3D(scale, shape) {
-  const slots = circularSlots.length ? circularSlots : [];
+  const slots = (circularSlots.length ? circularSlots : []).filter(s => s.book !== 'allThree');
   const n = slots.length || 1;
   const pos = {};
   slots.forEach((slot, i) => {
@@ -1009,6 +1029,7 @@ function layoutArc3D(scale, shape) {
       pos[slot.id] = galaxyPolar(r, i * GOLDEN_ANGLE, 0, deg);
     }
   });
+  placeAllThreeAtCore(pos, scale);
   return pos;
 }
 
@@ -1017,6 +1038,7 @@ function layoutShell3D(scale, shape) {
   const nodes = makeCircularNodes();
   const pos = {};
   for (const n of nodes) {
+    if (n.circularBook === 'allThree') continue;
     const ring = shellRingForSlot(n);
     const a = angle[n.id] ?? -Math.PI / 2;
     const deg = n.degree || 0;
@@ -1029,6 +1051,7 @@ function layoutShell3D(scale, shape) {
       pos[n.id] = galaxyPolar(rad, a, 0, deg);
     }
   }
+  placeAllThreeAtCore(pos, scale);
   return pos;
 }
 
@@ -1347,10 +1370,18 @@ function laneKeyForBook(book) {
 function slotsGroupedByLane() {
   const groups = Object.fromEntries(SHELL_RING_ORDER.map(k => [k, []]));
   for (const slot of circularSlots) {
+    if (slot.book === 'allThree') continue;
     const lane = laneKeyForBook(slot.book);
     groups[lane].push(slot);
   }
   return groups;
+}
+
+function placeAllThreeAtCore(pos, scale) {
+  const hubs = circularSlots.filter(s => s.book === 'allThree');
+  hubs.forEach((slot, i) => {
+    pos[slot.id] = fibonacciSeed3D(i, Math.max(hubs.length, 1), scale * 0.28);
+  });
 }
 
 function laneSectionLabel(lane) {
@@ -1456,7 +1487,7 @@ function getSugiyamaLayerArrays() {
   const key = sugiyamaLayoutCacheKey();
   if (sugiyamaLayerOrder && sugiyamaLayoutKey === key) return sugiyamaLayerOrder;
 
-  const nodeIds = circularSlots.map(s => s.id);
+  const nodeIds = circularSlots.filter(s => s.book !== 'allThree').map(s => s.id);
   const links = makeCircularLinks();
   const rankEdges = sugiyamaRankEdges(nodeIds, links);
 
@@ -1542,11 +1573,7 @@ function makeCircularNodes() {
       entityId: slot.entity,
       circularBook: slot.book,
     };
-    if (base.kind === 'allThree') {
-      node.circularSplit = true;
-      node.splitLeft = COL.allThree;
-      node.splitRight = COL[slot.book] || COL.allThree;
-    } else if (base.kind === 'dual') {
+    if (base.kind === 'dual') {
       node.circularSplit = true;
       const [a, b] = bookColorsForDual(base.books);
       node.splitLeft = a;
@@ -1609,11 +1636,13 @@ function allSlotIds() {
 }
 
 function slotById(slotId) {
-  return circularSlots.find(s => s.id === slotId);
+  const id = resolveSlotId(slotId);
+  return circularSlots.find(s => s.id === id);
 }
 
 function slotIndex(slotId) {
-  const i = circularSlots.findIndex(s => s.id === slotId);
+  const id = resolveSlotId(slotId);
+  const i = circularSlots.findIndex(s => s.id === id);
   return i >= 0 ? i : 99999;
 }
 
@@ -1632,12 +1661,16 @@ function slotLabel(slot) {
   return title;
 }
 
-function pathMarkForNode(n) {
-  if (pathMode !== 'vlainic' || !n) return '';
-  if (usesCircularSlots()) return vlainicPathMeta.get(n.id)?.mark || '';
-  for (const [slotId, meta] of vlainicPathMeta) {
-    if (meta.mark && pathGraphNodeId(slotId) === n.id) return meta.mark;
+function vlainicMetaForSlot(slotId) {
+  const id = resolveSlotId(slotId);
+  if (vlainicPathMeta.has(id)) return vlainicPathMeta.get(id);
+  for (const [raw, meta] of vlainicPathMeta) {
+    if (resolveSlotId(raw) === id) return meta;
   }
+  return null;
+}
+
+function pathMarkForNode(n) {
   return '';
 }
 
@@ -1706,7 +1739,7 @@ function customPathUsesTreeHops() {
 }
 
 function pathDepthForSlot(slotId) {
-  if (pathMode === 'vlainic') return vlainicPathMeta.get(slotId)?.depth ?? 0;
+  if (pathMode === 'vlainic') return vlainicMetaForSlot(slotId)?.depth ?? 0;
   if (pathEditable()) return customPathMeta.get(slotId)?.depth ?? 0;
   return 0;
 }
@@ -1738,7 +1771,8 @@ function rebuildPathSteps() {
   pathSteps = pathIds.map((slotId, i) => {
     let parentSlotId = null;
     if (pathMode === 'vlainic') {
-      parentSlotId = vlainicPathMeta.get(slotId)?.parent ?? null;
+      const parent = vlainicMetaForSlot(slotId)?.parent ?? null;
+      parentSlotId = parent ? resolveSlotId(parent) : null;
     } else if (pathEditable()) {
       parentSlotId = customPathMeta.get(slotId)?.parent ?? null;
     }
@@ -1833,12 +1867,8 @@ function pathItemHtml(slotId, { showStep, stepNum, depth = 0 }) {
     : '';
   const indentPx = depthToPadding(depth);
   const indentAttr = indentPx ? ` style="padding-left:${indentPx}px"` : '';
-  const mark = pathMode === 'vlainic' ? (vlainicPathMeta.get(slotId)?.mark || '') : '';
-  const markHtml = mark
-    ? `<span class="path-mark">${escapeHtml(mark)}</span>`
-    : '';
   return `<li class="path-item" data-id="${escapeHtml(slotId)}"${indentAttr}>
-    <span class="path-handle">⋮⋮</span>${step}${markHtml}<span class="path-title">${escapeHtml(slotLabel(slot))}</span>
+    <span class="path-handle">⋮⋮</span>${step}<span class="path-title">${escapeHtml(slotLabel(slot))}</span>
   </li>`;
 }
 
@@ -1894,11 +1924,15 @@ function applyPathMode(mode) {
     unusedIds = [...all];
     customPathMeta = new Map();
   } else if (mode === 'vlainic') {
-    const pathSet = new Set(
-      vlainicPathSlots.filter(id => circularSlotIds.has(id))
-    );
-    pathIds = vlainicPathSlots.filter(id => pathSet.has(id));
-    unusedIds = sortBySlotOrder(all.filter(id => !pathSet.has(id)));
+    const seen = new Set();
+    pathIds = [];
+    for (const raw of vlainicPathSlots) {
+      const id = resolveSlotId(raw);
+      if (!circularSlotIds.has(id) || seen.has(id)) continue;
+      seen.add(id);
+      pathIds.push(id);
+    }
+    unusedIds = sortBySlotOrder(all.filter(id => !seen.has(id)));
   } else if (mode === 'book') {
     pathIds = [...all];
     unusedIds = [];
@@ -2093,6 +2127,7 @@ function buildShellRingData() {
   const rings = { intro: [], crvena: [], zelena: [], zuta: [], appendix: [] };
   const ringOf = new Map();
   for (const n of nodes) {
+    if (n.circularBook === 'allThree') continue;
     const ring = shellRingForSlot(n);
     rings[ring].push(n.id);
     ringOf.set(n.id, ring);
@@ -2711,7 +2746,7 @@ function refreshGraphStyles() {
     .nodeVal(nodeRelVal)
     .nodeThreeObject(nodeThreeExtras)
     .linkColor(linkColor)
-    .linkOpacity(linkOpacity)
+    .linkOpacity(1)
     .linkWidth(linkWidth)
     .linkDirectionalParticleColor(particleColor)
     .linkDirectionalParticles(l => {
@@ -2790,9 +2825,9 @@ function nodeTooltip(n) {
   return `<strong>${escapeHtml(n.title)}</strong><br><span style="color:#9aa3b5">${slot}${escapeHtml(kind)} · ${n.degree} ${T.links}</span>`;
 }
 
-function ghostLinkObject() {
+function ghostLinkObject(l) {
   const mat = new THREE.LineDashedMaterial({
-    color: 0x9aa3b5,
+    color: nodeLinkColor(linkTargetNode(l)),
     dashSize: 4,
     gapSize: 3,
     transparent: true,
@@ -2819,7 +2854,7 @@ function initGraph() {
     .nodeThreeObjectExtend(true)
     .nodeThreeObject(nodeThreeExtras)
     .linkColor(linkColor)
-    .linkOpacity(linkOpacity)
+    .linkOpacity(1)
     .linkWidth(linkWidth)
     .linkCurvature(l => {
       const s = endId(l.source);
@@ -2831,9 +2866,9 @@ function initGraph() {
       return Math.max(1, Math.round(Math.log2(sourceDegreeForLink(l) + 1)));
     })
     .linkDirectionalParticleSpeed(0.001)
-    .linkDirectionalParticleWidth(0.55)
+    .linkDirectionalParticleWidth(0.2)
     .linkDirectionalParticleColor(particleColor)
-    .linkThreeObject(l => (linkIsPathGhost(l) ? ghostLinkObject() : null))
+    .linkThreeObject(l => (linkIsPathGhost(l) ? ghostLinkObject(l) : null))
     .linkThreeObjectExtend(false)
     .linkPositionUpdate((obj, { start, end }) => {
       if (!obj?.__pathGhost) return false;
