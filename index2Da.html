@@ -28,8 +28,6 @@
   .legend { margin: 10px 0; font-size: 13px; }
   .legend div { margin: 4px 0; display: flex; align-items: center; gap: 8px; }
   .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
-  .dots-pair { display: flex; gap: 2px; }
-  .dots-pair span { width: 9px; height: 9px; border-radius: 50%; }
   label.row { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
   select, button {
     width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px;
@@ -1906,7 +1904,7 @@ function setupLegend() {
     <div><span class="dot" style="background:${COL.zelena}"></span>${T.legend.zelena}</div>
     <div><span class="dot" style="background:${COL.zuta}"></span>${T.legend.zuta}</div>
     <div><span class="dot" style="background:${COL.allThree}"></span>${T.legend.allThree}</div>
-    <div><span class="dots-pair"><span style="background:${COL.dualL}"></span><span style="background:${COL.dualR}"></span></span>${T.legend.dual}</div>
+    <div><span class="dot" style="background:linear-gradient(to right, ${COL.dualL} 50%, ${COL.dualR} 50%)"></span>${T.legend.dual}</div>
     <div><span class="dot" style="background:${COL.meta}"></span>${T.legend.meta}</div>
   `;
   document.getElementById('legend').hidden = false;
