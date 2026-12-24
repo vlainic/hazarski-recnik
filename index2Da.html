@@ -87,11 +87,11 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
     z-index: 10;
   }
-  #pathToggle {
+  #drawReadingPathToggle {
     position: absolute; top: 14px; right: 14px; z-index: 3;
     width: auto; margin: 0; padding: 8px 14px;
   }
-  #pathPanel {
+  #drawReadingPathPanel {
     position: fixed; top: 0; right: 0; bottom: 0; z-index: 3;
     background: var(--panel); backdrop-filter: blur(8px);
     box-shadow: -2px 0 16px rgba(0, 0, 0, 0.35);
@@ -99,16 +99,16 @@
     width: min(320px, 100vw);
     display: flex; flex-direction: column; overflow: hidden;
   }
-  #pathPanel[hidden] { display: none; }
-  #pathPanel h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  #drawReadingPathPanel[hidden] { display: none; }
+  #drawReadingPathPanel h2 { margin: 0; font-size: 15px; font-weight: 600; }
   .path-panel-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     flex-shrink: 0; margin-bottom: 8px;
   }
-  #pathClose {
+  #drawReadingPathClose {
     width: auto; flex-shrink: 0; margin: 0; padding: 4px 8px; font-size: 18px; line-height: 1;
   }
-  #pathPanelBody { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #drawReadingPathBody { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   #pathMode { margin-top: 4px; }
   .path-list-block {
     flex: 1 1 0; display: flex; flex-direction: column;
@@ -133,9 +133,9 @@
   }
   .path-handle:active { cursor: grabbing; }
   .path-handle--off { cursor: default; visibility: hidden; }
-  #pathPanel.path-locked .path-handle { visibility: hidden; }
-  #pathPanel:not(.path-locked) .path-item { cursor: grab; touch-action: none; }
-  #pathPanel:not(.path-locked) .path-item:active { cursor: grabbing; }
+  #drawReadingPathPanel.path-locked .path-handle { visibility: hidden; }
+  #drawReadingPathPanel:not(.path-locked) .path-item { cursor: grab; touch-action: none; }
+  #drawReadingPathPanel:not(.path-locked) .path-item:active { cursor: grabbing; }
   .path-step {
     flex-shrink: 0; width: 1.6em; text-align: right; color: #e87d5c; font-weight: 600; font-size: 12px;
   }
@@ -196,13 +196,13 @@
     <a href="index3D.html" id="nav3d">3D flexible →</a>
   </nav>
 </div>
-<button type="button" id="pathToggle" hidden>Your path</button>
-<aside id="pathPanel" hidden>
+<button type="button" id="drawReadingPathToggle" hidden>Draw Reading Path</button>
+<aside id="drawReadingPathPanel" hidden>
   <div class="path-panel-head">
-    <h2 id="pathHeading">Your path</h2>
-    <button type="button" id="pathClose" aria-label="Close">×</button>
+    <h2 id="drawReadingPathHeading">Draw Reading Path</h2>
+    <button type="button" id="drawReadingPathClose" aria-label="Close">×</button>
   </div>
-  <div id="pathPanelBody">
+  <div id="drawReadingPathBody">
     <label class="row" for="pathMode" id="pathModeLabel">Order</label>
     <select id="pathMode">
       <option value="empty" selected>Empty</option>
@@ -255,9 +255,8 @@ const I18N = {
     docTitle: 'Dictionary of the Khazars — 2D fixed',
     heading: 'Dictionary of the Khazars',
     mode: 'Whole book · 2D fixed',
-    modeYourPath: 'Your path · 2D fixed',
-    pathToggle: 'Your path',
-    pathHeading: 'Your path',
+    modeDrawReadingPath: 'Draw Reading Path · 2D fixed',
+    drawReadingPath: 'Draw Reading Path',
     pathModeLabel: 'Order',
     pathModes: {
       empty: 'Empty',
@@ -327,9 +326,8 @@ const I18N = {
     docTitle: 'Hazarski rečnik — 2D fiksno',
     heading: 'Hazarski rečnik',
     mode: 'Cela knjiga · 2D fiksno',
-    modeYourPath: 'Tvoj put · 2D fiksno',
-    pathToggle: 'Tvoj put',
-    pathHeading: 'Tvoj put',
+    modeDrawReadingPath: 'Nacrtaj put čitanja · 2D fiksno',
+    drawReadingPath: 'Nacrtaj put čitanja',
     pathModeLabel: 'Redosled',
     pathModes: {
       empty: 'Prazno',
@@ -1274,7 +1272,7 @@ function withPathGhostLinks(links) {
 
 function updateModeLine() {
   document.getElementById('mode').textContent =
-    pathIds.length ? T.modeYourPath : T.mode;
+    pathIds.length ? T.modeDrawReadingPath : T.mode;
 }
 
 function graphNodeById(id) {
@@ -1335,7 +1333,7 @@ function readPathListsFromDom() {
 
 function setupPathSortables() {
   destroyPathSortables();
-  const panel = document.getElementById('pathPanel');
+  const panel = document.getElementById('drawReadingPathPanel');
   const draggable = pathMode === 'empty' || pathMode === 'custom';
   panel.classList.toggle('path-locked', !draggable);
   if (!draggable) return;
@@ -1412,18 +1410,18 @@ function renderPathLists() {
   onPathChanged();
 }
 
-function initPathPanel() {
+function initDrawReadingPathPanel() {
   refreshEntitySlotCounts();
   applyPathMode('empty');
-  document.getElementById('pathToggle').hidden = false;
+  document.getElementById('drawReadingPathToggle').hidden = false;
 
-  document.getElementById('pathToggle').addEventListener('click', () => {
-    document.getElementById('pathPanel').hidden = false;
-    document.getElementById('pathToggle').hidden = true;
+  document.getElementById('drawReadingPathToggle').addEventListener('click', () => {
+    document.getElementById('drawReadingPathPanel').hidden = false;
+    document.getElementById('drawReadingPathToggle').hidden = true;
   });
-  document.getElementById('pathClose').addEventListener('click', () => {
-    document.getElementById('pathPanel').hidden = true;
-    document.getElementById('pathToggle').hidden = false;
+  document.getElementById('drawReadingPathClose').addEventListener('click', () => {
+    document.getElementById('drawReadingPathPanel').hidden = true;
+    document.getElementById('drawReadingPathToggle').hidden = false;
   });
   document.getElementById('pathMode').addEventListener('change', e => {
     applyPathMode(e.target.value);
@@ -2368,15 +2366,15 @@ function applyChrome() {
   for (const a of document.querySelectorAll('#lang a')) {
     if (a.dataset.lang === LANG) a.setAttribute('aria-current', 'page');
   }
-  document.getElementById('pathToggle').textContent = T.pathToggle;
-  document.getElementById('pathHeading').textContent = T.pathHeading;
+  document.getElementById('drawReadingPathToggle').textContent = T.drawReadingPath;
+  document.getElementById('drawReadingPathHeading').textContent = T.drawReadingPath;
   document.getElementById('pathModeLabel').textContent = T.pathModeLabel;
   for (const opt of document.getElementById('pathMode').options) {
     opt.textContent = T.pathModes[opt.value] || opt.value;
   }
   document.getElementById('pathSectionLabel').textContent = T.pathSection;
   document.getElementById('unusedSectionLabel').textContent = T.unusedSection;
-  document.getElementById('pathClose').setAttribute('aria-label', T.pathClose);
+  document.getElementById('drawReadingPathClose').setAttribute('aria-label', T.pathClose);
   updateModeLine();
 }
 
@@ -2404,7 +2402,7 @@ async function main() {
       document.getElementById(id).disabled = false
     );
     initGraph();
-    initPathPanel();
+    initDrawReadingPathPanel();
     syncLayoutControls();
     loadEl.remove();
 
