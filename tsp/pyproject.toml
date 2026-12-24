@@ -1,0 +1,9 @@
+[project]
+name = "hazrec-longest-path"
+version = "0.1.0"
+description = "OR-Tools longest revisit-free reading path over Hazarski rečnik book slots"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "ortools>=9.10",
+]
