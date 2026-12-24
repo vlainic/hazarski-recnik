@@ -254,6 +254,7 @@ const COL = {
   dualR: '#e6b84a',
   intro: '#c4b8a4',
   appendix: '#8b93a0',
+  meta: '#8aa8c8',
 };
 
 const LINK = 'rgba(138, 146, 163, 0.42)';
@@ -329,6 +330,7 @@ const I18N = {
       dual: 'In two books',
       intro: 'Introduction',
       appendix: 'Appendices',
+      meta: 'Introduction and appendices',
     },
     kind: {
       crvena: 'Red',
@@ -421,6 +423,7 @@ const I18N = {
       dual: 'U dve knjige',
       intro: 'Uvod',
       appendix: 'Prilozi',
+      meta: 'Uvod i prilozi',
     },
     kind: {
       crvena: 'Crvena',
@@ -2767,8 +2770,7 @@ function setupLegend() {
     <div><span class="dot" style="background:${COL.zuta}"></span>${T.legend.zuta}</div>
     <div><span class="dot" style="background:${COL.allThree}"></span>${T.legend.allThree}</div>
     <div><span class="dot" style="background:linear-gradient(to right, ${COL.dualL} 50%, ${COL.dualR} 50%)"></span>${T.legend.dual}</div>
-    <div><span class="dot" style="background:${COL.intro}"></span>${T.legend.intro}</div>
-    <div><span class="dot" style="background:${COL.appendix}"></span>${T.legend.appendix}</div>
+    <div><span class="dot" style="background:${COL.meta}"></span>${T.legend.meta}</div>
   `;
   document.getElementById('legend').hidden = false;
   document.getElementById('hint').hidden = false;
