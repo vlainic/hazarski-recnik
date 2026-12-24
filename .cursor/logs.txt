@@ -1,0 +1,16 @@
+The project docs hold nothing on HazRec, so I used the numbers from the book map.
+
+Swimlane
+
+Definition: a diagram split into parallel lanes (rows or columns), each lane a category. It comes from process diagrams, where a lane is a person or department.
+HazRec: 5 lanes: intro, Red, Green, Yellow, appendices. Entries sit in their lane in book order, and a link is a line between lanes. Kagan, Ateh, Hazari and Hazarska polemika appear in all three book lanes, so you'd see them repeated, with links running across.
+
+Sugiyama (layered layout)
+
+Definition: an algorithm for directed graphs in four steps. It breaks cycles, assigns nodes to layers, reorders nodes in each layer to cut crossings, then sets coordinates.
+HazRec: the book's mention links do contain cycles, but you can skip steps 1 to 3 because the layers are the books and the order is the page order. That leaves only drawing. The classic version would shuffle the entries, which you don't want.
+
+Arc diagram
+
+Definition: all nodes on one line, with each link drawn as an arc above it. Long arcs are far-apart nodes.
+HazRec: about 44 entries in book order, colored by book, with a mention as an arc. Short arcs are neighbors in the book, and the long arcs crossing book boundaries are the cross-book mentions.

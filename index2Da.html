@@ -53,6 +53,9 @@
   #reheat svg { width: 18px; height: 18px; display: block; }
   #ui.circular-layout #reheat,
   #ui.shell-layout #reheat,
+  #ui.swimlane-layout #reheat,
+  #ui.sugiyama-layout #reheat,
+  #ui.arc-layout #reheat,
   #ui.spectral-layout #reheat,
   #ui.kamada-layout #reheat { display: none; }
   #shell-angle-controls { display: none; }
@@ -145,6 +148,9 @@
   <select id="layout" disabled>
     <option value="circular" selected>Circle</option>
     <option value="shell">Shells</option>
+    <option value="swimlane">Swimlane</option>
+    <option value="sugiyama">Sugiyama</option>
+    <option value="arc">Arc</option>
     <option value="force">Force</option>
     <option value="spring">Spring</option>
     <option value="spectral">Spectral</option>
@@ -250,6 +256,9 @@ const I18N = {
     layouts: {
       circular: 'Circle',
       shell: 'Shells',
+      swimlane: 'Swimlane',
+      sugiyama: 'Sugiyama',
+      arc: 'Arc',
       force: 'Force',
       spring: 'Spring',
       spectral: 'Spectral',
@@ -318,6 +327,9 @@ const I18N = {
     layouts: {
       circular: 'Krug',
       shell: 'Ljuske',
+      swimlane: 'Swimlane',
+      sugiyama: 'Sugiyama',
+      arc: 'Luk',
       force: 'Sila',
       spring: 'Opruga',
       spectral: 'Spektralni',
@@ -718,7 +730,24 @@ function linkLineDashFor(l) {
   return linkIsPathGhost(l) ? [4, 4] : null;
 }
 
+function currentLayoutKind() {
+  return document.getElementById('layout')?.value || 'circular';
+}
+
+function arcLinkCurvature(l) {
+  const s = endId(l.source);
+  const t = endId(l.target);
+  const dist = Math.abs(slotIndex(s) - slotIndex(t));
+  let curve = Math.min(0.12 + dist * 0.014, 0.88);
+  if (reversePairs.has(s + '\0' + t)) {
+    curve *= s < t ? 1 : 0.88;
+    return s < t ? curve : -curve;
+  }
+  return curve;
+}
+
 function linkCurvature(l) {
+  if (currentLayoutKind() === 'arc') return arcLinkCurvature(l);
   const s = endId(l.source);
   const t = endId(l.target);
   if (!reversePairs.has(s + '\0' + t)) return 0;
@@ -751,6 +780,73 @@ function layoutCircular(scale) {
   slots.forEach((slot, i) => {
     const a = (2 * Math.PI * i) / slots.length - Math.PI / 2;
     pos[slot.id] = { x: r * Math.cos(a), y: r * Math.sin(a) };
+  });
+  return pos;
+}
+
+function laneKeyForBook(book) {
+  if (book === 'intro') return 'intro';
+  if (book === 'crvena' || book === 'zelena' || book === 'zuta') return book;
+  return 'appendix';
+}
+
+function slotsGroupedByLane() {
+  const groups = Object.fromEntries(SHELL_RING_ORDER.map(k => [k, []]));
+  for (const slot of circularSlots) {
+    const lane = laneKeyForBook(slot.book);
+    groups[lane].push(slot);
+  }
+  return groups;
+}
+
+function laneSectionLabel(lane) {
+  if (lane === 'intro') return BOOK_LABEL.intro;
+  if (lane === 'appendix') return LANG === 'sr' ? 'Prilozi' : 'Appendices';
+  return BOOK_LABEL[lane] || lane;
+}
+
+function layoutSwimlane(scale) {
+  const hGap = scale * 1.15;
+  const laneGap = scale * 1.4;
+  const groups = slotsGroupedByLane();
+  const pos = {};
+  SHELL_RING_ORDER.forEach((lane, li) => {
+    const row = groups[lane];
+    const y = (li - (SHELL_RING_ORDER.length - 1) / 2) * laneGap;
+    row.forEach((slot, i) => {
+      const x = (i - (row.length - 1) / 2) * hGap;
+      pos[slot.id] = { x, y };
+    });
+  });
+  return pos;
+}
+
+function layoutSugiyama(scale) {
+  const vGap = scale * 1.15;
+  const colGap = scale * 1.4;
+  const groups = slotsGroupedByLane();
+  const pos = {};
+  SHELL_RING_ORDER.forEach((lane, li) => {
+    const col = groups[lane];
+    const x = (li - (SHELL_RING_ORDER.length - 1) / 2) * colGap;
+    col.forEach((slot, i) => {
+      const y = (i - (col.length - 1) / 2) * vGap;
+      pos[slot.id] = { x, y };
+    });
+  });
+  return pos;
+}
+
+function layoutArc(scale) {
+  const vGap = scale * 0.9;
+  const slots = circularSlots.length
+    ? circularSlots
+    : graphData.nodes.map(n => ({ id: n.id }));
+  const pos = {};
+  const n = slots.length;
+  slots.forEach((slot, i) => {
+    const y = (i - (n - 1) / 2) * vGap;
+    pos[slot.id] = { x: 0, y };
   });
   return pos;
 }
@@ -824,8 +920,8 @@ function makeCircularLinks() {
 }
 
 function usesCircularSlots() {
-  const v = document.getElementById('layout').value;
-  return v === 'circular' || v === 'shell';
+  const v = currentLayoutKind();
+  return v === 'circular' || v === 'shell' || v === 'swimlane' || v === 'sugiyama' || v === 'arc';
 }
 
 function refreshEntitySlotCounts() {
@@ -1801,6 +1897,9 @@ function computeLayoutPositions() {
   let pos;
   switch (kind) {
     case 'shell': pos = layoutShell(scale); break;
+    case 'swimlane': pos = layoutSwimlane(scale); break;
+    case 'sugiyama': pos = layoutSugiyama(scale); break;
+    case 'arc': pos = layoutArc(scale); break;
     case 'force': pos = layoutForce(scale); break;
     case 'spring': pos = layoutSpring(scale); break;
     case 'spectral': pos = layoutSpectral(scale); break;
@@ -1976,6 +2075,56 @@ function nodeTooltip(n) {
   return `<strong>${escapeHtml(n.title)}</strong><br><span style="color:#9aa3b5">${slot}${escapeHtml(kind)} · ${n.degree} ${T.links}</span>`;
 }
 
+function drawBookLaneGuides(ctx, globalScale) {
+  const layout = currentLayoutKind();
+  if ((layout !== 'swimlane' && layout !== 'sugiyama') || !Graph) return;
+  const nodes = Graph.graphData().nodes;
+  if (!nodes.length) return;
+  const byLane = new Map();
+  for (const n of nodes) {
+    const lane = shellRingForSlot(n);
+    if (!byLane.has(lane)) byLane.set(lane, []);
+    byLane.get(lane).push(n);
+  }
+  const pad = 22 / globalScale;
+  const labelSize = Math.max(10, 12) / globalScale;
+  ctx.font = `${labelSize}px "Segoe UI", system-ui, sans-serif`;
+  ctx.fillStyle = 'rgba(154, 163, 181, 0.82)';
+
+  for (const lane of SHELL_RING_ORDER) {
+    const ns = byLane.get(lane);
+    if (!ns?.length) continue;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const n of ns) {
+      const r = nodeRadius(n);
+      minX = Math.min(minX, n.x - r);
+      maxX = Math.max(maxX, n.x + r);
+      minY = Math.min(minY, n.y - r);
+      maxY = Math.max(maxY, n.y + r);
+    }
+    minX -= pad;
+    maxX += pad;
+    minY -= pad;
+    maxY += pad;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
+    ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
+    ctx.fillStyle = 'rgba(154, 163, 181, 0.82)';
+    const label = laneSectionLabel(lane);
+    if (layout === 'swimlane') {
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, minX - 6 / globalScale, (minY + maxY) / 2);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(label, (minX + maxX) / 2, minY - 4 / globalScale);
+    }
+  }
+}
+
 function initGraph() {
   const host = document.getElementById('g');
   Graph = ForceGraph()(host)
@@ -1989,6 +2138,7 @@ function initGraph() {
     .cooldownTicks(0)
     .nodeLabel(nodeTooltip)
     .nodeVal(n => nodeRadius(n))
+    .onRenderFramePre((ctx, globalScale) => drawBookLaneGuides(ctx, globalScale))
     .nodeCanvasObject((n, ctx, gs) => drawNode(n, ctx, gs))
     .nodeCanvasObjectMode(() => 'replace')
     .linkColor(linkColor)
@@ -2029,6 +2179,9 @@ function syncLayoutControls() {
   const ui = document.getElementById('ui');
   ui.classList.toggle('circular-layout', layout === 'circular');
   ui.classList.toggle('shell-layout', layout === 'shell');
+  ui.classList.toggle('swimlane-layout', layout === 'swimlane');
+  ui.classList.toggle('sugiyama-layout', layout === 'sugiyama');
+  ui.classList.toggle('arc-layout', layout === 'arc');
   ui.classList.toggle('spectral-layout', layout === 'spectral');
   ui.classList.toggle('kamada-layout', layout === 'kamada');
 }

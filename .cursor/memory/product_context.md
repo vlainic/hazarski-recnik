@@ -34,7 +34,7 @@ Do **not** copy ghost fade from ReGraph onto Altair. Do **not** restyle `index2D
 ## Interaction goals
 
 - Click node → panel shows title, books, degree (3D also flies the camera).
-- Layouts: 3D Galaksija / Sila / Po knjigama; ReGraph Organski / Po knjigama / Radijalno; Altair Krug / Ljuske / Sila / Opruga / Spektralni / Kamada–Kawai.
+- Layouts: 3D Galaksija / Sila / Po knjigama; ReGraph Organski / Po knjigama / Radijalno; Altair Krug / Ljuske / Swimlane / Sugiyama / Luk (Arc) / Sila / Opruga / Spektralni / Kamada–Kawai.
 - Pages link to each other (Altair ↔ ReGraph ↔ 3D).
 - **Tvoj put (Altair):** Order presets Empty / Book order / Vlainic path / Custom. Drag rows between Path and Unused. Indent a Path row by dragging sideways. Path hops thicken existing arrows; missing hops show as dashed arrows. Vlainic rows carry black start/end marks in their discs.
 - Later: full structure vs reference vs cross-book-only; reading-path overlay on 3D / ReGraph; PNG + path JSON.
