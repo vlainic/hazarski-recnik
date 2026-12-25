@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Longest revisit-free reading path over book slots (docs/links.json mention edges).
+"""Longest revisit-free reading path over book slots.
 
 usage (repo root):
   uv run --project tsp python tsp/solve_longest_path.py --start both
+
+Edges: mention arcs from docs/links.json, optionally plus the viewer slot chain
+(circularSlots[i] -> circularSlots[i+1]). Default --edges both writes mention-only
+and mentions+chain JSON.
 
 CP-SAT model: rank along the path (strict increase on arcs) + maximize visited nodes.
 """
@@ -127,6 +131,21 @@ def build_mention_edges(
     return arcs
 
 
+def add_book_chain_arcs(
+    slots: list[dict],
+    index_of: dict[str, int],
+    arcs: set[tuple[int, int]],
+) -> set[tuple[int, int]]:
+    """Viewer slot chain: consecutive circularSlots, same as makeCircularLinks()."""
+    out = set(arcs)
+    for i in range(len(slots) - 1):
+        u = index_of[slots[i]['id']]
+        v = index_of[slots[i + 1]['id']]
+        if u != v:
+            out.add((u, v))
+    return out
+
+
 def extract_path_from_solution(
     n: int,
     arc_lit: dict[tuple[int, int], cp_model.IntVar],
@@ -218,9 +237,15 @@ def solve_longest_path(
         if in_by_v[i]:
             model.add(sum(in_by_v[i]) == 0).only_enforce_if([visited[i], is_start])
             model.add(sum(in_by_v[i]) == 1).only_enforce_if([visited[i], is_start.Not()])
+        else:
+            # No incoming mention/chain arc: if visited, this node must be the start.
+            model.add(is_start == 1).only_enforce_if(visited[i])
         if out_by_u[i]:
             model.add(sum(out_by_u[i]) == 0).only_enforce_if([visited[i], is_end])
             model.add(sum(out_by_u[i]) == 1).only_enforce_if([visited[i], is_end.Not()])
+        else:
+            # No outgoing arc: if visited, this node must be the end.
+            model.add(is_end == 1).only_enforce_if(visited[i])
 
     if start_rule == 'intro':
         if intro_index is None:
@@ -241,6 +266,11 @@ def solve_longest_path(
         return status_name, [], elapsed
 
     path = extract_path_from_solution(n, arc_lit, out_by_u, rank, visited, solver)
+    expected = int(solver.value(total))
+    if len(path) != expected:
+        raise RuntimeError(
+            f'extracted path length {len(path)} != objective {expected}'
+        )
     return status_name, path, elapsed
 
 
@@ -273,7 +303,7 @@ def validate_solution(
         u = index_of[ids[i - 1]]
         v = index_of[ids[i]]
         if (u, v) not in mention_arcs:
-            raise ValueError(f'missing mention edge: {ids[i - 1]} -> {ids[i]}')
+            raise ValueError(f'missing edge: {ids[i - 1]} -> {ids[i]}')
 
 
 def export_json(
@@ -283,6 +313,7 @@ def export_json(
     slot_ids: list[str],
     path_indices: list[int],
     solve_time_sec: float,
+    edge_set: str,
 ) -> None:
     steps = path_to_steps(slot_ids, path_indices)
     visited_set = {slot_ids[i] for i in path_indices}
@@ -290,6 +321,7 @@ def export_json(
     payload = {
         'meta': {
             'startRule': start_rule,
+            'edgeSet': edge_set,
             'status': status,
             'visitedCount': len(path_indices),
             'totalSlots': len(slot_ids),
@@ -303,7 +335,7 @@ def export_json(
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
     print(
-        f'{start_rule}: {status} visited={len(path_indices)}/{len(slot_ids)} '
+        f'{start_rule}/{edge_set}: {status} visited={len(path_indices)}/{len(slot_ids)} '
         f'time={solve_time_sec:.3f}s -> {out_path}',
         file=sys.stderr,
     )
@@ -315,6 +347,7 @@ def run_mode(
     time_limit: float,
     structure: dict,
     links: dict,
+    edge_set: str,
 ) -> None:
     slug_set = slug_set_from_links(links, structure)
     slots = build_circular_slots(structure, slug_set)
@@ -323,6 +356,8 @@ def run_mode(
     index_of = {sid: i for i, sid in enumerate(slot_ids)}
     intro_index = index_of.get(INTRO_SLOT)
     arcs = build_mention_edges(links, slot_id_set, slots, index_of)
+    if edge_set == 'chain':
+        arcs = add_book_chain_arcs(slots, index_of, arcs)
 
     status, path_indices, elapsed = solve_longest_path(
         len(slot_ids),
@@ -331,12 +366,13 @@ def run_mode(
         intro_index,
         time_limit,
     )
-    fname = f'tsp-path-{start_rule}.json'
+    suffix = '' if edge_set == 'mentions' else '-chain'
+    fname = f'tsp-path-{start_rule}{suffix}.json'
     out_path = out_dir / fname
 
     if not path_indices and status not in ('OPTIMAL', 'FEASIBLE'):
-        export_json(out_path, start_rule, status, slot_ids, [], elapsed)
-        raise SystemExit(f'solver failed for start={start_rule}: {status}')
+        export_json(out_path, start_rule, status, slot_ids, [], elapsed, edge_set)
+        raise SystemExit(f'solver failed for start={start_rule} edges={edge_set}: {status}')
 
     validate_solution(
         path_to_steps(slot_ids, path_indices),
@@ -344,7 +380,7 @@ def run_mode(
         index_of,
         start_rule,
     )
-    export_json(out_path, start_rule, status, slot_ids, path_indices, elapsed)
+    export_json(out_path, start_rule, status, slot_ids, path_indices, elapsed, edge_set)
 
 
 def main() -> None:
@@ -362,6 +398,12 @@ def main() -> None:
         help='CP-SAT time limit per solve (seconds)',
     )
     parser.add_argument(
+        '--edges',
+        choices=('mentions', 'chain', 'both'),
+        default='both',
+        help='mentions only, mentions+book chain, or both (default: both)',
+    )
+    parser.add_argument(
         '--out-dir',
         type=Path,
         default=TSP_DIR,
@@ -373,8 +415,10 @@ def main() -> None:
     links = json.loads((DOCS / 'links.json').read_text(encoding='utf-8'))
 
     modes = ['any', 'intro'] if args.start == 'both' else [args.start]
-    for mode in modes:
-        run_mode(mode, args.out_dir, args.time_limit, structure, links)
+    edge_sets = ['mentions', 'chain'] if args.edges == 'both' else [args.edges]
+    for edge_set in edge_sets:
+        for mode in modes:
+            run_mode(mode, args.out_dir, args.time_limit, structure, links, edge_set)
 
 
 if __name__ == '__main__':

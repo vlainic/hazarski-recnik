@@ -34,9 +34,6 @@ dependencies = [
 [package.metadata]
 requires-dist = [{ name = "ortools", specifier = ">=9.10" }]
 
-[package.metadata.requires-dev]
-dev = []
-
 [[package]]
 name = "immutabledict"
 version = "4.3.1"

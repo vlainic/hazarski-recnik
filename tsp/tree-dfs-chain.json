@@ -1,0 +1,309 @@
+{
+ "meta": {
+  "mode": "dfs",
+  "edgeSet": "chain",
+  "root": "prethodne_napomene@intro",
+  "visitedCount": 48,
+  "totalSlots": 48,
+  "reachableFromRoot": 48,
+  "tiedBestRoots": [
+   "prethodne_napomene@intro"
+  ],
+  "unvisited": [],
+  "forkCount": 8,
+  "leafCount": 0,
+  "maxDepth": 10
+ },
+ "steps": [
+  {
+   "id": "prethodne_napomene@intro",
+   "depth": 0,
+   "parent": null
+  },
+  {
+   "id": "daubmanus-joanes@zuta",
+   "depth": 0,
+   "parent": "prethodne_napomene@intro"
+  },
+  {
+   "id": "kagan@zuta",
+   "depth": 0,
+   "parent": "daubmanus-joanes@zuta"
+  },
+  {
+   "id": "hazarska-polemika@zuta",
+   "depth": 0,
+   "parent": "kagan@zuta"
+  },
+  {
+   "id": "halevi-jehuda@zuta",
+   "depth": 1,
+   "parent": "hazarska-polemika@zuta"
+  },
+  {
+   "id": "koen-samuel@zuta",
+   "depth": 2,
+   "parent": "halevi-jehuda@zuta"
+  },
+  {
+   "id": "veridbeni-ugovor-koena@zuta",
+   "depth": 2,
+   "parent": "koen-samuel@zuta"
+  },
+  {
+   "id": "lukarevic-efrosinija@zuta",
+   "depth": 2,
+   "parent": "veridbeni-ugovor-koena@zuta"
+  },
+  {
+   "id": "mokadasa-al-safer@zuta",
+   "depth": 2,
+   "parent": "lukarevic-efrosinija@zuta"
+  },
+  {
+   "id": "sangari-isak@zuta",
+   "depth": 2,
+   "parent": "mokadasa-al-safer@zuta"
+  },
+  {
+   "id": "tibon-jehuda-ibn@zuta",
+   "depth": 2,
+   "parent": "sangari-isak@zuta"
+  },
+  {
+   "id": "hazari@zuta",
+   "depth": 2,
+   "parent": "tibon-jehuda-ibn@zuta"
+  },
+  {
+   "id": "celarevo@crvena",
+   "depth": 2,
+   "parent": "hazari@zuta"
+  },
+  {
+   "id": "suk-dr-isajlo@crvena",
+   "depth": 2,
+   "parent": "celarevo@crvena"
+  },
+  {
+   "id": "cirilo@crvena",
+   "depth": 2,
+   "parent": "suk-dr-isajlo@crvena"
+  },
+  {
+   "id": "kagan@crvena",
+   "depth": 3,
+   "parent": "cirilo@crvena"
+  },
+  {
+   "id": "ateh@crvena",
+   "depth": 4,
+   "parent": "kagan@crvena"
+  },
+  {
+   "id": "brankovic-avram@crvena",
+   "depth": 4,
+   "parent": "ateh@crvena"
+  },
+  {
+   "id": "sevast-nikon@crvena",
+   "depth": 4,
+   "parent": "brankovic-avram@crvena"
+  },
+  {
+   "id": "appendix_I@appendix",
+   "depth": 4,
+   "parent": "sevast-nikon@crvena"
+  },
+  {
+   "id": "masudi-jusuf@zelena",
+   "depth": 5,
+   "parent": "appendix_I@appendix"
+  },
+  {
+   "id": "lovci-snova@crvena",
+   "depth": 6,
+   "parent": "masudi-jusuf@zelena"
+  },
+  {
+   "id": "mokadasa-al-safer@zelena",
+   "depth": 7,
+   "parent": "lovci-snova@crvena"
+  },
+  {
+   "id": "ateh@zelena",
+   "depth": 8,
+   "parent": "mokadasa-al-safer@zelena"
+  },
+  {
+   "id": "ku@zelena",
+   "depth": 9,
+   "parent": "ateh@zelena"
+  },
+  {
+   "id": "ibn-hadras@zelena",
+   "depth": 9,
+   "parent": "ateh@zelena"
+  },
+  {
+   "id": "kagan@zelena",
+   "depth": 10,
+   "parent": "ibn-hadras@zelena"
+  },
+  {
+   "id": "kora-farabi@zelena",
+   "depth": 10,
+   "parent": "kagan@zelena"
+  },
+  {
+   "id": "al-bekri-spanjard@zelena",
+   "depth": 10,
+   "parent": "kora-farabi@zelena"
+  },
+  {
+   "id": "hazarska-polemika@zelena",
+   "depth": 10,
+   "parent": "al-bekri-spanjard@zelena"
+  },
+  {
+   "id": "ateh@zuta",
+   "depth": 10,
+   "parent": "hazarska-polemika@zelena"
+  },
+  {
+   "id": "zidar-muzike@zelena",
+   "depth": 9,
+   "parent": "ateh@zelena"
+  },
+  {
+   "id": "muavija-dr-abu-kabir@zelena",
+   "depth": 8,
+   "parent": "mokadasa-al-safer@zelena"
+  },
+  {
+   "id": "mustaj-beg-sabljak@zelena",
+   "depth": 9,
+   "parent": "muavija-dr-abu-kabir@zelena"
+  },
+  {
+   "id": "odlomak-iz-basre@zelena",
+   "depth": 9,
+   "parent": "mustaj-beg-sabljak@zelena"
+  },
+  {
+   "id": "prstomet@zelena",
+   "depth": 9,
+   "parent": "odlomak-iz-basre@zelena"
+  },
+  {
+   "id": "hazari@zelena",
+   "depth": 9,
+   "parent": "prstomet@zelena"
+  },
+  {
+   "id": "metodije-solunski@crvena",
+   "depth": 7,
+   "parent": "lovci-snova@crvena"
+  },
+  {
+   "id": "hazarska-polemika@crvena",
+   "depth": 8,
+   "parent": "metodije-solunski@crvena"
+  },
+  {
+   "id": "aksani-jabir-ibn@zelena",
+   "depth": 6,
+   "parent": "masudi-jusuf@zelena"
+  },
+  {
+   "id": "liber-kosri@zuta",
+   "depth": 6,
+   "parent": "masudi-jusuf@zelena"
+  },
+  {
+   "id": "stolpnik@crvena",
+   "depth": 6,
+   "parent": "masudi-jusuf@zelena"
+  },
+  {
+   "id": "skila-averkije@crvena",
+   "depth": 6,
+   "parent": "masudi-jusuf@zelena"
+  },
+  {
+   "id": "appendix_II@appendix",
+   "depth": 5,
+   "parent": "appendix_I@appendix"
+  },
+  {
+   "id": "sulc-dr-dorota@zuta",
+   "depth": 6,
+   "parent": "appendix_II@appendix"
+  },
+  {
+   "id": "zavrsna_napomena@appendix",
+   "depth": 6,
+   "parent": "appendix_II@appendix"
+  },
+  {
+   "id": "hazari@crvena",
+   "depth": 3,
+   "parent": "cirilo@crvena"
+  },
+  {
+   "id": "hazarski-cup@zuta",
+   "depth": 1,
+   "parent": "hazarska-polemika@zuta"
+  }
+ ],
+ "slotIds": [
+  "prethodne_napomene@intro",
+  "daubmanus-joanes@zuta",
+  "kagan@zuta",
+  "hazarska-polemika@zuta",
+  "halevi-jehuda@zuta",
+  "koen-samuel@zuta",
+  "veridbeni-ugovor-koena@zuta",
+  "lukarevic-efrosinija@zuta",
+  "mokadasa-al-safer@zuta",
+  "sangari-isak@zuta",
+  "tibon-jehuda-ibn@zuta",
+  "hazari@zuta",
+  "celarevo@crvena",
+  "suk-dr-isajlo@crvena",
+  "cirilo@crvena",
+  "kagan@crvena",
+  "ateh@crvena",
+  "brankovic-avram@crvena",
+  "sevast-nikon@crvena",
+  "appendix_I@appendix",
+  "masudi-jusuf@zelena",
+  "lovci-snova@crvena",
+  "mokadasa-al-safer@zelena",
+  "ateh@zelena",
+  "ku@zelena",
+  "ibn-hadras@zelena",
+  "kagan@zelena",
+  "kora-farabi@zelena",
+  "al-bekri-spanjard@zelena",
+  "hazarska-polemika@zelena",
+  "ateh@zuta",
+  "zidar-muzike@zelena",
+  "muavija-dr-abu-kabir@zelena",
+  "mustaj-beg-sabljak@zelena",
+  "odlomak-iz-basre@zelena",
+  "prstomet@zelena",
+  "hazari@zelena",
+  "metodije-solunski@crvena",
+  "hazarska-polemika@crvena",
+  "aksani-jabir-ibn@zelena",
+  "liber-kosri@zuta",
+  "stolpnik@crvena",
+  "skila-averkije@crvena",
+  "appendix_II@appendix",
+  "sulc-dr-dorota@zuta",
+  "zavrsna_napomena@appendix",
+  "hazari@crvena",
+  "hazarski-cup@zuta"
+ ]
+}
