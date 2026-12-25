@@ -22,6 +22,7 @@
 - [x] **Path overlay**: existing hops 3×; missing hops as dashed 0.7 / 2× ghost arrows.
 - [x] **Custom indent** by horizontal drag on Path rows; commits on release; parents and hops follow depth.
 - [x] **3D flexible parity** (`index3D.html`), 2026-12-24: Shape Galaxy / Sphere × 8 rules (Swimlane, Sugiyama, Arc, Shells, Force, Spring, Spectral, Kamada–Kawai); Show Nodes; Spacing + Refresh icon rules; axis legend (EN/SR); click selection with camera fly-to; drag pins + refresh after move; Draw Reading Path panel and 3D path overlay.
+- [x] **Longest chain + largest tree presets** (mention-only): Draw Reading Path Order adds Longest chain (`tsp/tsp-path-intro.json`, 27 slots) and Largest tree (`tsp/tree-dfs.json`, 38 slots) on all three viewers.
 - [x] **3D blank canvas fix:** `three@0.181.0` made `three-forcegraph@1.44.6` throw on `getMatrixAt(...).setPosition` every frame; pinned `three@0.188.0`.
 - [x] **3D three-book hub:** entries in all three books are one white node at the core (`entity@allThree`); `resolveSlotId` maps old `entity@book` ids (Vlainic path) onto it.
 - [x] **3D Vlainic tree marks removed** (path list and node sprites). Step numbers in the path list stay.
