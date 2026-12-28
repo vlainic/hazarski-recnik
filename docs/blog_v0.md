@@ -25,6 +25,15 @@ We see that one can’t simply read all sections in one path even though the boo
 
 And just to give you a taste of how wild combinatorics gets: there are about 4.2 quintillion (4.2 × 10¹⁸) different ways to build a tree over those same 38 sections, starting from the Intro. If I also allow moving on to the next section, all 48 sections fit into one tree in about 9 septillion (9 × 10²⁴) different ways. So covering the whole book becomes easy, but picking just one tree… not so much.
 
-I played around with visualisation of the graph that contains nodes (sections) and edges (mentioning or being mentioned). There are 3 different visualisations: fixed 2D, flexible 2D and flexible 3D, where flexible means that nodes are movable with the mouse. Also, each visualization page has several layouts for you to play. I also added a visualization of reading paths: book queue, my own path, or the above calculated ones. And finally, you can input your own path and visualise it at your will - enjoy :)
+I played around with visualisation of the graph that contains nodes (sections) and edges (mentioning or being mentioned). There are 3 different visualisations: fixed 2D, flexible 2D and flexible 3D, where flexible means that nodes are movable with the mouse. Also, each visualization page has several layouts for you to play.
+
+I also added a visualization of reading paths. Click **Draw Reading Path** in the top right corner and pick one from the **Order** menu:
+**Book order** – the sections in the order they appear in the book
+**Vlainic path** – my own reading, the forest of 8 trees
+**Longest chain** – the calculated 27-section chain
+**Largest tree** – the calculated 38-section tree
+The chosen path is highlighted on the graph, and the sections it leaves out stay in the **Unused** list. Click any section in either list to find it on the graph.
+
+And finally, you can make your own path. Start from **Empty** and drag sections from **Unused** into **Path**, or pick **Custom** and rearrange the whole book. Drag a section up or down to change its place, and drag it sideways to indent it under an earlier section and build your own tree. If one of your jumps isn't in the graph, it shows up as a dashed line. Enjoy :)
 
 HTML LINKS
